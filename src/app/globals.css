@@ -1,0 +1,238 @@
+@import "tailwindcss";
+@import "swiper/css";
+
+/* ---------------------------------------------------------------------------
+   Design tokens: built from the Smile Drawing logo identity
+   (Dark Teal -> Light Teal gradients, bronze CTAs, champagne highlights on dark
+   surfaces, soft pastel step cards). Components never hardcode hex values.
+   The legacy `navy*` / `sky*` slot names are kept so components stay stable:
+   `navy*` = dark teal surfaces and headings, `sky*` = light teal accents.
+--------------------------------------------------------------------------- */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-surface: var(--surface);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-navy: var(--navy);
+  --color-navy-deep: var(--navy-deep);
+  --color-navy-soft: var(--navy-soft);
+  --color-sky: var(--sky);
+  --color-sky-strong: var(--sky-strong);
+  --color-sky-soft: var(--sky-soft);
+  --color-sky-pale: var(--sky-pale);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-deep: var(--accent-deep);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-pastel-sky: var(--pastel-sky);
+  --color-pastel-peach: var(--pastel-peach);
+  --color-pastel-lemon: var(--pastel-lemon);
+  --color-pastel-mint: var(--pastel-mint);
+  --color-star: var(--star);
+  --color-whatsapp: var(--whatsapp);
+  --color-destructive: var(--destructive);
+
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-display);
+
+  --shadow-card: var(--elevation-card);
+  --shadow-float: var(--elevation-float);
+  --shadow-soft: var(--elevation-soft);
+
+  --background-image-hero: var(--gradient-hero);
+  --background-image-cta: var(--gradient-cta);
+  --background-image-footer: var(--gradient-footer);
+
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-rise: rise 0.5s ease-out both;
+}
+
+:root {
+  /* Brand identity palette: Dark Teal #092A35, Deep Teal #103B45, Teal #1D5059,
+     Medium Teal #306671, Light Teal #397783 and Bronze #8D6234. */
+  --primary: #397783;
+  --secondary: #8d6234;
+  --background: #f3f6f5;
+  --foreground: #092a35;
+  --card: #ffffff;
+  --surface: #e8efee;
+  --muted: #dde8e7;
+  --muted-foreground: #45626a;
+  --border: #d2e0df;
+  --ring: #397783;
+
+  /* Dark surfaces, gradients and headings use the brand teal scale. */
+  --navy: #103b45;
+  --navy-deep: #092a35;
+  --navy-soft: #1d5059;
+  --sky: #397783;
+  /* Darker teal for text/icons on light surfaces (AA contrast on white and sky-pale). */
+  --sky-strong: #306671;
+  --sky-soft: #cfe2e1;
+  --sky-pale: #e3eeed;
+  /* Bronze = primary CTA background + light-surface accent; champagne = highlight on dark surfaces. */
+  --accent: #8d6234;
+  --accent-strong: #efd9ae;
+  --accent-deep: #6f4c26;
+  --accent-foreground: #ffffff;
+  --pastel-sky: #a8d5d8;
+  --pastel-peach: #f0d5bb;
+  --pastel-lemon: #f1e4bd;
+  --pastel-mint: #bcdccb;
+  --star: #e0a53c;
+  --whatsapp: #25d366;
+  --destructive: #c0392b;
+
+  --elevation-card: 0 22px 50px -28px rgba(9, 42, 53, 0.28);
+  --elevation-float: 0 28px 60px -22px rgba(9, 42, 53, 0.38);
+  --elevation-soft: 0 12px 32px -20px rgba(9, 42, 53, 0.24);
+
+  /* Gradients run from Dark Teal to Light Teal using the brand scale. */
+  --gradient-hero: linear-gradient(158deg, #092a35 0%, #103b45 30%, #1d5059 60%, #306671 84%, #397783 100%);
+  --gradient-cta: linear-gradient(132deg, #092a35 0%, #103b45 34%, #1d5059 68%, #306671 100%);
+  --gradient-footer: linear-gradient(150deg, #092a35 0%, #103b45 38%, #1d5059 74%, #306671 100%);
+
+  /* Locale-aware typography: Arabic → El Messiri + Alexandria, English → Instrument Serif + Inter. */
+  --font-display: var(--font-el-messiri), Georgia, serif;
+  --font-body: var(--font-alexandria), ui-sans-serif, system-ui, sans-serif;
+}
+
+html[lang="en"] {
+  --font-display: var(--font-instrument), Georgia, "Times New Roman", serif;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-sky-strong) transparent;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Arabic reads better with generous line-height and zero tracking. */
+  html[lang="ar"] body {
+    line-height: 1.85;
+    letter-spacing: 0;
+  }
+
+  html[lang="en"] body {
+    line-height: 1.7;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-accent-foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Heading font family comes from the `font-heading` utility; weights are tuned per locale.
+     Never combine `font-heading` with a Tailwind weight utility (English display face has one weight). */
+  .font-heading {
+    font-weight: 600;
+  }
+  html[lang="ar"] .font-heading {
+    line-height: 1.4;
+  }
+  html[lang="en"] .font-heading {
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.08;
+  }
+
+  /* Swiper: let slides stretch so cards keep equal heights. */
+  .carousel .swiper {
+    padding-bottom: 0.5rem;
+  }
+  .carousel .swiper-slide {
+    height: auto;
+    display: flex;
+  }
+  .carousel .swiper-slide > * {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+}
+
+@utility container-shell {
+  @apply mx-auto w-full max-w-[1240px] px-5 sm:px-8;
+}
+
+@utility section-pad {
+  @apply py-16 md:py-24;
+}
+
+@utility glass {
+  @apply border border-white/15 bg-white/10 backdrop-blur-md;
+}
+
+@utility card-surface {
+  @apply rounded-3xl border border-border/70 bg-card shadow-card;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

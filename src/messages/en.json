@@ -1,0 +1,581 @@
+{
+  "meta": {
+    "title": "Smile Drawing | Dental & Cosmetic Center in Jeddah",
+    "description": "Smile Drawing Dental & Cosmetic Center in Jeddah: dental implants, clear aligners, whitening, veneers, smile design and pediatric dentistry with a specialist team."
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About Us",
+    "services": "Services",
+    "doctors": "Our Doctors",
+    "gallery": "Smile Gallery",
+    "blog": "Blog",
+    "faq": "FAQ",
+    "contact": "Contact Us",
+    "book": "Book Appointment",
+    "bookNow": "Book Now",
+    "menu": "Menu",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu",
+    "languageName": "العربية",
+    "switchLanguage": "Switch to Arabic"
+  },
+  "common": {
+    "clinicName": "Smile Drawing",
+    "learnMore": "Learn more",
+    "viewAll": "View all",
+    "bookNow": "Book your appointment",
+    "bookService": "Book this service",
+    "bookWithDoctor": "Book an appointment",
+    "whatsapp": "WhatsApp",
+    "call": "Call us",
+    "email": "Email",
+    "address": "Address",
+    "workingHours": "Working hours",
+    "readMore": "Read more",
+    "minRead": "{minutes} min read",
+    "prev": "Previous",
+    "next": "Next",
+    "close": "Close",
+    "emptyTitle": "Nothing to show right now",
+    "emptyText": "We are adding content soon — please check back shortly.",
+    "yearsLabel": "years of experience",
+    "experienceLabel": "Years of experience",
+    "ratingAria": "Rated {rating} out of 5",
+    "skipToContent": "Skip to content",
+    "whatsappAria": "Chat with us on WhatsApp",
+    "home": "Home"
+  },
+  "forms": {
+    "errors": {
+      "name": "Please enter your full name (at least 2 characters).",
+      "phone": "Please enter a valid phone number, e.g. 05XXXXXXXX.",
+      "service": "Please choose a service.",
+      "date": "Please choose a valid date.",
+      "datePast": "The date cannot be in the past.",
+      "time": "Please choose a preferred time.",
+      "notes": "Notes are too long.",
+      "subject": "Please enter a subject (at least 2 characters).",
+      "message": "Please write your message (at least 5 characters).",
+      "required": "This field is required."
+    },
+    "redirecting": {
+      "eyebrow": "One last step",
+      "title": "Taking you to WhatsApp…",
+      "text": "Your message is ready with all the details. WhatsApp will open automatically in a moment.",
+      "manual": "If WhatsApp doesn't open automatically, tap here",
+      "back": "Back to the form"
+    },
+    "privacyNote": "We don't store your details on this website — they're sent straight through WhatsApp.",
+    "requiredMark": "Fields marked with * are required"
+  },
+  "home": {
+    "hero": {
+      "ctaPrimary": "Book via WhatsApp",
+      "ctaSecondary": "Explore our services",
+      "trust1": "Licensed doctors & specialists",
+      "trust2": "Strict sterilization standards",
+      "trust3": "6 equipped clinics",
+      "imageBadgeTitle": "Care worthy of your smile",
+      "imageBadgeText": "From your first check-up to the last detail of your smile",
+      "toothAlt": "Illustration of a dental implant with a crown",
+      "imageAlt": "A Saudi couple smiling with confidence"
+    },
+    "stats": {
+      "eyebrow": "Our numbers",
+      "title": "Details that create your smile",
+      "subtitle": "Numbers that reflect the depth of care and experience gathered under one roof."
+    },
+    "services": {
+      "eyebrow": "Our services",
+      "title": "Complete care for every smile",
+      "subtitle": "From prevention to implants and smile design — precise treatment plans shaped around your needs.",
+      "cta": "All services"
+    },
+    "why": {
+      "eyebrow": "Why Smile Drawing?",
+      "title": "Dentistry that elevates your experience",
+      "subtitle": "Because every visit starts with listening and ends with a confident smile, we've cared for every detail of your journey.",
+      "features": {
+        "f1": {
+          "title": "We listen first",
+          "text": "We start by understanding your concern and what you expect from treatment, give you time to ask questions, then examine and diagnose your case."
+        },
+        "f2": {
+          "title": "A treatment plan that suits you",
+          "text": "Your dentist explains the options available for your case and the expected treatment duration, so you can decide with confidence."
+        },
+        "f3": {
+          "title": "Specialties in one place",
+          "text": "From dental cleaning and gum and root canal treatment to prosthetics, implants, orthodontics and cosmetic dentistry — without moving between clinics."
+        },
+        "f4": {
+          "title": "Doctors with varied expertise",
+          "text": "A team that includes implant and oral surgery specialists, orthodontics specialists, and general dentists."
+        },
+        "f5": {
+          "title": "We follow up with you",
+          "text": "Our care doesn't end when your session does — we follow up on your results and show you how to care for your teeth after treatment."
+        }
+      }
+    },
+    "journey": {
+      "eyebrow": "Your journey",
+      "title": "From the first visit to a confident smile",
+      "subtitle": "Four simple steps — we're with you from the first hello to the follow-up.",
+      "steps": {
+        "s1": {
+          "title": "Book your visit",
+          "text": "Tell us what bothers you or what you'd like to improve on WhatsApp or through the booking form."
+        },
+        "s2": {
+          "title": "Exam & diagnosis",
+          "text": "Your dentist examines you carefully and uses imaging when needed to find the root cause."
+        },
+        "s3": {
+          "title": "A clear treatment plan",
+          "text": "We explain the options, timeline and cost before we start, so you can choose with confidence."
+        },
+        "s4": {
+          "title": "Aftercare & follow-up",
+          "text": "We stay with you to check on your results and teach you the right home care."
+        }
+      }
+    },
+    "results": {
+      "eyebrow": "Before & after",
+      "title": "Results that show our eye for detail",
+      "subtitle": "Drag the handle to compare smiles before and after treatment in selected cases from our clinics.",
+      "cta": "Browse the smile gallery",
+      "hint": "Drag to see the difference"
+    },
+    "doctors": {
+      "eyebrow": "Our medical team",
+      "title": "Meet our doctors",
+      "subtitle": "Review each doctor’s qualifications and the conditions they treat.",
+      "cta": "Meet the doctors"
+    },
+    "testimonials": {
+      "eyebrow": "Patient reviews",
+      "title": "Stories of smiles and trust",
+      "subtitle": "Real experiences from people who chose us to care for their smiles.",
+      "cta": "All reviews"
+    },
+    "faq": {
+      "eyebrow": "Frequently asked questions",
+      "title": "Quick answers before your visit",
+      "subtitle": "The questions our patients ask most about appointments, treatments and payment.",
+      "cta": "All questions"
+    },
+    "blog": {
+      "eyebrow": "The blog",
+      "title": "Articles and tips for your oral health",
+      "subtitle": "Simple, practical guidance from our dentists to help you care for your smile every day.",
+      "cta": "All articles"
+    },
+    "cta": {
+      "eyebrow": "Start today",
+      "title": "Your smile deserves the best of care",
+      "text": "Our team is ready to answer your questions and book the appointment that suits you. Message us now and we'll take care of the rest.",
+      "primary": "Book via WhatsApp",
+      "secondary": "Explore services"
+    }
+  },
+  "about": {
+    "hero": {
+      "eyebrow": "About us",
+      "title": "Drawing your smile with care — from day one",
+      "subtitle": "Get to know the story of Smile Drawing, our mission, and the values behind every detail of our care."
+    },
+    "story": {
+      "eyebrow": "Our beginning",
+      "title": "Our story"
+    },
+    "vision": {
+      "title": "Our vision"
+    },
+    "mission": {
+      "title": "Our mission"
+    },
+    "values": {
+      "eyebrow": "Our values",
+      "title": "What guides our work every day",
+      "subtitle": "Five core values we live by with every patient and at every step of treatment."
+    },
+    "facilities": {
+      "eyebrow": "Our facilities",
+      "title": "Everything you need under one roof",
+      "subtitle": "An integrated clinical environment designed for greater comfort and more precise results.",
+      "items": {
+        "f1": {
+          "title": "6 equipped dental clinics",
+          "text": "Clinics fitted with modern chairs and equipment for a comfortable treatment experience."
+        },
+        "f2": {
+          "title": "Radiology department",
+          "text": "Precise imaging that helps our dentists diagnose accurately and plan the right treatment."
+        },
+        "f3": {
+          "title": "Sterilization department",
+          "text": "A dedicated unit with sterile instruments and strict protocols to protect every patient."
+        },
+        "f4": {
+          "title": "Multi-specialty team",
+          "text": "Dentists and specialists in implants, orthodontics, gums and cosmetic dentistry."
+        }
+      }
+    },
+    "technology": {
+      "eyebrow": "Technology",
+      "title": "Technology that serves precise diagnosis and comfortable care",
+      "items": {
+        "t1": "Modern diagnostic imaging",
+        "t2": "Clear aligners and digital treatment planning",
+        "t3": "Dental implants with multiple options",
+        "t4": "Sterilization equipment built to the highest standards"
+      }
+    },
+    "certifications": {
+      "eyebrow": "Licenses & accreditation",
+      "title": "Care within official frameworks",
+      "items": {
+        "c1": "Licensed by the Saudi Ministry of Health",
+        "c2": "Medical team licensed by the Saudi Commission for Health Specialties",
+        "c3": "Full compliance with infection-control standards",
+        "c4": "Registered central sterilization for all instruments"
+      }
+    },
+    "cta": {
+      "title": "Meet the team that will care for your smile",
+      "text": "Our dentists and specialists are here for you — book an appointment or browse their profiles to learn about their experience.",
+      "primary": "Meet the doctors",
+      "secondary": "Book via WhatsApp"
+    }
+  },
+  "services": {
+    "hero": {
+      "eyebrow": "Our services",
+      "titleLine1": "Everything you need...",
+      "titleLine2": "in one place",
+      "subtitle": "From your first check-up to the final cosmetic touch, we're with you every step of the way."
+    },
+    "cards": {
+      "implants": {
+        "title": "Dental Implants",
+        "description": "Replace missing teeth with a plan that suits you",
+        "tags": ["Dental implants", "Implant-supported restorations", "Case assessment"]
+      },
+      "prosthetics": {
+        "title": "Prosthetics",
+        "description": "Restore the shape and function of your teeth",
+        "tags": ["Crowns", "Bridges", "Removable dentures"]
+      },
+      "orthodontics": {
+        "title": "Orthodontics",
+        "description": "Better alignment and a comfortable bite",
+        "tags": ["Clear", "Traditional", "Follow-up"]
+      },
+      "cosmetic": {
+        "title": "Cosmetic Dentistry",
+        "description": "Finishing touches that bring out your smile",
+        "tags": ["Whitening", "Veneers", "Hollywood smile"]
+      },
+      "restorative": {
+        "title": "Dental & Gum Treatment",
+        "description": "Treating and preserving your natural teeth",
+        "tags": ["Fillings", "Root canal", "Gum treatment", "Extraction"]
+      },
+      "pediatric": {
+        "title": "Pediatric Dentistry",
+        "description": "Gentle care for your little ones' smiles",
+        "tags": ["Check-up", "Decay treatment", "Prevention"]
+      },
+      "prevention": {
+        "title": "Examination & Diagnosis",
+        "description": "Peace of mind starts with your first visit",
+        "tags": ["Consultation", "X-rays", "Cleaning", "Fluoride"]
+      }
+    },
+    "ctaCard": {
+      "title": "Not sure where to start?",
+      "text": "Book your check-up and we'll guide you to the right step.",
+      "button": "Message on WhatsApp"
+    },
+    "bookCta": "Book your consultation",
+    "tagsLabel": "Services in {title}",
+    "cardLink": "Explore service"
+  },
+  "serviceDetail": {
+    "breadcrumb": "Services",
+    "overviewEyebrow": "Overview",
+    "overviewTitle": "About this service",
+    "benefitsEyebrow": "Benefits",
+    "benefitsTitle": "Why choose this treatment?",
+    "stepsEyebrow": "Treatment steps",
+    "stepsTitle": "How it works",
+    "faqsEyebrow": "Good to know",
+    "faqsTitle": "FAQs about this service",
+    "galleryEyebrow": "Before & after",
+    "galleryTitle": "Cases for this service",
+    "galleryCta": "Browse the smile gallery",
+    "relatedEyebrow": "Discover more",
+    "relatedTitle": "Related services",
+    "ctaTitle": "Ready to start your treatment?",
+    "ctaText": "Message us on WhatsApp to book your appointment or ask about this service — we'll walk you through everything you need to know.",
+    "ctaButton": "Book this service via WhatsApp",
+    "categoryLabel": "Category"
+  },
+  "doctors": {
+    "hero": {
+      "eyebrow": "Our medical team",
+      "title": "Doctors who put your comfort first",
+      "subtitle": "A group of dentists and specialists across dental disciplines, united by precision and a human touch."
+    },
+    "profileCta": "View profile",
+    "bookCta": "Book an appointment",
+    "specialtyLabel": "Specialty",
+    "aboutTitle": "About the doctor",
+    "educationTitle": "Education",
+    "experienceLabel": "Years of experience",
+    "bookTitle": "Book your appointment with {name}",
+    "bookText": "You'll be taken to WhatsApp with a ready-made message to book with this doctor.",
+    "bookButton": "Book via WhatsApp",
+    "othersEyebrow": "Medical team",
+    "othersTitle": "More doctors",
+    "backToDoctors": "All doctors",
+    "heroCardBadge": "Our medical team"
+  },
+  "gallery": {
+    "hero": {
+      "eyebrow": "Smile gallery",
+      "title": "Before & after — the difference details make",
+      "subtitle": "Browse selected cases and drag the handle to compare the smile before and after treatment."
+    },
+    "all": "All cases",
+    "filterLabel": "Filter cases by service",
+    "hint": "Drag to compare the result",
+    "before": "Before",
+    "after": "After",
+    "compareAria": "Before and after comparison: {caption}",
+    "sliderAria": "Comparison slider between before and after",
+    "viewImage": "Enlarge image",
+    "lightboxLabel": "Case image viewer",
+    "placeholderNote": "Images shown are illustrative placeholders until real, consented patient cases are added.",
+    "emptyTitle": "No cases for this service yet",
+    "emptyText": "Try another category or browse all cases.",
+    "reset": "Show all cases",
+    "ctaTitle": "Picture your new smile",
+    "ctaText": "Book a consultation and we'll recommend the plan that keeps your smile natural and balanced with your features.",
+    "ctaButton": "Book via WhatsApp"
+  },
+  "book": {
+    "hero": {
+      "eyebrow": "Appointments",
+      "title": "Book your appointment in a few simple steps",
+      "subtitle": "Fill in your details and we'll take you to WhatsApp with a ready-made message. Our coordination team will then confirm your appointment."
+    },
+    "how": {
+      "eyebrow": "How booking works",
+      "title": "From form to confirmed appointment",
+      "steps": {
+        "s1": {
+          "title": "Fill in your request",
+          "text": "Choose the service, doctor and time that suit you."
+        },
+        "s2": {
+          "title": "Continue to WhatsApp",
+          "text": "We open a WhatsApp chat with a ready-made message containing your request."
+        },
+        "s3": {
+          "title": "Send the message",
+          "text": "Press send in WhatsApp so your request reaches our coordination team."
+        },
+        "s4": {
+          "title": "Confirm your visit",
+          "text": "We reply to confirm the best slot based on our doctors' availability."
+        }
+      }
+    },
+    "form": {
+      "eyebrow": "Booking form",
+      "title": "Your appointment details",
+      "name": "Full name",
+      "namePlaceholder": "Enter your full name",
+      "phone": "Mobile number",
+      "phonePlaceholder": "05XXXXXXXX",
+      "service": "Requested service",
+      "selectService": "Choose a service",
+      "doctor": "Preferred doctor (optional)",
+      "selectDoctor": "No preference",
+      "date": "Preferred date",
+      "time": "Preferred time",
+      "timeOptions": {
+        "afternoon": "Afternoon (1 – 5 PM)",
+        "evening": "Evening (5 – 10 PM)",
+        "flexible": "Any time that suits the clinic"
+      },
+      "notes": "Additional notes (optional)",
+      "notesPlaceholder": "Tell us about any symptoms or anything we should know",
+      "submit": "Send request via WhatsApp",
+      "submitting": "Preparing your message…"
+    },
+    "aside": {
+      "hoursTitle": "Working hours",
+      "addressTitle": "Our location",
+      "callTitle": "Prefer to call?",
+      "directTitle": "Or message us directly",
+      "directText": "Our coordination team is ready to answer your questions on WhatsApp or by phone."
+    }
+  },
+  "blog": {
+    "hero": {
+      "eyebrow": "The blog",
+      "title": "Articles for a healthier smile",
+      "subtitle": "Simple, practical tips and answers from our dentists about oral care and treatments."
+    },
+    "searchPlaceholder": "Search articles…",
+    "searchLabel": "Search articles",
+    "readMore": "Read article",
+    "noResultsTitle": "No matching articles",
+    "noResultsText": "Try a different search term or browse all articles.",
+    "reset": "Show all articles",
+    "resultsCount": "Showing {count} articles",
+    "prevPage": "Previous page",
+    "nextPage": "Next page",
+    "pageOf": "Page {page} of {total}",
+    "post": {
+      "back": "All articles",
+      "publishedOn": "Published on {date}",
+      "shareTitle": "Share this article",
+      "shareWhatsapp": "WhatsApp",
+      "shareX": "X",
+      "shareFacebook": "Facebook",
+      "shareLinkedin": "LinkedIn",
+      "copyLink": "Copy link",
+      "copied": "Link copied",
+      "relatedEyebrow": "Keep reading",
+      "relatedTitle": "Related articles",
+      "ctaTitle": "Have a question about your oral health?",
+      "ctaText": "Our dentists are ready to answer your questions and help you choose the right treatment.",
+      "ctaButton": "Ask our dentists on WhatsApp"
+    }
+  },
+  "testimonials": {
+    "hero": {
+      "eyebrow": "Patient reviews",
+      "title": "Real experiences, well-earned trust",
+      "subtitle": "What do the people who visited us say? Reviews that reflect the care experience at Smile Drawing."
+    },
+    "average": "Average rating",
+    "outOf": "out of 5",
+    "basedOn": "Based on {count} reviews",
+    "servicePrefix": "Service:",
+    "ctaTitle": "Share your experience",
+    "ctaText": "Your satisfaction matters to us, and your story helps others take a confident step toward a better smile.",
+    "ctaButton": "Send your review via WhatsApp",
+    "emptyTitle": "No reviews published yet",
+    "emptyText": "We're preparing to share our patients' experiences soon."
+  },
+  "faq": {
+    "hero": {
+      "eyebrow": "Frequently asked questions",
+      "title": "Clear answers to your questions",
+      "subtitle": "We've gathered the questions we hear most, organized by topic. Can't find yours? Reach out to us directly."
+    },
+    "categories": {
+      "appointments": "Appointments & booking",
+      "treatments": "Treatments",
+      "payment": "Payment & insurance",
+      "aftercare": "Aftercare & follow-up"
+    },
+    "ctaTitle": "Didn't find the answer you were looking for?",
+    "ctaText": "Our team is happy to help on WhatsApp or by phone and guide you to the right next step.",
+    "ctaButton": "Ask on WhatsApp",
+    "emptyTitle": "No questions published right now",
+    "emptyText": "You can contact us directly with any question."
+  },
+  "contact": {
+    "hero": {
+      "eyebrow": "Contact us",
+      "title": "We're happy to answer all your questions",
+      "subtitle": "Message us through the form, WhatsApp or phone, and our team will get back to you as soon as possible."
+    },
+    "form": {
+      "eyebrow": "Write to us",
+      "title": "Send a message",
+      "text": "Fill in the fields below and we'll open WhatsApp with your message ready to send.",
+      "name": "Name",
+      "namePlaceholder": "Enter your name",
+      "phone": "Mobile number",
+      "phonePlaceholder": "05XXXXXXXX",
+      "subject": "Subject",
+      "subjectPlaceholder": "e.g. Question about dental implants",
+      "message": "Your message",
+      "messagePlaceholder": "Write your message here…",
+      "submit": "Send message via WhatsApp",
+      "submitting": "Preparing your message…"
+    },
+    "info": {
+      "eyebrow": "Contact details",
+      "title": "We're here for you",
+      "phone": "Phone",
+      "whatsapp": "WhatsApp",
+      "email": "Email",
+      "address": "Address",
+      "hours": "Working hours",
+      "directions": "Get directions",
+      "mapTitle": "Find us on the map",
+      "mapLabel": "Map showing Smile Drawing center location",
+      "socialTitle": "Follow us",
+      "copyPhone": "Copy number",
+      "copied": "Copied"
+    }
+  },
+  "privacy": {
+    "hero": {
+      "eyebrow": "Legal",
+      "title": "Privacy Policy",
+      "subtitle": "How we handle your information when you visit the Smile Drawing website."
+    },
+    "updated": "Last updated: {date}"
+  },
+  "terms": {
+    "hero": {
+      "eyebrow": "Legal",
+      "title": "Terms & Conditions",
+      "subtitle": "The rules that govern the use of the Smile Drawing website and its digital services."
+    },
+    "updated": "Last updated: {date}"
+  },
+  "footer": {
+    "about": "An integrated dental and cosmetic center in Jeddah, combining experienced dentists and specialists with modern technology to care for your smile.",
+    "quickLinks": "Quick links",
+    "servicesTitle": "Our services",
+    "contactTitle": "Contact us",
+    "hoursTitle": "Working hours",
+    "followUs": "Follow us",
+    "rights": "All rights reserved.",
+    "privacy": "Privacy Policy",
+    "terms": "Terms & Conditions",
+    "bookCta": "Book via WhatsApp",
+    "logoAlt": "Smile Drawing center logo"
+  },
+  "floating": {
+    "whatsapp": "Chat with us on WhatsApp",
+    "scrollTop": "Back to top"
+  },
+  "notFound": {
+    "eyebrow": "404",
+    "title": "This page seems to have slipped out of sight!",
+    "text": "The page you're looking for doesn't exist or has been moved. Head back home or explore our services.",
+    "home": "Back to home",
+    "services": "Browse services"
+  },
+  "error": {
+    "eyebrow": "Something went wrong",
+    "title": "An unexpected error occurred",
+    "text": "We're sorry about that. Please try again in a moment.",
+    "retry": "Try again",
+    "home": "Back to home"
+  }
+}
