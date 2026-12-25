@@ -44,7 +44,7 @@ export function Carousel({
   items,
   ariaLabel,
   perView,
-  spaceBetween = 24,
+  spaceBetween = 10,
   tone = "light",
   className,
   slideClassName,

@@ -48,7 +48,7 @@ export async function ServicesPreview({
         <Reveal className="mt-8">
           <Carousel
             ariaLabel={t("title")}
-            perView={{ base: 1, sm: 2, lg: 3 }}
+            perView={{ base: 1, sm: 2, lg: 4 }}
             equalHeight
             items={[
               ...cards.map((card) => (

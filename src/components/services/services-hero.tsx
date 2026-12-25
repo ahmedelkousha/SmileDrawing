@@ -1,7 +1,7 @@
-import { HeroBackdrop } from "@/components/ui/hero-backdrop";
-import { Eyebrow } from "@/components/ui/eyebrow";
-import { cn } from "@/lib/utils";
-import type { Locale } from "@/types";
+import { HeroBackdrop } from '@/components/ui/hero-backdrop';
+import { Eyebrow } from '@/components/ui/eyebrow';
+import { cn } from '@/lib/utils';
+import type { Locale } from '@/types';
 
 /**
  * Services page hero: a large two-line display title with the supporting
@@ -20,7 +20,7 @@ export function ServicesHero({
   titleLine2: string;
   description: string;
 }) {
-  const isArabic = locale === "ar";
+  const isArabic = locale === 'ar';
 
   return (
     <section className="relative overflow-hidden bg-hero pt-36 pb-16 text-white md:pt-44 md:pb-24">
@@ -31,18 +31,17 @@ export function ServicesHero({
         <div className="mt-7 grid gap-7 lg:grid-cols-12 lg:items-end lg:gap-12">
           <h1
             className={cn(
-              "font-heading text-white lg:col-span-8",
+              'font-heading text-white lg:col-span-8',
               isArabic
-                ? "text-[2.5rem] sm:text-[3.3rem] lg:text-[3.9rem] xl:text-[4.4rem]"
-                : "text-[2.65rem] sm:text-[3.5rem] lg:text-[4.35rem] xl:text-[4.85rem]",
+                ? 'text-[2.5rem] sm:text-[2.5rem] lg:text-[2.8rem] xl:text-[3rem]'
+                : 'text-[2.65rem] sm:text-[2.5rem] lg:text-[2.35rem] xl:text-[3rem]'
             )}
           >
-            <span className="block">{titleLine1}</span>{" "}
-            <span className="block text-accent-strong">{titleLine2}</span>
+            {titleLine1}{' '}<span className="text-accent-strong">{titleLine2}</span>
           </h1>
 
           <div className="lg:col-span-4 lg:pb-2">
-            <p className="max-w-md border-t border-white/20 pt-5 text-base leading-8 text-white/85 md:text-lg md:leading-9 lg:max-w-none lg:border-s lg:border-t-0 lg:ps-6 lg:pt-0">
+            <p className="max-w-lg border-t border-white/20 pt-5 text-sm leading-8 text-white/85 md:text-sm md:leading-9 lg:max-w-none lg:border-s lg:border-t-0 lg:ps-6 lg:pt-0">
               {description}
             </p>
           </div>

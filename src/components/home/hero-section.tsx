@@ -24,7 +24,7 @@ export async function HeroSection({
       <div
         aria-hidden
         className={cn(
-          "absolute inset-0 bg-[url('/images/hero-mobile.webp')] bg-cover bg-center sm:bg-bottom sm:bg-[url('/images/hero-desktop2.png')]",
+          "absolute inset-0 bg-[url('/images/hero-mobile.png')] bg-cover bg-top sm:bg-bottom sm:bg-[url('/images/hero-desktop2.png')]",
           locale === 'en' && '-scale-x-100'
         )}
       />
@@ -43,29 +43,30 @@ export async function HeroSection({
       <div className="container-shell h-full sm:h-auto max-w-full relative z-10">
         <div className="h-full max-w-2xl flex flex-col items-center justify-between sm:items-start">
           <Reveal>
-            <h1 className="font-heading mt-[5%] sm:mt-0 text-center sm:text-start text-6xl text-white sm:text-7xl md:text-8xl xl:text-9xl">
+            <h1 className="hidden sm:block font-heading mt-[5%] sm:mt-0 text-center sm:text-start text-6xl text-white sm:text-7xl md:text-8xl xl:text-9xl">
               {settings.hero.titleLine1[locale]}
               <span className="mt-1 block text-accent-strong">
                 {settings.hero.titleLine2[locale]}
               </span>
             </h1>
+            <span className="sm:hidden block font-heading font-bold mt-[1%] sm:mt-0 text-center sm:text-start text-[2.1rem] text-white sm:text-7xl md:text-8xl xl:text-9xl">
+              {settings.hero.titleLine1[locale]}{' '}
+              {settings.hero.titleLine2[locale]}
+            </span>
+            <p className="mt-0 sm:mt-6 max-w-xl text-sm sm:text-base leading-4 sm:leading-6 text-white/80 md:text-lg">
+              {settings.hero.subtitle[locale]}
+            </p>
           </Reveal>
-          <div>
-            <Reveal delay={0.08}>
-              <p className="mt-6 max-w-xl text-sm sm:text-base leading-8 text-white/80 md:text-lg">
-                {settings.hero.subtitle[locale]}
-              </p>
-            </Reveal>
 
-            <Reveal delay={0.16} className="mt-8">
-              <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <Reveal delay={0.16} className="mt-8 mb-8 sm:mb-0">
+              <div className="flex flex-row gap-3 sm:flex-row sm:flex-wrap">
                 <a
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={cn(
                     buttonVariants({ size: 'lg' }),
-                    'w-full sm:w-auto'
+                    'w-fit sm:w-auto'
                   )}
                 >
                   <FaWhatsapp className="size-5" aria-hidden />
@@ -75,7 +76,7 @@ export async function HeroSection({
                   href="/services"
                   className={cn(
                     buttonVariants({ variant: 'outline-light', size: 'lg' }),
-                    'w-full sm:w-auto'
+                    'w-fit sm:w-auto'
                   )}
                 >
                   {t('ctaSecondary')}
@@ -86,7 +87,7 @@ export async function HeroSection({
                 </Link>
               </div>
             </Reveal>
-          </div>
+      
         </div>
       </div>
     </section>

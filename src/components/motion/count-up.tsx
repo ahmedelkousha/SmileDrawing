@@ -25,7 +25,8 @@ export function CountUp({
     () => {
       const el = ref.current;
       if (!el) return;
-      const format = (n: number) => `${formatNumber(n, locale, decimals)}${suffix}`;
+      //change locale to 'en' for always english
+      const format = (n: number) => `${formatNumber(n, 'en', decimals)}${suffix}`;
       el.textContent = format(value);
 
       const mm = gsap.matchMedia();

@@ -15,7 +15,7 @@ Bilingual (Arabic-first, RTL) public website for **Smile Drawing Dental & Cosmet
 npm install
 
 # 2. Create your local env file and fill in the values (see section 2)
-cp .env.example .env.local
+cp .env.example .env.local        # Windows PowerShell: Copy-Item .env.example .env.local
 
 # 3. (Optional, first run) replace the Cloud Firestore content with the bundled seed
 npm run seed
@@ -36,11 +36,11 @@ Other scripts: `npm run lint`, `npm run seed`.
 
 ## 2. Environment variables
 
-Copy `.env.example` to `.env.local`.
+Copy `.env.example` to `.env.local`. Every variable is optional — leave a value empty to use the built-in fallback.
 
 | Variable | Scope | Notes |
 | --- | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | public | Canonical origin without trailing slash, e.g. `https://smiledrawing.sa`. Used by metadata, sitemap, robots, JSON-LD and share links. |
+| `NEXT_PUBLIC_SITE_URL` | public | Canonical origin without trailing slash, e.g. `https://smiledrawing.sa`. Used by metadata, sitemap, robots, JSON-LD and share links. Falls back to `http://localhost:3000` when unset. |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | public | International digits only (`966568032681`). Fallback used when settings are unavailable; the live value comes from `settings/site.whatsappNumber`. |
 | `NEXT_PUBLIC_FIREBASE_API_KEY` | public | Firebase web app config (6 keys). |
 | `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN` | public | ” |
@@ -136,7 +136,7 @@ Missing optional fields fall back per-field to `seedSettings`; `socials` entries
 
 ## 4. Booking & contact flow
 
-- `src/lib/whatsapp.ts` is the **single** place that builds `wa.me` links and message templates: `buildGeneralInquiryMessage`, `buildServiceInquiryMessage`, `buildDoctorInquiryMessage`, `buildBookingMessage`, `buildContactMessage`, `buildReviewInviteMessage`, `buildWhatsAppLink`, `buildWhatsAppShareLink`.
+- `src/lib/whatsapp.ts` is the **single** place that builds `wa.me` links and message templates: `normalizeWhatsAppNumber`, `buildGeneralInquiryMessage`, `buildServiceInquiryMessage`, `buildConsultationInquiryMessage` (services category cards), `buildDoctorInquiryMessage`, `buildBookingMessage`, `buildContactMessage`, `buildReviewInviteMessage`, `buildWhatsAppLink`, `buildWhatsAppShareLink`.
 - `src/lib/links.ts` wraps these for server components (`generalWhatsAppUrl`, `serviceWhatsAppUrl`, `doctorWhatsAppUrl`, `reviewInviteWhatsAppUrl`).
 - `/book` and `/contact` forms validate on the client with Zod (`src/schemas/forms.ts`), then show the "Taking you to WhatsApp…" overlay (`forms/redirect-overlay.tsx`), open the prefilled `wa.me` URL in a new tab after ~2 s, keep a manual link and a **Back to form** button. Nothing is stored — no database writes at all.
 - `/book?service=<slug>&doctor=<slug>` preselects the form dropdowns (service pages, doctor pages and doctor cards link there).
@@ -185,7 +185,7 @@ src/
   types/index.ts            shared content types
   proxy.ts                  next-intl middleware
 scripts/seed.ts             Admin SDK seed (full replace)
-public/images/              brand logos, doctors posters, services, gallery pairs, hero-mobile.webp, hero-desktop2.png, family.webp, tooth-crown
+public/images/              brand logos, doctor posters (.png), services, gallery pairs, hero-mobile.webp, hero-desktop2.png, family.webp, tooth-crown.png (plus unused source images — see checklist)
 ```
 
 ---
@@ -206,6 +206,7 @@ public/images/              brand logos, doctors posters, services, gallery pair
 - Home hero: full-bleed photo (`hero-mobile.webp` on phones, `hero-desktop2.png` from `sm` up), mirrored in English so the family sits away from the headline, with a light dark-teal scrim on phones and a soft gradient from the headline side on larger screens. Headline copy comes from Firestore `settings/site.hero`.
 - FAQ accordion (`ui/accordion.tsx`, Base UI): single-open by default (`openFirst`), open trigger gets a bronze icon; carousels use `rounded` nav buttons.
 - Services cards: the numbered category cards (`category-card.tsx`, built by `getServiceCategoryCards` in `src/lib/service-category-cards.ts`) are shared by the services page grid and the home services carousel. Numbers, titles, descriptions and tag phrases live in `serviceCategoryCards` (`src/lib/categories.ts`) and `services.cards.*` in the message catalogs; tags deep-link to the matching service pages, "book consultation" opens prefilled WhatsApp, and the dark CTA tile closes the set (eighth grid cell / last carousel slide).
+- "Why Smile Drawing?" (`home/why-section.tsx`): five feature cards with pastel icon tiles on a white band — listen first, treatment plan, specialties in one place, doctors with varied expertise, follow-up. The row wraps as a centered 3 + 2 layout on desktop (`lg`), 2 + 2 + 1 on tablet (`sm`), stacked on phones; cards in the same row share a height. Copy lives in `home.why.features.f1…f5`.
 - Fonts via `next/font`: `El_Messiri` + `Alexandria` (Arabic) and `Instrument_Serif` + `Inter` (English). `html[lang]` maps `--font-display` / `--font-body`. `.font-heading` sets its own weights — never combine it with Tailwind `font-*` weight utilities (the English serif ships in one weight).
 - Icons: `react-icons/ri` (Remix) and `react-icons/fa6` (Font Awesome 6).
 - `cva`-based `buttonVariants` (`accent | navy | whatsapp | outline | outline-light | white | ghost`, sizes `sm | md | lg | icon`) is applied to links via `cn(buttonVariants(...))`.
@@ -245,7 +246,7 @@ public/images/              brand logos, doctors posters, services, gallery pair
 - [x] Bilingual `/ar` (RTL) + `/en` (LTR) routes, language switcher on the same path, localized metadata + `hreflang`.
 - [x] Fixed header (transparent white logo over dark heroes with hours + socials top strip from `md` up → solid white with color logo and collapsed strip on scroll/open), desktop nav from `xl`, full-screen mobile menu, Book Now.
 - [x] Footer (teal gradient, large white logo, nav, top services, contact + hours, socials), floating WhatsApp button, scroll-to-top.
-- [x] Home: full-bleed image hero (Firestore-driven headline/subtitle), animated stats, services carousel (same 01–07 numbered category cards + dark WhatsApp tile, equal-height slides), why-us, journey steps, featured before/after results, doctors carousel, testimonials carousel, FAQ preview (intro + top 5 accordion), latest posts carousel, CTA.
+- [x] Home: full-bleed image hero (Firestore-driven headline/subtitle), animated stats, services carousel (same 01–07 numbered category cards + dark WhatsApp tile, equal-height slides), why-us (five cards: listen first, treatment plan, specialties in one place, doctors, follow-up), journey steps, featured before/after results, doctors carousel, testimonials carousel, FAQ preview (intro + top 5 accordion), latest posts carousel, CTA.
 - [x] About (story, vision/mission, values, facilities, technology, certifications, CTA).
 - [x] Services: dark split hero (large display title with the supporting paragraph beside it) + 4×2 card grid (RTL-mirrored, 2-up on tablet, stacked on phones): seven numbered category cards (01–07) with service tag links and a prefilled WhatsApp "book consultation" CTA, plus a dark teal WhatsApp CTA tile as the eighth card (the same cards power the home services carousel); service detail pages (overview, benefits, steps, FAQs, related cases, sticky booking card, related services, CTA).
 - [x] Doctors listing + profile (bio, education, specialty, years, booking card, more doctors).
@@ -267,7 +268,7 @@ public/images/              brand logos, doctors posters, services, gallery pair
 - [ ] **Blog articles** are educational drafts — have the medical team review before publishing updates.
 - [ ] **Legal pages** (privacy policy, terms) are solid drafts — have them reviewed by the clinic's legal counsel.
 - [ ] **About page claims** (facilities, technology, licensing/accreditation bullets) are based on the clinic brief — confirm wording and official license/accreditation details.
-- [ ] **Unused source asset**: `public/images/Warm Family Portrait on Teal Sofa.png` (1.7 MB) is not referenced anywhere on the site — delete it or reuse it in the hero/about sections.
+- [ ] **Unused source assets** (not referenced anywhere on the site): `public/images/Warm Family Portrait on Teal Sofa.png` (1.7 MB), `public/images/smiley.png` (1.8 MB), `public/images/smiley1.png` (1.7 MB) and the six `public/images/doctors/dr-*.jpeg` source portraits (the site uses the `.png` posters) — delete them or reuse them.
 
 ### Needs input from the clinic
 
