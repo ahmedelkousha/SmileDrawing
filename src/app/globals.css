@@ -195,8 +195,33 @@ html[lang="en"] {
   }
 }
 
+/* Home doctors showcase (reference video motion): a flat centered slider where
+   the active portrait is full size and every other portrait shrinks to 82%
+   anchored to its bottom edge. `--doctor-scale` is updated per slide from
+   Swiper's progress, so the scale morphs continuously during drags/slides.
+   Kept unlayered so it wins over Swiper's own `.swiper-slide` rules. */
+.doctors-showcase .swiper {
+  overflow: hidden;
+  padding-block: 0.75rem;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 2%, black 98%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 2%, black 98%, transparent 100%);
+}
+.doctors-showcase .swiper-slide {
+  --doctor-scale: 0.82;
+  width: clamp(13.5rem, 29vw, 24rem);
+  height: auto;
+  display: flex;
+  transform: scale(var(--doctor-scale));
+  transform-origin: center bottom;
+  transition-property: transform;
+}
+.doctors-showcase .swiper-slide > * {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
 @utility container-shell {
-  @apply mx-auto w-full max-w-341.5 px-5 sm:px-8;
+  @apply mx-auto w-full max-w-341.5 px-4 sm:px-8;
 }
 
 @utility section-pad {

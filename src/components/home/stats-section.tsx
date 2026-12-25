@@ -22,9 +22,8 @@ export async function StatsSection({ stats }: { stats: StatItem[] }) {
 
   return (
     <section className="section-pad">
-      <div className="container-shell px-1">
+      <div className="container-shell">
         <div className="relative isolate overflow-hidden rounded-[2.5rem] bg-navy-deep p-3 text-white sm:p-10 md:p-14">
-        
           {/* Overlay over the background image */}
           {/* <div aria-hidden className="absolute inset-0 -z-10 backdrop-blur-[1px] bg-navy-deep/70" /> */}
           {/* Drifting light */}
@@ -46,17 +45,17 @@ export async function StatsSection({ stats }: { stats: StatItem[] }) {
                 {t('subtitle')}
               </p> */}
             </Reveal>
-  <video
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-            aria-hidden
-            className="block rounded-2xl sm:absolute inset-0 sm:-z-10 aspect-video sm:size-full object-cover"
-          >
-            <source src="/vids/vid.mp4" type="video/mp4" />
-          </video>
+            <video
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="auto"
+              aria-hidden
+              className="block rounded-2xl sm:absolute inset-0 sm:-z-10 aspect-video sm:size-full object-cover"
+            >
+              <source src="/vids/vid.mp4" type="video/mp4" />
+            </video>
             <dl className="grid grid-cols-2 overflow-hidden rounded-3xl border border-white/15 bg-navy-deep/45 backdrop-blur-xs lg:grid-cols-4">
               {stats.map((stat, index) => {
                 const Icon = STAT_ICONS[index % STAT_ICONS.length];

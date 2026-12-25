@@ -151,9 +151,14 @@
     },
     "doctors": {
       "eyebrow": "Our medical team",
+      "headline": "Hands that draw your smile",
       "title": "Meet our doctors",
       "subtitle": "Review each doctor’s qualifications and the conditions they treat.",
-      "cta": "Meet the doctors"
+      "cta": "Find the right doctor for your case",
+      "carouselLabel": "Smile Drawing doctors",
+      "pause": "Pause autoplay",
+      "play": "Play autoplay",
+      "goTo": "Show {name}"
     },
     "testimonials": {
       "eyebrow": "Patient reviews",

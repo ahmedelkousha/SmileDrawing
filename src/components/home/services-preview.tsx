@@ -9,6 +9,9 @@ import { Link } from "@/i18n/navigation";
 import { getServiceCategoryCards } from "@/lib/service-category-cards";
 import { cn } from "@/lib/utils";
 import type { Service } from "@/types";
+import { ServicesGrid } from "../services/services-grid";
+import { ServicesHero } from "../services/services-hero";
+import { ServicesHeroHome } from "../services/services-hero-home";
 
 /**
  * Home services carousel: the same numbered category cards (01 → 07) and dark
@@ -24,15 +27,15 @@ export async function ServicesPreview({
   whatsappUrl: string;
 }) {
   if (services.length === 0) return null;
-  const t = await getTranslations("home.services");
   const { locale, cards, cta } = await getServiceCategoryCards(services, whatsappNumber);
   if (cards.length === 0) return null;
+  const t = await getTranslations({ locale, namespace: "services.hero" });
 
   return (
     <section className="section-pad">
       <div className="container-shell">
         <Reveal>
-          <SectionHeading
+          {/* <SectionHeading
             eyebrow={t("eyebrow")}
             title={t("title")}
             description={t("subtitle")}
@@ -42,21 +45,17 @@ export async function ServicesPreview({
                 <RiArrowRightLine className="size-4 rtl:rotate-180" aria-hidden />
               </Link>
             }
-          />
+          /> */}
+          <ServicesHeroHome
+                  locale={locale}
+                  titleLine1={t("titleLine1")}
+                  titleLine2={t("titleLine2")}
+                  description={t("subtitle")}
+                />
         </Reveal>
 
         <Reveal className="mt-8">
-          <Carousel
-            ariaLabel={t("title")}
-            perView={{ base: 1, sm: 2, lg: 4 }}
-            equalHeight
-            items={[
-              ...cards.map((card) => (
-                <CategoryCard key={card.key} card={card} locale={locale} headingLevel="h3" />
-              )),
-              <CategoryCtaCard key="cta" locale={locale} cta={cta} whatsappUrl={whatsappUrl} headingLevel="h3" />,
-            ]}
-          />
+          <ServicesGrid services={services} whatsappNumber={whatsappNumber} whatsappUrl={whatsappUrl} />
         </Reveal>
       </div>
     </section>

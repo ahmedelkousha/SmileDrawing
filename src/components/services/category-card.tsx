@@ -30,31 +30,36 @@ export function CategoryCard({
   const Heading = headingLevel;
 
   return (
-    <article className="group flex h-full w-full flex-col rounded-2xl border border-border/70 bg-card p-6 text-start transition-all duration-300 hover:border-sky/35 hover:border cursor-grab">
+    <article className="group flex h-full w-full flex-col rounded-2xl border border-border/70 bg-card p-3 sm:p-6 text-start transition-all duration-300 hover:border-sky/35 hover:border">
       {/* <img className="absolute inset-0 opacity-10 bg-cover" src="/images/brand/logo-transparent.png" alt="" />   */}
       <span
         aria-hidden
-        className="text-[0.72rem] leading-none font-bold tracking-[0.16em] text-sky-strong"
+        className="relative text-[0.72rem] leading-none font-bold tracking-[0.16em] text-sky-strong"
       >
         {card.number}
+          <img
+          className="absolute w-14 opacity-55 bg-cover inset-0 top-0 start-auto"
+          src="/images/brand/logo-transparent.png"
+          alt=""
+        />
       </span>
 
       <Heading
         className={cn(
-          'font-heading mt-3 text-[1.4rem] text-foreground',
+          'relative font-heading mt-5 text-[1.3rem] text-secondary',
           headingLead(locale)
         )}
       >
         {card.title}
       </Heading>
 
-      <p className="mt-2.5 text-[0.95rem] leading-7 text-muted-foreground md:leading-8">
+      <p className="mt-2.5 text-sm sm:text-[0.95rem] leading-7 text-muted-foreground md:leading-8">
         {card.description}
       </p>
 
       <ul
         aria-label={card.tagsAriaLabel}
-        className="mt-3 flex flex-wrap items-center gap-x-1 gap-y-0.5 text-[0.72rem] leading-6 text-muted-foreground"
+        className="mt-3 flex flex-wrap items-center gap-x-1 gap-y-0.5 text-[0.65rem] sm:text-xs leading-6 text-muted-foreground"
       >
         {card.tags.map((tag, index) => (
           <li
@@ -63,7 +68,7 @@ export function CategoryCard({
           >
             <Link
               href={`/services/${tag.slug}`}
-              className="rounded-sm underline-offset-4 transition-colors hover:text-sky-strong hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+              className="relative rounded-sm underline-offset-4 transition-colors hover:text-sky-strong sm:hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             >
               {tag.label}
             </Link>
@@ -81,8 +86,9 @@ export function CategoryCard({
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`${card.bookCta} — ${card.title}`}
-        className="group/link mt-auto inline-flex items-center gap-1.5 self-start pt-6 text-sm font-bold text-sky-strong underline-offset-4 transition-colors hover:text-navy hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+        className="group/link mt-auto inline-flex items-center gap-1.5 self-start pt-6 text-xs sm:text-sm font-bold text-sky-strong underline-offset-4 transition-colors hover:text-navy hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
       >
+      
         {card.bookCta}
         <RiArrowRightLine
           aria-hidden
@@ -108,7 +114,7 @@ export function CategoryCtaCard({
   const Heading = headingLevel;
 
   return (
-    <article className="relative flex h-full w-full flex-col overflow-hidden rounded-2xl bg-cta p-6 text-start text-white shadow-card">
+    <article className="relative flex h-full w-full flex-col overflow-hidden rounded-2xl bg-cta p-3 sm:p-6 text-start text-white shadow-card">
       <div
         aria-hidden
         className="pointer-events-none absolute -top-14 -end-12 size-44 rounded-full bg-sky/25 blur-2xl"
@@ -116,13 +122,13 @@ export function CategoryCtaCard({
       <div className="relative flex flex-1 flex-col">
         <Heading
           className={cn(
-            'font-heading text-[1.45rem] text-white',
+            'font-heading text-[1.3rem] text-white',
             headingLead(locale)
           )}
         >
           {cta.title}
         </Heading>
-        <p className="mt-2.5 max-w-[16rem] text-sm leading-7 text-white/85">
+        <p className="mt-2.5 max-w-[16rem] text-sm sm:text-[0.95rem] leading-7 text-white/85">
           {cta.text}
         </p>
         <div className="mt-auto pt-6">
@@ -131,7 +137,7 @@ export function CategoryCtaCard({
             target="_blank"
             rel="noopener noreferrer"
             className={cn(
-              buttonVariants({ variant: 'white', size: 'md' }),
+              buttonVariants({ variant: 'white', size: 'sm' }),
               'h-12 w-full'
             )}
           >

@@ -42,8 +42,8 @@ export function CtaBanner({ eyebrow, title, text, primary, secondary, artwork = 
               aria-hidden
               width={1024}
               height={1536}
-              sizes="(min-width: 1024px) 360px, 0px"
-              className="pointer-events-none absolute -end-10 -bottom-24 hidden h-[135%] w-auto object-contain opacity-40 mix-blend-screen select-none md:block"
+              sizes="(min-width: 1024px) 360px, 360px"
+              className="pointer-events-none absolute -end-10 -bottom-24 h-[135%] w-auto object-cover opacity-40 select-none md:block"
             />
           ) : null}
 

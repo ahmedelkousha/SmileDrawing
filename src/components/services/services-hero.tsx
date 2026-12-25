@@ -15,7 +15,7 @@ export function ServicesHero({
   description,
 }: {
   locale: Locale;
-  eyebrow: string;
+  eyebrow?: string;
   titleLine1: string;
   titleLine2: string;
   description: string;
@@ -26,15 +26,15 @@ export function ServicesHero({
     <section className="relative overflow-hidden bg-hero pt-36 pb-16 text-white md:pt-44 md:pb-24">
       <HeroBackdrop />
       <div className="container-shell relative z-10">
-        <Eyebrow tone="dark">{eyebrow}</Eyebrow>
+        {eyebrow && <Eyebrow tone="dark">{eyebrow}</Eyebrow>}
 
         <div className="mt-7 grid gap-7 lg:grid-cols-12 lg:items-end lg:gap-12">
           <h1
             className={cn(
               'font-heading text-white lg:col-span-8',
               isArabic
-                ? 'text-[2.5rem] sm:text-[2.5rem] lg:text-[2.8rem] xl:text-[3rem]'
-                : 'text-[2.65rem] sm:text-[2.5rem] lg:text-[2.35rem] xl:text-[3rem]'
+                ? 'text-[2.2rem] sm:text-[2.5rem] lg:text-[2.8rem] xl:text-[3rem]'
+                : 'text-[2.2rem] sm:text-[2.5rem] lg:text-[2.35rem] xl:text-[3rem]'
             )}
           >
             {titleLine1}{' '}<span className="text-accent-strong">{titleLine2}</span>

@@ -164,6 +164,7 @@ src/
     home/                   hero, stats, services preview, why, journey, results, doctors, testimonials, faq, blog, cta
     cards/                  service-card, doctor-card, post-card, testimonial-card
     carousels/carousel.tsx  SwiperJS wrapper (RTL aware, custom prev/next, A11y + Keyboard, optional equal-height slides)
+    carousels/doctors-carousel.tsx  Home doctors center-stage slider (flat 82% side shrink, auto-advance, dots, pause/play)
     gallery/                before-after-slider, gallery-explorer (filters + lightbox)
     services/ blog/         services-hero, services-grid, category-card, blog-explorer, post-body, share-buttons
     forms/                  booking-form, contact-form, redirect-overlay, form-field
@@ -172,7 +173,7 @@ src/
     legal/                  legal-page
     motion/                 gsap.ts (registers ScrollTrigger once), reveal.tsx (Reveal, Stagger), count-up.tsx
     sections/               cta-banner
-    ui/                     button (cva variants), accordion, eyebrow, section-heading, hero-backdrop (PageHero), smart-image, states, star-rating
+    ui/                     button (cva variants), accordion, eyebrow, section-heading, hero-backdrop (PageHero), smart-image, states, star-rating, brush-stroke
   content/legal.ts          bilingual privacy policy + terms content
   i18n/                     routing.ts (ar default, en, always prefix), request.ts, navigation.ts
   lib/
@@ -207,6 +208,8 @@ public/images/              brand logos, doctor posters (.png), services, galler
 - FAQ accordion (`ui/accordion.tsx`, Base UI): single-open by default (`openFirst`), open trigger gets a bronze icon; carousels use `rounded` nav buttons.
 - Services cards: the numbered category cards (`category-card.tsx`, built by `getServiceCategoryCards` in `src/lib/service-category-cards.ts`) are shared by the services page grid and the home services carousel. Numbers, titles, descriptions and tag phrases live in `serviceCategoryCards` (`src/lib/categories.ts`) and `services.cards.*` in the message catalogs; tags deep-link to the matching service pages, "book consultation" opens prefilled WhatsApp, and the dark CTA tile closes the set (eighth grid cell / last carousel slide).
 - "Why Smile Drawing?" (`home/why-section.tsx`): five feature cards with pastel icon tiles on a white band — listen first, treatment plan, specialties in one place, doctors with varied expertise, follow-up. The row wraps as a centered 3 + 2 layout on desktop (`lg`), 2 + 2 + 1 on tablet (`sm`), stacked on phones; cards in the same row share a height. Copy lives in `home.why.features.f1…f5`.
+- Home doctors showcase (`home/doctors-preview.tsx` + `carousels/doctors-carousel.tsx`): eyebrow + serif headline "أياد ترسم ابتسامتك" on white, then a full-bleed dark-teal stage with a flat, centered Swiper row. The centered portrait is full size, every side portrait shrinks to 82% anchored bottom-center (driven per slide from Swiper's real-time `progress`, so the scale morphs during drags and 1 s slides), with a champagne brush flourish floating above the active portrait. Peeking cards at the stage edges fade via a CSS mask. Under the row, only the active doctor's name + specialty are shown (serif name, animated in on change, linking to the profile); controls are prev / 6 dots / next / pause-play. Autoplay advances every 4.2 s, loops both ways, pauses on hover and on keyboard focus inside the showcase, and is disabled (with the pause button hidden) under `prefers-reduced-motion`. Arrow keys, Home and End steer the slider only while focus is inside it. Below the stage: "تعرف على أطبائنا" + short subtitle + a bronze-brush-underlined link to `/doctors` with an arrow badge.
+- Doctor cards (`cards/doctor-card.tsx`, used on `/doctors` and related doctors): white `rounded-3xl` card, pale-teal `9:10` portrait panel with the cut-out portrait at 90% and a floating years-of-experience pill, then specialty (teal), serif name, an education block (graduation icon tile + label + degree), and a "View profile" footer. The whole card is one stretched link to `/doctors/[slug]`; no WhatsApp shortcut on the card (booking lives on the profile page and CTA banner).
 - Fonts via `next/font`: `El_Messiri` + `Alexandria` (Arabic) and `Instrument_Serif` + `Inter` (English). `html[lang]` maps `--font-display` / `--font-body`. `.font-heading` sets its own weights — never combine it with Tailwind `font-*` weight utilities (the English serif ships in one weight).
 - Icons: `react-icons/ri` (Remix) and `react-icons/fa6` (Font Awesome 6).
 - `cva`-based `buttonVariants` (`accent | navy | whatsapp | outline | outline-light | white | ghost`, sizes `sm | md | lg | icon`) is applied to links via `cn(buttonVariants(...))`.
@@ -227,7 +230,7 @@ public/images/              brand logos, doctor posters (.png), services, galler
 | --- | --- |
 | `next-intl` | Locale routing (`ar`/`en`), request proxy (`src/proxy.ts`), server/client translations. |
 | `gsap`, `@gsap/react` | Scroll-triggered reveal animations; registered once in `motion/gsap.ts`, `gsap.matchMedia` respects `prefers-reduced-motion`. |
-| `swiper` | Home carousels (RTL aware). Needs `swiper-no-swiping` on before/after sliders inside slides. |
+| `swiper` | Generic home carousels + the doctors center-stage showcase (RTL aware). Needs `swiper-no-swiping` on before/after sliders inside slides. |
 | `@base-ui/react` | Accessible accordion primitives used by the FAQ (`ui/accordion.tsx`). |
 | `zod` | Client-side validation of the booking/contact forms. |
 | `date-fns` | Arabic/English date formatting (`ar-SA`, `en-US`). |
@@ -246,10 +249,10 @@ public/images/              brand logos, doctor posters (.png), services, galler
 - [x] Bilingual `/ar` (RTL) + `/en` (LTR) routes, language switcher on the same path, localized metadata + `hreflang`.
 - [x] Fixed header (transparent white logo over dark heroes with hours + socials top strip from `md` up → solid white with color logo and collapsed strip on scroll/open), desktop nav from `xl`, full-screen mobile menu, Book Now.
 - [x] Footer (teal gradient, large white logo, nav, top services, contact + hours, socials), floating WhatsApp button, scroll-to-top.
-- [x] Home: full-bleed image hero (Firestore-driven headline/subtitle), animated stats, services carousel (same 01–07 numbered category cards + dark WhatsApp tile, equal-height slides), why-us (five cards: listen first, treatment plan, specialties in one place, doctors, follow-up), journey steps, featured before/after results, doctors carousel, testimonials carousel, FAQ preview (intro + top 5 accordion), latest posts carousel, CTA.
+- [x] Home: full-bleed image hero (Firestore-driven headline/subtitle), animated stats, services carousel (same 01–07 numbered category cards + dark WhatsApp tile, equal-height slides), why-us (five cards: listen first, treatment plan, specialties in one place, doctors, follow-up), journey steps, featured before/after results, doctors center-stage showcase (looping autoplay carousel + "meet our doctors" block and link), testimonials carousel, FAQ preview (intro + top 5 accordion), latest posts carousel, CTA.
 - [x] About (story, vision/mission, values, facilities, technology, certifications, CTA).
 - [x] Services: dark split hero (large display title with the supporting paragraph beside it) + 4×2 card grid (RTL-mirrored, 2-up on tablet, stacked on phones): seven numbered category cards (01–07) with service tag links and a prefilled WhatsApp "book consultation" CTA, plus a dark teal WhatsApp CTA tile as the eighth card (the same cards power the home services carousel); service detail pages (overview, benefits, steps, FAQs, related cases, sticky booking card, related services, CTA).
-- [x] Doctors listing + profile (bio, education, specialty, years, booking card, more doctors).
+- [x] Doctors listing (portrait with years pill, specialty, serif name, education block, profile link; whole card links to the profile) + profile (bio, education, specialty, years, booking card, more doctors).
 - [x] Gallery (category filter, draggable before/after sliders, lightbox, placeholder note).
 - [x] Booking page (how booking works, Zod-validated form, preselection via query params, "redirecting to WhatsApp" overlay with manual link + back, info sidebar).
 - [x] Blog listing (search + pagination) and post page (light-markdown body, share buttons + copy link, related posts, CTA).
@@ -262,7 +265,7 @@ public/images/              brand logos, doctor posters (.png), services, galler
 
 - [ ] **Gallery before/after images** are illustrative samples (`placeholder: true`) — the "before" images are neon-green tinted versions so they are obviously not real clinical photos. Replace with consented real cases and set `placeholder: false`.
 - [ ] **Testimonials** (`t-1…t-8`) are sample reviews written to demonstrate the layout. Replace with real approved reviews.
-- [ ] **Doctor photos** are the clinic's official posters with the logo and an Arabic name plate baked in; they are shown uncropped (`object-top`) in a 4:5 frame. Replace with clean portraits when available.
+- [ ] **Doctor photos** are the clinic's brand-framed cut-out portraits (gold/teal ribbon) placed on a pale-teal `9:10` panel (`scale-90 object-top`) in the showcase and cards. Replace with clean high-resolution portraits if the clinic has them (or remove the scale/frame offset if using full-bleed photos).
 - [ ] **Social links** (`settings.socials`) point to platform home pages (`instagram.com`, `snapchat.com`, `tiktok.com`, `x.com`) until the official accounts are supplied.
 - [ ] **Map embed** uses a generic Google Maps query for Palestine Street, Jeddah; replace `mapEmbedUrl` with the clinic's exact embed.
 - [ ] **Blog articles** are educational drafts — have the medical team review before publishing updates.

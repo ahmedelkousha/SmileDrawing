@@ -1,76 +1,66 @@
 import { useLocale, useTranslations } from "next-intl";
-import { FaWhatsapp } from "react-icons/fa6";
-import { RiArrowRightLine } from "react-icons/ri";
+import { RiArrowRightLine, RiGraduationCapLine } from "react-icons/ri";
 import { Link } from "@/i18n/navigation";
 import { SmartImage } from "@/components/ui/smart-image";
-import { buildDoctorInquiryMessage, buildWhatsAppLink } from "@/lib/whatsapp";
 import type { Doctor, Locale } from "@/types";
 
-/** Doctor card: official portrait + specialty + WhatsApp booking shortcut. */
-export function DoctorCard({ doctor, whatsappNumber }: { doctor: Doctor; whatsappNumber: string }) {
+/**
+ * Doctor card: official portrait + specialty + education + profile link.
+ * The whole card is one link to the doctor page; the portrait is decorative
+ * because the doctor's name labels the link.
+ */
+export function DoctorCard({ doctor }: { doctor: Doctor }) {
   const locale = useLocale() as Locale;
   const t = useTranslations("doctors");
   const tc = useTranslations("common");
   const name = doctor.name[locale];
-  const whatsappUrl = buildWhatsAppLink({
-    phone: whatsappNumber,
-    message: buildDoctorInquiryMessage(locale, name),
-  });
 
   return (
-    <article className="group relative flex h-full w-full flex-col overflow-hidden rounded-3xl border border-border/70 bg-card transition-all duration-300 hover:-translate-y-1.5">
-      <Link
-        href={`/doctors/${doctor.slug}`}
-        className="relative block aspect-[4/5] overflow-hidden bg-sky-pale outline-none after:absolute after:inset-0 after:z-10 focus-visible:after:ring-2 focus-visible:after:ring-ring"
-        tabIndex={-1}
-        aria-hidden
-      >
+    <article className="group relative flex h-full w-full flex-col overflow-hidden rounded-3xl border border-border/70 bg-card transition-all duration-300 hover:border-sky/40">
+      <div className="relative aspect-[9/10] overflow-hidden bg-sky-pale">
         <SmartImage
           src={doctor.photoUrl}
           alt=""
           fill
-          sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 92vw"
-          className="object-cover object-top transition-transform duration-700 scale-90"
+          sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 92vw"
+          className="scale-90 object-cover object-top transition-transform duration-700 group-hover:scale-[0.94]"
         />
-      </Link>
+        <span className="absolute end-2 top-2 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1.5 text-[0.7rem] leading-none font-semibold text-sky-strong shadow-soft backdrop-blur">
+          <span className="font-heading text-[0.7rem] sm:text-xs lg:text-sm leading-none text-navy">{doctor.yearsExperience}</span>{" "}
+          {tc("yearsLabel")}
+        </span>
+      </div>
 
-      <div className="flex flex-1 flex-col p-5 md:p-6">
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <h3 className="font-heading text-xl text-foreground md:text-[1.35rem]">
-              <Link
-                href={`/doctors/${doctor.slug}`}
-                className="outline-none after:absolute after:inset-0 after:z-0 focus-visible:after:ring-2 focus-visible:after:ring-ring"
-              >
-                {name}
-              </Link>
-            </h3>
-            <p className="mt-2 text-sm leading-6 font-semibold text-sky-strong">{doctor.specialty[locale]}</p>
-          </div>
-          <span className="shrink-0 rounded-2xl bg-sky-pale px-3 py-2 text-center text-sky-strong">
-            <span className="block font-heading text-xl leading-none">{doctor.yearsExperience}</span>
-            <span className="mt-1 block text-[0.62rem] leading-tight font-semibold">{tc("yearsLabel")}</span>
+      <div className="flex flex-1 flex-col p-3 md:p-3">
+        <p className="text-[0.7rem] sm:text-xs leading-6 font-semibold text-sky-strong">{doctor.specialty[locale]}</p>
+        <h3 className="font-heading mt-1.5 text-sm sm:text-xl text-foreground">
+          <Link
+            href={`/doctors/${doctor.slug}`}
+            className="outline-none after:absolute after:inset-0 after:z-0 after:rounded-3xl focus-visible:after:ring-2 focus-visible:after:ring-ring"
+          >
+            {name}
+          </Link>
+        </h3>
+
+        {/* <div className="mt-5 flex items-start gap-3 border-t border-border/70 pt-4">
+          <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-sky-pale text-sky-strong">
+            <RiGraduationCapLine className="size-[1.15rem]" aria-hidden />
           </span>
+          <div className="min-w-0">
+            <p className="text-[0.7rem] font-semibold text-muted-foreground">{t("educationTitle")}</p>
+            <p className="mt-1 text-sm leading-6 text-foreground/85">{doctor.education[locale]}</p>
+          </div>
         </div>
 
-        <div className="mt-5 flex flex-1 items-end justify-between gap-3 border-t border-border/70 pt-4">
-          <span className="inline-flex items-center gap-2 text-sm font-semibold text-sky-strong transition-colors group-hover:text-navy">
+        <div className="mt-auto flex items-center justify-between gap-3 pt-5">
+          <span className="inline-flex items-center gap-2 text-sm font-semibold text-sky-strong transition-colors duration-300 group-hover:text-navy">
             {t("profileCta")}
             <RiArrowRightLine
               aria-hidden
               className="size-4 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1"
             />
           </span>
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`${t("bookCta")}: ${name}`}
-            className="relative z-10 grid size-10 shrink-0 place-items-center rounded-full bg-accent text-accent-foreground shadow-soft transition-all duration-300 hover:scale-105 hover:bg-accent-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-          >
-            <FaWhatsapp className="size-[1.15rem]" aria-hidden />
-          </a>
-        </div>
+        </div> */}
       </div>
     </article>
   );

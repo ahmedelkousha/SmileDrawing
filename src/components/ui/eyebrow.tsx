@@ -26,13 +26,13 @@ export function Eyebrow({
         className
       )}
     >
-      <span
+      {/* <span
         aria-hidden
         className={cn(
           'size-1.5 rounded-full',
           tone === 'dark' ? 'bg-accent-strong' : 'bg-sky'
         )}
-      />
+      /> */}
       {children}
     </span>
   );
