@@ -1,6 +1,7 @@
 import {
   RiFacebookCircleLine,
   RiInstagramLine,
+  RiMapPinLine,
   RiSnapchatLine,
   RiTiktokLine,
   RiTimeLine,
@@ -20,12 +21,14 @@ export type SocialLinks = Partial<Record<keyof typeof ICONS, string>>;
 
 type HeaderTopBarProps = {
   hours: string;
+  address: string;
+  mapLink: string;
   socials: SocialLinks;
   collapsed: boolean;
 };
 
-/** Opening hours and social links; shown from md up and tucked away once the header turns solid. */
-export function HeaderTopBar({ hours, socials, collapsed }: HeaderTopBarProps) {
+/** Opening hours, location and social links; tucked away once the header turns solid. */
+export function HeaderTopBar({ hours, address, mapLink, socials, collapsed }: HeaderTopBarProps) {
   return (
     <div
       className={cn(
@@ -33,13 +36,26 @@ export function HeaderTopBar({ hours, socials, collapsed }: HeaderTopBarProps) {
         collapsed ? "invisible max-h-0 border-b-0" : "visible max-h-10",
       )}
     >
-      <div className="container-shell flex h-10 items-center justify-between gap-2 sm:text-xs text-[0.6rem]">
-        <p className="flex items-center gap-2">
-          <RiTimeLine className="size-4" aria-hidden />
-          {hours}
-        </p>
+      <div className="container-shell flex h-10 items-center justify-between gap-2 text-[0.6rem] sm:text-xs">
+        <div className="flex min-w-0 items-center gap-3 sm:gap-5">
+          <p className="flex items-center gap-1.5">
+            <RiTimeLine className="size-4 shrink-0" aria-hidden />
+            {hours}
+          </p>
 
-        <ul className="flex items-center gap-3.5">
+          <a
+            href={mapLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={address}
+            className="flex min-w-0 items-center gap-1.5 rounded-sm transition-colors hover:text-accent-strong focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
+          >
+            <RiMapPinLine className="size-4 shrink-0 text-accent-strong" aria-hidden />
+            <span className="hidden truncate md:inline">{address}</span>
+          </a>
+        </div>
+
+        <ul className="flex shrink-0 items-center gap-3.5">
           {(Object.keys(ICONS) as (keyof typeof ICONS)[]).map((key) => {
             const href = socials[key];
             if (!href) return null;

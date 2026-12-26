@@ -7,7 +7,7 @@ export async function HomeCta({ whatsappUrl }: { whatsappUrl: string }) {
 
   return (
     <CtaBanner
-      eyebrow={t("eyebrow")}
+      // eyebrow={t("eyebrow")}
       title={t("title")}
       text={t("text")}
       primary={{ label: t("primary"), href: whatsappUrl, external: true }}

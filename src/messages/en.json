@@ -181,7 +181,7 @@
     "cta": {
       "eyebrow": "Start today",
       "title": "Your smile deserves the best of care",
-      "text": "Our team is ready to answer your questions and book the appointment that suits you. Message us now and we'll take care of the rest.",
+      "text": "Our team is ready to answer your questions and book the appointment that suits you.",
       "primary": "Book via WhatsApp",
       "secondary": "Explore services"
     }
@@ -260,7 +260,7 @@
   "services": {
     "hero": {
       "eyebrow": "Our services",
-      "titleLine1": "Everything you need...",
+      "titleLine1": "Everything you need for your teeth",
       "titleLine2": "in one place",
       "subtitle": "From your first check-up to the final cosmetic touch, we're with you every step of the way."
     },

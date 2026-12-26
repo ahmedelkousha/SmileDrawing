@@ -21,13 +21,15 @@ type SiteHeaderProps = {
   whatsappUrl: string;
   hours: LocalizedString;
   socials: SocialLinks;
+  address: LocalizedString;
+  mapLink: string;
 };
 
 const CONTROL_BASE =
   "grid size-11 shrink-0 place-items-center transition-colors";
 
 /** Fixed header: transparent over dark heroes, solid card background after scrolling. */
-export function SiteHeader({ logoUrl, logoWhiteUrl, clinicName, phone, whatsappUrl, hours, socials }: SiteHeaderProps) {
+export function SiteHeader({ logoUrl, logoWhiteUrl, clinicName, phone, whatsappUrl, hours, socials, address, mapLink }: SiteHeaderProps) {
   const t = useTranslations("nav");
   const locale = useLocale() as Locale;
   const pathname = usePathname();
@@ -74,8 +76,13 @@ export function SiteHeader({ logoUrl, logoWhiteUrl, clinicName, phone, whatsappU
           solid ? "bg-card/95 shadow-soft backdrop-blur-xl" : "bg-transparent",
         )}
       >
-        <HeaderTopBar hours={hours[locale]} socials={socials} collapsed={solid} />
-
+<HeaderTopBar
+  hours={hours[locale]}
+  address={address[locale]}
+  mapLink={mapLink}
+  socials={socials}
+  collapsed={solid}
+/>
         <div className="container-shell flex h-20 items-center justify-between gap-3 lg:h-[5.5rem]">
           <Link
             href="/"

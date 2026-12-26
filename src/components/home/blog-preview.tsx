@@ -20,9 +20,9 @@ export async function BlogPreview({ posts }: { posts: Post[] }) {
       <div className="container-shell">
         <Reveal>
           <SectionHeading
-            eyebrow={t("eyebrow")}
+            // eyebrow={t("eyebrow")}
             title={t("title")}
-            description={t("subtitle")}
+            // description={t("subtitle")}
             action={
               <Link href="/blog" className={cn(buttonVariants({ variant: "outline", size: "md" }))}>
                 {t("cta")}

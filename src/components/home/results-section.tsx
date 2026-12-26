@@ -29,15 +29,15 @@ export async function ResultsSection({ gallery, services }: { gallery: GalleryIt
         <Reveal>
           <SectionHeading
             tone="dark"
-            eyebrow={t("eyebrow")}
+            // eyebrow={t("eyebrow")}
             title={t("title")}
-            description={t("subtitle")}
-            action={
-              <Link href="/gallery" className={cn(buttonVariants({ variant: "outline-light", size: "md" }))}>
-                {t("cta")}
-                <RiArrowRightLine className="size-4 rtl:rotate-180" aria-hidden />
-              </Link>
-            }
+            // description={t("subtitle")}
+            // action={
+            //   <Link href="/gallery" className={cn(buttonVariants({ variant: "outline-light", size: "md" }))}>
+            //     {t("cta")}
+            //     <RiArrowRightLine className="size-4 rtl:rotate-180" aria-hidden />
+            //   </Link>
+            // }
           />
         </Reveal>
 
@@ -57,10 +57,10 @@ export async function ResultsSection({ gallery, services }: { gallery: GalleryIt
                   caption={item.caption[locale]}
                   sizes="(min-width: 1024px) 380px, (min-width: 640px) 45vw, 90vw"
                 />
-                <div className="flex flex-1 flex-col px-3 pt-4 pb-3">
-                  <Chip className="self-start">{serviceTitle(item.serviceSlug)}</Chip>
-                  <p className="font-heading mt-3 text-lg leading-snug text-foreground">{item.caption[locale]}</p>
-                  <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+                <div className="flex flex-1 flex-col px-3 pt-4 pb-2">
+                  <Chip className="self-center">{serviceTitle(item.serviceSlug)}</Chip>
+                  {/* <p className="font-heading mt-3 text-lg leading-snug text-foreground">{item.caption[locale]}</p> */}
+                  <p className="mt-3 flex items-center justify-center gap-1.5 text-xs font-medium text-muted-foreground">
                     <RiDragMove2Line className="size-4 text-sky-strong" aria-hidden />
                     {t("hint")}
                   </p>

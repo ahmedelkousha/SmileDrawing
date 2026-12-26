@@ -1,4 +1,4 @@
-import { RiArrowRightLine } from 'react-icons/ri';
+import { RiArrowRightLine, RiWhatsappLine } from 'react-icons/ri';
 import { buttonVariants } from '@/components/ui/button';
 import { Link } from '@/i18n/navigation';
 import type {
@@ -32,30 +32,24 @@ export function CategoryCard({
   return (
     <article className="group flex h-full w-full flex-col rounded-2xl border border-border/70 bg-card p-3 sm:p-6 text-start transition-all duration-300 hover:border-sky/35 hover:border">
       {/* <img className="absolute inset-0 opacity-10 bg-cover" src="/images/brand/logo-transparent.png" alt="" />   */}
-      <span
-        aria-hidden
-        className="relative text-[0.72rem] leading-none font-bold tracking-[0.16em] text-sky-strong"
-      >
-        {card.number}
-          <img
-          className="absolute w-14 opacity-55 bg-cover inset-0 top-0 start-auto"
-          src="/images/brand/logo-transparent.png"
-          alt=""
-        />
-      </span>
 
-      <Heading
-        className={cn(
-          'relative font-heading mt-5 text-[1.3rem] text-secondary',
-          headingLead(locale)
-        )}
-      >
-        {card.title}
-      </Heading>
+      <div className="mt-2 flex flex-row items-center justify-between">
+        <Heading
+          className={cn(
+            'relative font-heading text-[1rem] sm:text-[1.3rem] text-secondary',
+            headingLead(locale)
+          )}
+        >
+          {card.title}
+        </Heading>
 
-      <p className="mt-2.5 text-sm sm:text-[0.95rem] leading-7 text-muted-foreground md:leading-8">
+        <span className="w-7 h-7 text-center text-white bg-primary rounded-full">
+          {card.number}
+        </span>
+      </div>
+      {/* <p className="mt-2.5 text-sm sm:text-[0.95rem] leading-7 text-muted-foreground md:leading-8">
         {card.description}
-      </p>
+      </p> */}
 
       <ul
         aria-label={card.tagsAriaLabel}
@@ -68,33 +62,40 @@ export function CategoryCard({
           >
             <Link
               href={`/services/${tag.slug}`}
-              className="relative rounded-sm underline-offset-4 transition-colors hover:text-sky-strong sm:hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+              className="relative bg-accent px-1.5 py-0.5 rounded-full underline-offset-4 transition-colors hover:text-sky-strong sm:hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             >
               {tag.label}
             </Link>
-            {index < card.tags.length - 1 ? (
-              <span aria-hidden className="text-sky/60">
-                ·
-              </span>
-            ) : null}
           </li>
         ))}
       </ul>
 
-      <a
-        href={card.whatsappUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`${card.bookCta} — ${card.title}`}
-        className="group/link mt-auto inline-flex items-center gap-1.5 self-start pt-6 text-xs sm:text-sm font-bold text-sky-strong underline-offset-4 transition-colors hover:text-navy hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-      >
-      
-        {card.bookCta}
-        <RiArrowRightLine
-          aria-hidden
-          className="size-4 transition-transform duration-300 group-hover/link:translate-x-0.5 rtl:rotate-180 rtl:group-hover/link:-translate-x-0.5"
-        />
-      </a>
+      <div className="mt-auto pt-6">
+        <a
+          href={card.whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${card.bookCta} — ${card.title}`}
+          className="group/link relative isolate flex min-h-12 w-full items-center gap-2.5 overflow-hidden rounded-md bg-accent hover:bg-cta py-1.5 ps-4 pe-1.5 text-[0.7rem] font-bold hover:text-white text-accent-foreground shadow-soft transition-all duration-300 hover:shadow-float active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none sm:text-sm"
+        >
+          {/* Light sweep on hover */}
+          {/* <span
+            aria-hidden
+            className="absolute inset-y-0 -left-1/2 -z-10 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/35 to-transparent transition-[left] duration-700 ease-out group-hover/link:left-[120%] motion-reduce:hidden"
+          /> */}
+          {/* <RiWhatsappLine
+      aria-hidden
+      className="size-5 shrink-0 transition-transform duration-300 group-hover/link:-rotate-12 group-hover/link:scale-110"
+    /> */}
+          <span className="flex-1 text-start">{card.bookCta}</span>
+          <span className="size-7 grid shrink-0 place-items-center rounded-full bg-white text-secondary">
+            <RiArrowRightLine
+              aria-hidden
+              className="size-4 transition-transform duration-300 group-hover:text-primary group-hover/link:translate-x-0.5 rtl:rotate-180 rtl:group-hover/link:-translate-x-0.5"
+            />
+          </span>
+        </a>
+      </div>
     </article>
   );
 }
@@ -128,7 +129,7 @@ export function CategoryCtaCard({
         >
           {cta.title}
         </Heading>
-        <p className="mt-2.5 max-w-[16rem] text-sm sm:text-[0.95rem] leading-7 text-white/85">
+        <p className="mt-2.5 max-w-[16rem] text-xs sm:text-[0.95rem] leading-7 text-white/85">
           {cta.text}
         </p>
         <div className="mt-auto pt-6">

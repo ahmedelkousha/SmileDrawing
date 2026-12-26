@@ -29,7 +29,7 @@ import type { Doctor, Locale } from "@/types";
 const SIDE_SHRINK = 0.18;
 const SLIDE_SPEED = 1000;
 const AUTOPLAY = {
-  delay: 4200,
+  delay: 1800,
   disableOnInteraction: false,
   pauseOnMouseEnter: true,
 } as const;
@@ -283,7 +283,7 @@ export function DoctorsCarousel({ doctors }: { doctors: Doctor[] }) {
           </Link>
         </div>
 
-        <div className="mt-4 flex items-center justify-center gap-2 sm:gap-3">
+        {/* <div className="mt-4 flex items-center justify-center gap-2 sm:gap-3">
           <button type="button" aria-label={tc("prev")} aria-controls={id} onClick={() => swiper?.slidePrev()} className={CONTROL_BUTTON}>
             <PrevIcon className="size-5" aria-hidden />
           </button>
@@ -321,7 +321,7 @@ export function DoctorsCarousel({ doctors }: { doctors: Doctor[] }) {
               {paused ? <RiPlayLine className="size-5" aria-hidden /> : <RiPauseLine className="size-5" aria-hidden />}
             </button>
           ) : null}
-        </div>
+        </div> */}
       </div>
     </div>
   );

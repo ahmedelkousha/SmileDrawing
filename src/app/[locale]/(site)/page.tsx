@@ -46,9 +46,9 @@ export default async function HomePage() {
         whatsappUrl={whatsappUrl}
       />
       <DoctorsPreview doctors={data.doctors.slice(0, 6)} />
+      <ResultsSection gallery={data.gallery.slice(0, 6)} services={data.services} />
       <WhySection />
       <JourneySection />
-      <ResultsSection gallery={data.gallery.slice(0, 6)} services={data.services} />
       <TestimonialsPreview testimonials={data.testimonials.slice(0, 8)} />
       <FaqPreview faqs={data.faqs} />
       <BlogPreview posts={data.posts} />

@@ -49,24 +49,24 @@ export async function HeroSection({
                 {settings.hero.titleLine2[locale]}
               </span>
             </h1>
-            <span className="sm:hidden block font-heading font-bold mt-[1%] sm:mt-0 text-center sm:text-start text-[2.1rem] text-white sm:text-7xl md:text-8xl xl:text-9xl">
+            <span className="sm:hidden block font-heading font-bold mt-[1%] sm:mt-0 text-center sm:text-start text-[2.1rem] text-accent-strong sm:text-7xl md:text-8xl xl:text-9xl">
               {settings.hero.titleLine1[locale]}{' '}
               {settings.hero.titleLine2[locale]}
             </span>
-            <p className="mt-0 sm:mt-6 max-w-xl text-sm sm:text-base leading-4 sm:leading-6 text-white/80 md:text-lg">
+            <p className="mt-0 sm:mt-6 max-w-xl text-center sm:text-start text-sm sm:text-base leading-4 sm:leading-6 text-white/80 md:text-lg">
               {settings.hero.subtitle[locale]}
             </p>
           </Reveal>
 
             <Reveal delay={0.16} className="mt-8 mb-8 sm:mb-0">
-              <div className="flex flex-row gap-3 sm:flex-row sm:flex-wrap">
+              <div className="flex flex-row flex-wrap w-full gap-3 sm:flex-row sm:flex-wrap">
                 <a
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={cn(
                     buttonVariants({ size: 'lg' }),
-                    'w-fit sm:w-auto'
+                    'grow sm:w-auto'
                   )}
                 >
                   <FaWhatsapp className="size-5" aria-hidden />
@@ -76,7 +76,7 @@ export async function HeroSection({
                   href="/services"
                   className={cn(
                     buttonVariants({ variant: 'outline-light', size: 'lg' }),
-                    'w-fit sm:w-auto'
+                    'grow sm:w-auto'
                   )}
                 >
                   {t('ctaSecondary')}
