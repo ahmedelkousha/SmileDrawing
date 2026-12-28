@@ -112,8 +112,8 @@ export const seedTestimonials: Testimonial[] = [
 export const seedGallery: GalleryItem[] = [
   {
     id: "case-1",
-    beforeImageUrl: "/images/gallery/case-1-before.jpg",
-    afterImageUrl: "/images/gallery/case-1-after.jpg",
+    beforeImageUrl: "/images/gallery/case-1-before.webp",
+    afterImageUrl: "/images/gallery/case-1-after.webp",
     serviceSlug: "smile-design",
     caption: {
       ar: "تصميم ابتسامة متناسق مع ملامح الوجه",
@@ -125,8 +125,8 @@ export const seedGallery: GalleryItem[] = [
   },
   {
     id: "case-2",
-    beforeImageUrl: "/images/gallery/case-2-before.jpg",
-    afterImageUrl: "/images/gallery/case-2-after.jpg",
+    beforeImageUrl: "/images/gallery/case-2-before.webp",
+    afterImageUrl: "/images/gallery/case-2-after.webp",
     serviceSlug: "veneers",
     caption: {
       ar: "ابتسامة طبيعية بعد تركيب الفينير",
@@ -138,8 +138,8 @@ export const seedGallery: GalleryItem[] = [
   },
   {
     id: "case-3",
-    beforeImageUrl: "/images/gallery/white-before.jpeg",
-    afterImageUrl: "/images/gallery/white-after.jpeg",
+    beforeImageUrl: "/images/gallery/case-3-before.webp",
+    afterImageUrl: "/images/gallery/case-3-after.webp",
     serviceSlug: "teeth-whitening",
     caption: {
       ar: "تبييض احترافي لدرجات أفتح",
@@ -151,8 +151,8 @@ export const seedGallery: GalleryItem[] = [
   },
   {
     id: "case-4",
-    beforeImageUrl: "/images/gallery/case-4-before.jpg",
-    afterImageUrl: "/images/gallery/case-4-after.jpg",
+    beforeImageUrl: "/images/gallery/case-4-before.webp",
+    afterImageUrl: "/images/gallery/case-4-after.webp",
     serviceSlug: "clear-aligners",
     caption: {
       ar: "تقويم شفاف لتصحيح اصطفاف الأسنان",
@@ -164,8 +164,8 @@ export const seedGallery: GalleryItem[] = [
   },
   {
     id: "case-5",
-    beforeImageUrl: "/images/gallery/case-5-before.jpg",
-    afterImageUrl: "/images/gallery/case-5-after.jpg",
+    beforeImageUrl: "/images/gallery/case-5-before.webp",
+    afterImageUrl: "/images/gallery/case-5-after.webp",
     serviceSlug: "veneers",
     caption: {
       ar: "قشور تجميلية متناسقة مع لون الأسنان الطبيعي",
@@ -177,8 +177,8 @@ export const seedGallery: GalleryItem[] = [
   },
   {
     id: "case-6",
-    beforeImageUrl: "/images/gallery/case-6-before.jpg",
-    afterImageUrl: "/images/gallery/case-6-after.jpg",
+    beforeImageUrl: "/images/gallery/case-6-before.webp",
+    afterImageUrl: "/images/gallery/case-6-after.webp",
     serviceSlug: "dental-implants",
     caption: {
       ar: "تعويض سن مفقود بزرعة وتاج ثابت",
@@ -187,5 +187,44 @@ export const seedGallery: GalleryItem[] = [
     placeholder: true,
     active: true,
     order: 6,
+  },
+  {
+    id: "case-7",
+    beforeImageUrl: "/images/gallery/case-7-before.webp",
+    afterImageUrl: "/images/gallery/case-7-after.webp",
+    serviceSlug: "dental-implants",
+    caption: {
+      ar: "تعويض سن مفقود بزرعة وتاج ثابت",
+      en: "Replacing a missing tooth with an implant and fixed crown",
+    },
+    placeholder: true,
+    active: true,
+    order: 7,
+  },
+  {
+    id: "case-8",
+    beforeImageUrl: "/images/gallery/case-8-before.webp",
+    afterImageUrl: "/images/gallery/case-8-after.webp",
+    serviceSlug: "dental-implants",
+    caption: {
+      ar: "تعويض سن مفقود بزرعة وتاج ثابت",
+      en: "Replacing a missing tooth with an implant and fixed crown",
+    },
+    placeholder: true,
+    active: true,
+    order: 8,
+  },
+  {
+    id: "case-9",
+    beforeImageUrl: "/images/gallery/case-9-before.webp",
+    afterImageUrl: "/images/gallery/case-9-after.webp",
+    serviceSlug: "dental-implants",
+    caption: {
+      ar: "تعويض سن مفقود بزرعة وتاج ثابت",
+      en: "Replacing a missing tooth with an implant and fixed crown",
+    },
+    placeholder: true,
+    active: true,
+    order: 9,
   },
 ];

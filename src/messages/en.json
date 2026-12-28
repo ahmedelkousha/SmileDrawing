@@ -184,6 +184,14 @@
       "text": "Our team is ready to answer your questions and book the appointment that suits you.",
       "primary": "Book via WhatsApp",
       "secondary": "Explore services"
+    },
+    "location": {
+      "title": "Find us on the map",
+      "location": "Our location",
+      "hours": "Working hours",
+      "book": "Book on WhatsApp",
+      "call": "Call to book",
+      "directions": "Get directions"
     }
   },
   "about": {
@@ -268,7 +276,11 @@
       "implants": {
         "title": "Dental Implants",
         "description": "Replace missing teeth with a plan that suits you",
-        "tags": ["Dental implants", "Implant-supported restorations", "Case assessment"]
+        "tags": [
+          "Dental implants",
+          "Implant-supported restorations",
+          "Case assessment"
+        ]
       },
       "prosthetics": {
         "title": "Prosthetics",

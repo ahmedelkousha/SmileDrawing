@@ -16,13 +16,14 @@ export async function BlogPreview({ posts }: { posts: Post[] }) {
   const tb = await getTranslations("blog");
 
   return (
-    <section className="section-pad border-t border-border/70 bg-card">
+    <section className="section-pad border-t border-border/70 bg-cta">
       <div className="container-shell">
         <Reveal>
           <SectionHeading
             // eyebrow={t("eyebrow")}
             title={t("title")}
             // description={t("subtitle")}
+            tone="dark"
             action={
               <Link href="/blog" className={cn(buttonVariants({ variant: "outline", size: "md" }))}>
                 {t("cta")}
@@ -34,6 +35,7 @@ export async function BlogPreview({ posts }: { posts: Post[] }) {
 
         <Reveal className="mt-8">
           <Carousel
+          equalHeight
             ariaLabel={tb("hero.title")}
             perView={{ base: 1, sm: 2, lg: 3 }}
             items={posts.slice(0, 6).map((post) => (

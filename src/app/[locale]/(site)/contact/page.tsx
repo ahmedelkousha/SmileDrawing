@@ -61,12 +61,12 @@ export default async function ContactPage() {
           <div className="grid items-start gap-8 lg:grid-cols-12">
             {/* Form */}
             <div className="card-surface relative overflow-hidden p-6 sm:p-8 md:p-10 lg:col-span-7">
-              <div aria-hidden className="pointer-events-none absolute -top-20 -start-20 size-56 rounded-full bg-sky-pale blur-2xl" />
+              {/* <div aria-hidden className="pointer-events-none absolute -top-20 -start-20 size-56 rounded-full bg-sky-pale blur-2xl" /> */}
               <div className="relative">
-                <span className="inline-flex items-center gap-2 rounded-full bg-sky-pale px-3.5 py-1.5 text-xs font-semibold text-sky-strong">
+                {/* <span className="inline-flex items-center gap-2 rounded-full bg-sky-pale px-3.5 py-1.5 text-xs font-semibold text-sky-strong">
                   <span aria-hidden className="size-1.5 rounded-full bg-sky" />
                   {t("form.eyebrow")}
-                </span>
+                </span> */}
                 <h2 className="font-heading mt-4 text-2xl text-foreground sm:text-[2rem]">{t("form.title")}</h2>
                 <p className="mt-3 text-sm leading-8 text-muted-foreground">{t("form.text")}</p>
                 <div className="mt-8">
@@ -78,10 +78,10 @@ export default async function ContactPage() {
             {/* Contact details */}
             <aside className="space-y-6 lg:col-span-5">
               <div className="card-surface p-6 sm:p-8">
-                <span className="inline-flex items-center gap-2 rounded-full bg-sky-pale px-3.5 py-1.5 text-xs font-semibold text-sky-strong">
+                {/* <span className="inline-flex items-center gap-2 rounded-full bg-sky-pale px-3.5 py-1.5 text-xs font-semibold text-sky-strong">
                   <span aria-hidden className="size-1.5 rounded-full bg-sky" />
                   {t("info.eyebrow")}
-                </span>
+                </span> */}
                 <h2 className="font-heading mt-4 text-2xl text-foreground sm:text-[2rem]">{t("info.title")}</h2>
 
                 <ul className="mt-7 space-y-6">

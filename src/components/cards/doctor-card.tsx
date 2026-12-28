@@ -22,6 +22,7 @@ export function DoctorCard({ doctor }: { doctor: Doctor }) {
           src={doctor.photoUrl}
           alt=""
           fill
+          loading="lazy"
           sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 92vw"
           className="scale-90 object-cover object-top transition-transform duration-700 group-hover:scale-[0.94]"
         />

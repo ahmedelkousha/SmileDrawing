@@ -66,7 +66,7 @@ export async function SiteFooter({
               width={1536}
               height={1024}
               sizes="(min-width: 1024px) 320px, 260px"
-              className="h-auto w-60 md:w-80"
+              className="h-auto w-22 md:w-34"
             />
             <p className="mt-4 max-w-sm text-sm leading-7 text-white/70">{t("about")}</p>
 

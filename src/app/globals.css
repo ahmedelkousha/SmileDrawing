@@ -20,6 +20,7 @@
 
   --color-primary: var(--primary);
   --color-secondary: var(--secondary);
+  --color-hover: var(--hover);
   --color-navy: var(--navy);
   --color-navy-deep: var(--navy-deep);
   --color-navy-soft: var(--navy-soft);
@@ -59,6 +60,7 @@
      Medium Teal #306671, Light Teal #397783 and Bronze #8D6234. */
   --primary: #397783;
   --secondary: #8d6234;
+  --hover: #cfac75;
   --background: #f3f6f5;
   --foreground: #092a35;
   --card: #ffffff;
@@ -78,7 +80,7 @@
   --sky-soft: #cfe2e1;
   --sky-pale: #e3eeed;
   /* Bronze = primary CTA background + light-surface accent; champagne = highlight on dark surfaces. */
-  --accent: #efd9ae;
+  --accent: #e1cda7;
   --accent-strong: #efd9ae;
   --accent-deep: #1bbbb8;
   --border: #d2e0df;

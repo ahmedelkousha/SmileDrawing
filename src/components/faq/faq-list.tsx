@@ -18,7 +18,7 @@ export function FaqList({ faqs, openFirst = true }: { faqs: Faq[]; openFirst?: b
           <Accordion.Item
             key={faq.id}
             value={faq.id}
-            className="group/item relative overflow-hidden rounded-md border border-border/60 bg-card shadow-soft transition-all duration-300 hover:border-accent/30 hover:shadow-card data-[open]:border-white/15 data-[open]:bg-navy-deep data-[open]:shadow-float"
+            className="group/item relative overflow-hidden rounded-md border border-border/60 bg-card shadow-soft transition-all duration-300 hover:border-accent/30 hover:shadow-card data-[open]:border-white/15 data-[open]:bg-cta data-[open]:shadow-float"
           >
             {/* Champagne hairline on the open card */}
             <span

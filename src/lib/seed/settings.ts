@@ -37,10 +37,11 @@ export const seedSettings: SiteSettings = {
     "https://www.google.com/maps?q=Palestine+Street,+Jeddah,+Saudi+Arabia&output=embed",
   // TODO: replace content — placeholder links until official accounts are provided.
   socials: {
-    instagram: "https://www.instagram.com/",
-    snapchat: "https://www.snapchat.com/",
-    tiktok: "https://www.tiktok.com/",
-    x: "https://x.com/",
+    facebook: "https://www.facebook.com/profile.php?id=61593733833031",
+    instagram: "https://www.instagram.com/smiledrawing.sa?knvt=cTB6OHhnZjRrZTBj",
+    // snapchat: "https://www.snapchat.com/",
+    tiktok: "https://www.tiktok.com/@smiledrawing?_r=1&_t=ZN-9CE3ZHlZ88E",
+    // x: "https://x.com/",
   },
   stats: [
     { value: 6, label: { ar: "عيادات مهيأة لراحتكم", en: "Clinics prepared for your comfort" } },

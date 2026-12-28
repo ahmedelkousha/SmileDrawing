@@ -97,7 +97,7 @@ export function GalleryExplorer({ gallery, services }: { gallery: GalleryItem[];
           }
         />
       ) : (
-        <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {visible.map((item) => (
             <li key={item.id}>
               <article className="flex h-full flex-col rounded-3xl border border-border/70 bg-card p-3 shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-float">

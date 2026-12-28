@@ -50,7 +50,7 @@ export function HeaderTopBar({ hours, address, mapLink, socials, collapsed }: He
             aria-label={address}
             className="flex min-w-0 items-center gap-1.5 rounded-sm transition-colors hover:text-accent-strong focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
           >
-            <RiMapPinLine className="size-4 shrink-0 text-accent-strong" aria-hidden />
+            <RiMapPinLine className="size-4 shrink-0" aria-hidden />
             <span className="hidden truncate md:inline">{address}</span>
           </a>
         </div>

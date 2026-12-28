@@ -33,26 +33,26 @@ export async function WhySection() {
           {FEATURES.map((Icon, index) => (
             <article
               key={index}
-              className="group relative flex h-full flex-col items-center overflow-hidden rounded-3xl border border-white/15 bg-navy-deep px-6 py-8 text-center text-white transition-all duration-500 hover:-translate-y-1 hover:shadow-card md:py-10"
+              className="group relative flex h-full flex-col items-center overflow-hidden rounded-3xl border border-white/15 bg-background p-5 text-center text-accent-foreground/90 transition-all duration-500 hover:-translate-y-1 md:py-10"
             >
-              <span
+              {/* <span
                 aria-hidden
                 className="absolute inset-x-8 top-0 h-px scale-x-0 bg-gradient-to-r from-transparent via-accent-strong to-transparent transition-transform duration-700 group-hover:scale-x-100"
-              />
+              /> */}
               <span
                 aria-hidden
-                className="grid size-14 place-items-center rounded-full border border-accent-strong/40 text-accent-strong"
+                className="grid size-14 place-items-center rounded-full border border-accent-strong/60 text-hover/70"
               >
                 <Icon className="size-7" />
               </span>
-              <span aria-hidden className="font-heading mt-5 text-5xl opacity-90 leading-none text-white tabular-nums">
+              {/* <span aria-hidden className="font-heading mt-5 text-5xl opacity-90 leading-none text-white tabular-nums">
                 {String(index + 1).padStart(2, "0")}
-              </span>
+              </span> */}
               <span aria-hidden className="mt-4 h-px w-10 bg-accent-strong/60" />
-              <h3 className="font-heading mt-4 text-xl text-white">
+              <h3 className="font-heading mt-4 text-lg sm:text-xl">
                 {t(`features.f${index + 1}.title`)}
               </h3>
-              <p className="mt-2 text-sm leading-7 text-white/75">
+              <p className="mt-2 text-xs sm:text-sm leading-7">
                 {t(`features.f${index + 1}.text`)}
               </p>
             </article>

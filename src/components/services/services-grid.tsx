@@ -19,7 +19,7 @@ export async function ServicesGrid({
   const { locale, cards, cta } = await getServiceCategoryCards(services, whatsappNumber);
 
   return (
-    <ul className="grid gap-3 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:gap-6">
+    <ul className="grid gap-1.5 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:gap-2">
       {cards.map((card) => (
         <li key={card.key} className="flex">
           <CategoryCard card={card} locale={locale} />

@@ -5,7 +5,7 @@ import { SmartImage } from "@/components/ui/smart-image";
 import { formatDate } from "@/lib/format";
 import type { Locale, Post } from "@/types";
 
-/** Blog post card: cover, category chip, date + reading time, title and excerpt. */
+/** Blog post card with a "Read now" bar that slides up on hover or focus. */
 export function PostCard({ post }: { post: Post }) {
   const locale = useLocale() as Locale;
   const t = useTranslations("blog");
@@ -13,7 +13,7 @@ export function PostCard({ post }: { post: Post }) {
   const title = post.title[locale];
 
   return (
-    <article className="group relative flex h-full w-full flex-col overflow-hidden rounded-3xl border border-border/70 bg-card shadow-sm hover:border-accent transition-all duration-300">
+    <article className="group relative flex h-full w-full flex-col overflow-hidden rounded-3xl border border-border/70 bg-card shadow-sm transition-all duration-300 hover:border-accent hover:shadow-card">
       <div className="relative aspect-[16/10] overflow-hidden bg-surface">
         <SmartImage
           src={post.coverImageUrl}
@@ -27,7 +27,8 @@ export function PostCard({ post }: { post: Post }) {
         </span>
       </div>
 
-      <div className="flex flex-1 flex-col p-6">
+      {/* Extra bottom space on hover devices, so the bar doesn't cover the excerpt */}
+      <div className="flex flex-1 flex-col p-5 [@media(hover:hover)]:pb-16">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-medium text-muted-foreground">
           <span className="inline-flex items-center gap-1.5">
             <RiCalendarLine className="size-3.5 text-sky" aria-hidden />
@@ -42,20 +43,21 @@ export function PostCard({ post }: { post: Post }) {
         <h3 className="font-heading mt-3 text-xl leading-snug text-foreground md:text-[1.35rem]">
           <Link
             href={`/blog/${post.slug}`}
-            className="outline-none after:absolute after:inset-0 after:z-0 focus-visible:after:ring-2 focus-visible:after:ring-ring"
+            className="outline-none after:absolute after:inset-0 after:z-10 after:rounded-3xl focus-visible:after:ring-2 focus-visible:after:ring-ring focus-visible:after:ring-inset"
           >
             {title}
           </Link>
         </h3>
-        <p className="mt-3 line-clamp-3 flex-1 text-sm leading-7 text-muted-foreground">{post.excerpt[locale]}</p>
+        <p className="mt-3 line-clamp-3 text-sm leading-7 text-muted-foreground">{post.excerpt[locale]}</p>
+      </div>
 
-        <span className="mt-6 inline-flex items-center gap-2 border-t border-border/70 pt-4 text-sm font-semibold text-sky-strong transition-colors group-hover:text-navy">
-          {t("readMore")}
-          <RiArrowRightLine
-            aria-hidden
-            className="size-4 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1"
-          />
-        </span>
+      {/* Slide-up bar: the card link sits on top, so clicking it opens the post */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-0 flex h-14 translate-y-full items-center justify-center gap-2 bg-accent text-sm font-bold text-accent-foreground transition-transform duration-500 ease-out group-focus-within:translate-y-0 group-hover:translate-y-0 motion-reduce:transition-none"
+      >
+        {t("readMore")}
+        <RiArrowRightLine className="size-4 rtl:rotate-180" />
       </div>
     </article>
   );

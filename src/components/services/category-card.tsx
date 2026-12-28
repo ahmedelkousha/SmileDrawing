@@ -53,16 +53,17 @@ export function CategoryCard({
 
       <ul
         aria-label={card.tagsAriaLabel}
-        className="mt-3 flex flex-wrap items-center gap-x-1 gap-y-0.5 text-[0.65rem] sm:text-xs leading-6 text-muted-foreground"
+        className="mt-3 flex flex-col flex-wrap items-start gap-x-1 gap-y-0.5 text-[0.65rem] sm:text-xs leading-6 text-muted-foreground"
       >
         {card.tags.map((tag, index) => (
           <li
             key={`${tag.slug}-${index}`}
             className="inline-flex items-center gap-x-1"
           >
+            ●
             <Link
               href={`/services/${tag.slug}`}
-              className="relative bg-accent px-1.5 py-0.5 rounded-full underline-offset-4 transition-colors hover:text-sky-strong sm:hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+              className="relative underline px-1 py-0.5 rounded-full underline-offset-4 transition-colors hover:text-sky-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             >
               {tag.label}
             </Link>
@@ -76,7 +77,7 @@ export function CategoryCard({
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`${card.bookCta} — ${card.title}`}
-          className="group/link relative isolate flex min-h-12 w-full items-center gap-2.5 overflow-hidden rounded-md bg-accent hover:bg-cta py-1.5 ps-4 pe-1.5 text-[0.7rem] font-bold hover:text-white text-accent-foreground shadow-soft transition-all duration-300 hover:shadow-float active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none sm:text-sm"
+          className="group/link relative isolate flex min-h-12 w-full items-center gap-2.5 overflow-hidden rounded-md bg-accent hover:bg-primary py-1.5 ps-4 pe-1.5 text-[0.7rem] font-bold hover:text-white text-accent-foreground shadow-soft transition-all duration-300 hover:shadow-float active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none sm:text-sm"
         >
           {/* Light sweep on hover */}
           {/* <span
@@ -91,7 +92,7 @@ export function CategoryCard({
           <span className="size-7 grid shrink-0 place-items-center rounded-full bg-white text-secondary">
             <RiArrowRightLine
               aria-hidden
-              className="size-4 transition-transform duration-300 group-hover:text-primary group-hover/link:translate-x-0.5 rtl:rotate-180 rtl:group-hover/link:-translate-x-0.5"
+              className="size-4 transition-transform duration-300 text-accent group-hover:text-primary group-hover/link:translate-x-0.5 rtl:rotate-180 rtl:group-hover/link:-translate-x-0.5"
             />
           </span>
         </a>
@@ -116,10 +117,10 @@ export function CategoryCtaCard({
 
   return (
     <article className="relative flex h-full w-full flex-col overflow-hidden rounded-2xl bg-cta p-3 sm:p-6 text-start text-white shadow-card">
-      <div
+      {/* <div
         aria-hidden
         className="pointer-events-none absolute -top-14 -end-12 size-44 rounded-full bg-sky/25 blur-2xl"
-      />
+      /> */}
       <div className="relative flex flex-1 flex-col">
         <Heading
           className={cn(
