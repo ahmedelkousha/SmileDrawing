@@ -1,16 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { FaWhatsapp } from "react-icons/fa6";
 import { RiArrowUpLine } from "react-icons/ri";
-import { buildGeneralInquiryMessage, buildWhatsAppLink } from "@/lib/whatsapp";
+import { useSiteSettings } from "@/components/providers/site-settings-provider";
 import { cn } from "@/lib/utils";
-import type { Locale } from "@/types";
 
 /** Floating WhatsApp shortcut and back-to-top button; both appear after scrolling. */
-export function FloatingActions({ whatsappNumber }: { whatsappNumber: string }) {
-  const locale = useLocale() as Locale;
+export function FloatingActions() {
+  const { whatsappUrl } = useSiteSettings();
   const t = useTranslations("floating");
   const [showWhatsApp, setShowWhatsApp] = useState(false);
 const [showTop, setShowTop] = useState(false);
@@ -24,11 +23,6 @@ useEffect(() => {
   window.addEventListener("scroll", onScroll, { passive: true });
   return () => window.removeEventListener("scroll", onScroll);
 }, []);
-
-  const whatsappHref = buildWhatsAppLink({
-    phone: whatsappNumber,
-    message: buildGeneralInquiryMessage(locale),
-  });
 
   const scrollToTop = () => {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -44,7 +38,7 @@ useEffect(() => {
   return (
     <div className="pointer-events-none fixed inset-x-0 bottom-5 z-40 flex items-center justify-between px-4">
       <a
-        href={whatsappHref}
+        href={whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
         aria-label={t("whatsapp")}

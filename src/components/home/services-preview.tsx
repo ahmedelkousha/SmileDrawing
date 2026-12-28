@@ -6,9 +6,9 @@ import { CategoryCard, CategoryCtaCard } from "@/components/services/category-ca
 import { buttonVariants } from "@/components/ui/button";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Link } from "@/i18n/navigation";
+import { getSiteData } from "@/lib/data";
 import { getServiceCategoryCards } from "@/lib/service-category-cards";
 import { cn } from "@/lib/utils";
-import type { Service } from "@/types";
 import { ServicesGrid } from "../services/services-grid";
 import { ServicesHero } from "../services/services-hero";
 import { ServicesHeroHome } from "../services/services-hero-home";
@@ -17,17 +17,10 @@ import { ServicesHeroHome } from "../services/services-hero-home";
  * Home services carousel: the same numbered category cards (01 → 07) and dark
  * WhatsApp CTA tile used on the services page grid, presented as slides.
  */
-export async function ServicesPreview({
-  services,
-  whatsappNumber,
-  whatsappUrl,
-}: {
-  services: Service[];
-  whatsappNumber: string;
-  whatsappUrl: string;
-}) {
+export async function ServicesPreview() {
+  const { services, settings } = await getSiteData();
   if (services.length === 0) return null;
-  const { locale, cards, cta } = await getServiceCategoryCards(services, whatsappNumber);
+  const { locale, cards } = await getServiceCategoryCards(services, settings.whatsappNumber);
   if (cards.length === 0) return null;
   const t = await getTranslations({ locale, namespace: "services.hero" });
 
@@ -55,7 +48,7 @@ export async function ServicesPreview({
         </Reveal>
 
         <Reveal className="mt-8">
-          <ServicesGrid services={services} whatsappNumber={whatsappNumber} whatsappUrl={whatsappUrl} />
+          <ServicesGrid />
         </Reveal>
       </div>
     </section>

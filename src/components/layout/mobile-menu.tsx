@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { FaWhatsapp } from "react-icons/fa6";
 import { RiCalendarLine, RiPhoneLine } from "react-icons/ri";
 import { Link } from "@/i18n/navigation";
+import { useSiteSettings } from "@/components/providers/site-settings-provider";
 import { buttonVariants } from "@/components/ui/button";
 import { mainNav } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
@@ -11,14 +12,13 @@ import { cn } from "@/lib/utils";
 type MobileMenuProps = {
   open: boolean;
   pathname: string;
-  phone: string;
-  whatsappUrl: string;
   bookHref: string;
   onNavigate: () => void;
 };
 
 /** Full-screen sliding navigation panel for small screens (rendered under the fixed header). */
-export function MobileMenu({ open, pathname, phone, whatsappUrl, bookHref, onNavigate }: MobileMenuProps) {
+export function MobileMenu({ open, pathname, bookHref, onNavigate }: MobileMenuProps) {
+  const { settings, whatsappUrl } = useSiteSettings();
   const t = useTranslations("nav");
   const tc = useTranslations("common");
 
@@ -79,7 +79,7 @@ export function MobileMenu({ open, pathname, phone, whatsappUrl, bookHref, onNav
 
         <p className="mt-6 flex items-center justify-center gap-2 text-sm text-white/60">
           <RiPhoneLine className="size-4" aria-hidden />
-          <span dir="ltr">{phone}</span>
+          <span dir="ltr">{settings.phones[0]}</span>
         </p>
       </nav>
     </div>

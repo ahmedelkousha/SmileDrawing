@@ -38,10 +38,10 @@ export function ServicesHeroHome({
         </video>
         {eyebrow && <Eyebrow tone="dark">{eyebrow}</Eyebrow>}
 
-        <div className="grid gap-7 lg:grid-cols-12 lg:items-center text-center sm:text-start lg:gap-12">
+        <div className="grid gap-7 lg:grid-cols-12 text-center lg:gap-12">
           <h1
             className={cn(
-              'font-heading text-white lg:col-span-8',
+              'font-heading text-white lg:col-span-12',
               isArabic
                 ? 'text-[1.8rem] sm:text-[2.5rem] lg:text-[2.8rem] xl:text-[3rem]'
                 : 'text-[1.8rem] sm:text-[2.5rem] lg:text-[2.35rem] xl:text-[3rem]'

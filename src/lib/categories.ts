@@ -2,13 +2,13 @@ import type { LocalizedString, ServiceCategory } from "@/types";
 
 /** Service categories used for filters and badges across the site. */
 export const serviceCategories: { key: ServiceCategory; title: LocalizedString }[] = [
-  { key: "prevention", title: { ar: "الفحص والتشخيص", en: "Exams & Diagnosis" } },
+  { key: "prevention", title: { ar: "الفحص والتشخيص والوقاية", en: "Examination, Diagnosis & Prevention" } },
   { key: "restorative", title: { ar: "علاج الأسنان واللثة", en: "Dental & Gum Treatment" } },
-  { key: "prosthetics", title: { ar: "التركيبات", en: "Prosthetics" } },
+  { key: "prosthetics", title: { ar: "التركيبات وتعويض الأسنان", en: "Prosthetics & Tooth Replacement" } },
   { key: "implants", title: { ar: "زراعة الأسنان", en: "Dental Implants" } },
   { key: "orthodontics", title: { ar: "تقويم الأسنان", en: "Orthodontics" } },
-  { key: "cosmetic", title: { ar: "تجميل الأسنان", en: "Cosmetic Dentistry" } },
-  { key: "pediatric", title: { ar: "أسنان الأطفال", en: "Pediatric Dentistry" } },
+  { key: "cosmetic", title: { ar: "تجميل الأسنان والابتسامة", en: "Cosmetic & Smile Dentistry" } },
+  { key: "pediatric", title: { ar: "طب أسنان الأطفال", en: "Pediatric Dentistry" } },
 ];
 
 export const serviceCategoryKeys = serviceCategories.map((category) => category.key);
@@ -22,31 +22,59 @@ export const serviceCategoryKeys = serviceCategories.map((category) => category.
 export const serviceCategoryCards: { key: ServiceCategory; tagSlugs: string[] }[] = [
   {
     key: "implants",
-    tagSlugs: ["dental-implants", "dental-implants", "exam-and-diagnosis"],
+    tagSlugs: ["dental-implants", "implant-restorations", "implant-evaluation"],
   },
   {
     key: "prosthetics",
-    tagSlugs: ["crowns-and-bridges", "crowns-and-bridges", "dentures"],
+    tagSlugs: ["crowns", "bridges", "dentures", "implant-prosthetics"],
   },
   {
     key: "orthodontics",
-    tagSlugs: ["clear-aligners", "orthodontics", "orthodontics"],
+    tagSlugs: ["orthodontics", "clear-aligners", "traditional-braces", "orthodontic-retention"],
   },
   {
     key: "cosmetic",
-    tagSlugs: ["teeth-whitening", "veneers", "smile-design"],
+    tagSlugs: [
+      "teeth-whitening",
+      "veneers",
+      "hollywood-smile",
+      "cosmetic-fillings",
+      "tooth-reshaping",
+      "gap-closure",
+      "smile-design",
+      "cosmetic-crowns",
+    ],
   },
   {
     key: "restorative",
-    tagSlugs: ["dental-fillings", "root-canal", "gum-treatment", "tooth-extraction"],
+    tagSlugs: [
+      "dental-fillings",
+      "root-canal",
+      "gum-treatment",
+      "tooth-extraction",
+      "wisdom-tooth-extraction",
+      "broken-tooth-repair",
+    ],
   },
   {
     key: "pediatric",
-    tagSlugs: ["pediatric-dentistry", "pediatric-dentistry", "pediatric-dentistry"],
+    tagSlugs: [
+      "pediatric-dentistry",
+      "pediatric-decay-treatment",
+      "pediatric-prevention",
+      "dental-growth-monitoring",
+    ],
   },
   {
     key: "prevention",
-    tagSlugs: ["exam-and-diagnosis", "exam-and-diagnosis", "teeth-cleaning", "teeth-cleaning"],
+    tagSlugs: [
+      "exam-and-diagnosis",
+      "diagnostic-imaging",
+      "teeth-cleaning",
+      "teeth-polishing",
+      "fluoride-and-sealants",
+      "oral-hygiene-education",
+    ],
   },
 ];
 

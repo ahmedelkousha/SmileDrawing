@@ -279,38 +279,76 @@
         "tags": [
           "Dental implants",
           "Implant-supported restorations",
-          "Case assessment"
+          "Implant case evaluation"
         ]
       },
       "prosthetics": {
-        "title": "Prosthetics",
+        "title": "Prosthetics & Tooth Replacement",
         "description": "Restore the shape and function of your teeth",
-        "tags": ["Crowns", "Bridges", "Removable dentures"]
+        "tags": [
+          "Crowns",
+          "Bridges",
+          "Removable dentures",
+          "Implant-supported prosthetics"
+        ]
       },
       "orthodontics": {
         "title": "Orthodontics",
         "description": "Better alignment and a comfortable bite",
-        "tags": ["Clear", "Traditional", "Follow-up"]
+        "tags": [
+          "Orthodontics",
+          "Clear aligners",
+          "Traditional braces",
+          "Post-orthodontic follow-up"
+        ]
       },
       "cosmetic": {
-        "title": "Cosmetic Dentistry",
+        "title": "Cosmetic & Smile Dentistry",
         "description": "Finishing touches that bring out your smile",
-        "tags": ["Whitening", "Veneers", "Hollywood smile"]
+        "tags": [
+          "Teeth whitening",
+          "Veneers & cosmetic shells",
+          "Hollywood smile",
+          "Cosmetic fillings",
+          "Tooth reshaping",
+          "Gap closure",
+          "Smile design",
+          "Cosmetic crowns"
+        ]
       },
       "restorative": {
         "title": "Dental & Gum Treatment",
         "description": "Treating and preserving your natural teeth",
-        "tags": ["Fillings", "Root canal", "Gum treatment", "Extraction"]
+        "tags": [
+          "Dental fillings",
+          "Root canal treatment",
+          "Gum treatment",
+          "Tooth extraction",
+          "Wisdom tooth extraction",
+          "Broken & damaged tooth repair"
+        ]
       },
       "pediatric": {
         "title": "Pediatric Dentistry",
         "description": "Gentle care for your little ones' smiles",
-        "tags": ["Check-up", "Decay treatment", "Prevention"]
+        "tags": [
+          "Pediatric dental exam",
+          "Primary & permanent decay treatment",
+          "Pediatric preventive care",
+          "Dental growth monitoring"
+        ]
       },
       "prevention": {
-        "title": "Examination & Diagnosis",
+        "title": "Examination, Diagnosis & Prevention",
         "description": "Peace of mind starts with your first visit",
-        "tags": ["Consultation", "X-rays", "Cleaning", "Fluoride"]
+        "tags": [
+          "Dental exam & consultation",
+          "X-rays & diagnostic imaging",
+          "Teeth cleaning & scaling",
+          "Teeth polishing",
+          "Fluoride & dental sealants",
+          "Oral hygiene education"
+        ]
       }
     },
     "ctaCard": {

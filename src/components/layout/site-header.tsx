@@ -6,30 +6,20 @@ import { useLocale, useTranslations } from "next-intl";
 import { RiCalendarLine, RiCloseLine, RiMenuLine } from "react-icons/ri";
 import { Link, usePathname } from "@/i18n/navigation";
 import { buttonVariants } from "@/components/ui/button";
+import { useSiteSettings } from "@/components/providers/site-settings-provider";
 import { mainNav } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
-import type { Locale, LocalizedString } from "@/types";
-import { HeaderTopBar, type SocialLinks } from "./header-top-bar";
+import type { Locale } from "@/types";
+import { HeaderTopBar } from "./header-top-bar";
 import { LocaleSwitcher } from "./locale-switcher";
 import { MobileMenu } from "./mobile-menu";
-
-type SiteHeaderProps = {
-  logoUrl: string;
-  logoWhiteUrl: string;
-  clinicName: LocalizedString;
-  phone: string;
-  whatsappUrl: string;
-  hours: LocalizedString;
-  socials: SocialLinks;
-  address: LocalizedString;
-  mapLink: string;
-};
 
 const CONTROL_BASE =
   "grid size-11 shrink-0 place-items-center transition-colors";
 
 /** Fixed header: transparent over dark heroes, solid card background after scrolling. */
-export function SiteHeader({ logoUrl, logoWhiteUrl, clinicName, phone, whatsappUrl, hours, socials, address, mapLink }: SiteHeaderProps) {
+export function SiteHeader() {
+  const { settings } = useSiteSettings();
   const t = useTranslations("nav");
   const locale = useLocale() as Locale;
   const pathname = usePathname();
@@ -76,13 +66,7 @@ export function SiteHeader({ logoUrl, logoWhiteUrl, clinicName, phone, whatsappU
           solid ? "bg-card/95 shadow-soft backdrop-blur-xl" : "bg-transparent",
         )}
       >
-<HeaderTopBar
-  hours={hours[locale]}
-  address={address[locale]}
-  mapLink={mapLink}
-  socials={socials}
-  collapsed={solid}
-/>
+<HeaderTopBar collapsed={solid} />
         <div className="container-shell flex h-20 items-center justify-between gap-3 lg:h-[5.5rem]">
           <Link
             href="/"
@@ -91,8 +75,8 @@ export function SiteHeader({ logoUrl, logoWhiteUrl, clinicName, phone, whatsappU
             aria-label={t("home")}
           >
             <Image
-              src={logoUrl}
-              alt={clinicName[locale]}
+              src={settings.logoUrl}
+              alt={settings.clinicName[locale]}
               fill
               sizes={logoSizes}
               priority
@@ -102,7 +86,7 @@ export function SiteHeader({ logoUrl, logoWhiteUrl, clinicName, phone, whatsappU
               )}
             />
             <Image
-              src={logoWhiteUrl}
+              src={settings.logoWhiteUrl}
               alt=""
               aria-hidden
               fill
@@ -165,8 +149,6 @@ export function SiteHeader({ logoUrl, logoWhiteUrl, clinicName, phone, whatsappU
       <MobileMenu
         open={open}
         pathname={pathname}
-        phone={phone}
-        whatsappUrl={whatsappUrl}
         bookHref="/book"
         onNavigate={() => setOpen(false)}
       />

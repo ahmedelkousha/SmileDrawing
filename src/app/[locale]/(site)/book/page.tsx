@@ -108,7 +108,6 @@ export default async function BookPage({ searchParams }: PageProps) {
                 <BookingForm
                   services={data.services.map((service) => ({ slug: service.slug, title: service.title[locale] }))}
                   doctors={data.doctors.map((doctor) => ({ slug: doctor.slug, name: doctor.name[locale] }))}
-                  whatsappNumber={settings.whatsappNumber}
                   defaultService={firstParam(query.service)}
                   defaultDoctor={firstParam(query.doctor)}
                 />

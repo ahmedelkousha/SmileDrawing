@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import type { IconType } from "react-icons";
 import {
   FaFacebookF,
@@ -14,10 +14,11 @@ import { RiArrowRightLine, RiMailLine, RiMapPin2Line, RiPhoneLine, RiTimeLine } 
 import { Link } from "@/i18n/navigation";
 import { buttonVariants } from "@/components/ui/button";
 import { internationalPhone, telHref } from "@/lib/constants";
+import { getSiteData } from "@/lib/data";
+import { generalWhatsAppUrl } from "@/lib/links";
 import { mainNav } from "@/lib/navigation";
-import { buildGeneralInquiryMessage, buildWhatsAppLink } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
-import type { Locale, Service, SiteSettings, SocialLinks } from "@/types";
+import type { Locale, SocialLinks } from "@/types";
 
 const SOCIALS: { key: keyof SocialLinks; label: string; Icon: IconType }[] = [
   { key: "instagram", label: "Instagram", Icon: FaInstagram },
@@ -31,24 +32,17 @@ const SOCIALS: { key: keyof SocialLinks; label: string; Icon: IconType }[] = [
 const footerLinkClass = "text-sm text-white/70 transition-colors hover:text-accent-strong";
 
 /** Navy gradient footer: huge white logo, quick links, top services, contact + hours and socials. */
-export async function SiteFooter({
-  settings,
-  services,
-  locale,
-}: {
-  settings: SiteSettings;
-  services: Service[];
-  locale: Locale;
-}) {
-  const t = await getTranslations({ locale, namespace: "footer" });
-  const tn = await getTranslations({ locale, namespace: "nav" });
+export async function SiteFooter() {
+  const locale = (await getLocale()) as Locale;
+  const [{ settings, services }, t, tn] = await Promise.all([
+    getSiteData(),
+    getTranslations({ locale, namespace: "footer" }),
+    getTranslations({ locale, namespace: "nav" }),
+  ]);
   const year = new Date().getFullYear();
   const socials = SOCIALS.filter(({ key }) => Boolean(settings.socials[key]));
   const topServices = services.slice(0, 6);
-  const whatsappUrl = buildWhatsAppLink({
-    phone: settings.whatsappNumber,
-    message: buildGeneralInquiryMessage(locale),
-  });
+  const whatsappUrl = generalWhatsAppUrl(settings, locale);
 
   return (
     <footer className="relative overflow-hidden bg-footer text-white">

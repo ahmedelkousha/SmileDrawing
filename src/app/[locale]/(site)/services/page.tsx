@@ -47,11 +47,7 @@ export default async function ServicesPage() {
       <section className="pt-12 pb-16 md:pt-16 md:pb-24">
         <div className="container-shell">
           {data.services.length > 0 ? (
-            <ServicesGrid
-              services={data.services}
-              whatsappNumber={data.settings.whatsappNumber}
-              whatsappUrl={whatsappUrl}
-            />
+            <ServicesGrid />
           ) : (
             <EmptyState
               icon={<span aria-hidden>🦷</span>}

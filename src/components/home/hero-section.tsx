@@ -4,19 +4,19 @@ import { RiArrowRightLine } from 'react-icons/ri';
 import { Reveal } from '@/components/motion/reveal';
 import { buttonVariants } from '@/components/ui/button';
 import { Link } from '@/i18n/navigation';
+import { getSettings } from '@/lib/data';
+import { generalWhatsAppUrl } from '@/lib/links';
 import { cn } from '@/lib/utils';
-import type { Locale, SiteSettings } from '@/types';
+import type { Locale } from '@/types';
 
 /** Home hero: background image with headline, subtitle and two actions. */
-export async function HeroSection({
-  settings,
-  whatsappUrl,
-}: {
-  settings: SiteSettings;
-  whatsappUrl: string;
-}) {
+export async function HeroSection() {
   const locale = (await getLocale()) as Locale;
-  const t = await getTranslations({ locale, namespace: 'home.hero' });
+  const [settings, t] = await Promise.all([
+    getSettings(),
+    getTranslations({ locale, namespace: 'home.hero' }),
+  ]);
+  const whatsappUrl = generalWhatsAppUrl(settings, locale);
 
   return (
     <section className="relative flex h-svh items-start sm:items-center overflow-hidden pt-28 sm:pb-16 pb-10 text-white ">

@@ -7,38 +7,29 @@ import {
 } from 'react-icons/ri';
 import { Reveal } from '@/components/motion/reveal';
 import { buttonVariants } from '@/components/ui/button';
+import { getSettings } from '@/lib/data';
+import { generalWhatsAppUrl } from '@/lib/links';
 import { cn } from '@/lib/utils';
-import { buildGeneralInquiryMessage, buildWhatsAppLink } from '@/lib/whatsapp';
-import type { Locale, LocalizedString } from '@/types';
-
-type LocationSectionProps = {
-  clinicName: LocalizedString;
-  address: LocalizedString;
-  workingHours: LocalizedString;
-  workingHoursNote: LocalizedString;
-  phone: string;
-  whatsappNumber: string;
-  mapEmbedUrl: string;
-  mapLink: string;
-};
+import type { Locale } from '@/types';
 
 /** Clinic location: address, hours, booking actions and map. */
-export async function LocationSection({
-  clinicName,
-  address,
-  workingHours,
-  workingHoursNote,
-  phone,
-  whatsappNumber,
-  mapEmbedUrl,
-  mapLink,
-}: LocationSectionProps) {
+export async function LocationSection() {
   const locale = (await getLocale()) as Locale;
-  const t = await getTranslations('home.location');
-  const whatsappUrl = buildWhatsAppLink({
-    phone: whatsappNumber,
-    message: buildGeneralInquiryMessage(locale),
-  });
+  const [settings, t] = await Promise.all([
+    getSettings(),
+    getTranslations('home.location'),
+  ]);
+  const {
+    clinicName,
+    address,
+    workingHours,
+    workingHoursNote,
+    phones,
+    mapEmbedUrl,
+    mapLink,
+  } = settings;
+  const phone = phones[0];
+  const whatsappUrl = generalWhatsAppUrl(settings, locale);
 
   const details = [
     {

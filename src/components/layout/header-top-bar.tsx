@@ -1,3 +1,6 @@
+"use client";
+
+import { useLocale } from "next-intl";
 import {
   RiFacebookCircleLine,
   RiInstagramLine,
@@ -7,9 +10,11 @@ import {
   RiTimeLine,
   RiTwitterXLine,
 } from "react-icons/ri";
+import { useSiteSettings } from "@/components/providers/site-settings-provider";
 import { cn } from "@/lib/utils";
+import type { Locale, SocialLinks } from "@/types";
 
-const ICONS = {
+const ICONS: Record<keyof Omit<SocialLinks, "youtube">, { Icon: typeof RiInstagramLine; label: string }> = {
   instagram: { Icon: RiInstagramLine, label: "Instagram" },
   snapchat: { Icon: RiSnapchatLine, label: "Snapchat" },
   tiktok: { Icon: RiTiktokLine, label: "TikTok" },
@@ -17,18 +22,13 @@ const ICONS = {
   x: { Icon: RiTwitterXLine, label: "X" },
 };
 
-export type SocialLinks = Partial<Record<keyof typeof ICONS, string>>;
-
-type HeaderTopBarProps = {
-  hours: string;
-  address: string;
-  mapLink: string;
-  socials: SocialLinks;
-  collapsed: boolean;
-};
-
 /** Opening hours, location and social links; tucked away once the header turns solid. */
-export function HeaderTopBar({ hours, address, mapLink, socials, collapsed }: HeaderTopBarProps) {
+export function HeaderTopBar({ collapsed }: { collapsed: boolean }) {
+  const locale = useLocale() as Locale;
+  const { settings } = useSiteSettings();
+  const hours = settings.workingHours[locale];
+  const address = settings.address[locale];
+  const { mapLink, socials } = settings;
   return (
     <div
       className={cn(
