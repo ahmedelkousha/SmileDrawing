@@ -2,25 +2,37 @@ import type { Doctor } from "@/types";
 
 /**
  * Medical team. Photos are the clinic's official doctor portraits.
- * TODO: replace content — confirm the English spellings of the doctors' names,
- * Dr. Raneem's years of experience (placeholder below) and any additional credentials.
  */
 export const seedDoctors: Doctor[] = [
   {
     id: "dr-rahma-qarabsi",
     slug: "dr-rahma-qarabsi",
-    name: { ar: "د. رحمة قرابسي", en: "Dr. Rahma Qarabsi" },
+    name: { ar: "د. رحمة قرابصي", en: "Dr. Rahma Qarabsi" },
     specialty: {
-      ar: "استشاري جراحة اللثة التجميلية وزراعة الأسنان",
+      ar: "استشارية جراحة فم وزراعة الأسنان",
       en: "Consultant in Oral Surgery & Dental Implants",
     },
     bio: {
-      ar: "استشارية في جراحة اللثة التجميلية وزراعة الأسنان بخبرة تتجاوز عشر سنوات. تقيّم حالات الزراعة بدقة وتضع خطة علاجية متكاملة تبدأ بتشخيص العظم واللثة وتنتهي بتركيبة ثابتة ومريحة.",
-      en: "A consultant in cosmetic gum surgery and dental implants with more than ten years of experience. She carefully evaluates every implant case and builds a complete plan — from bone and gum assessment to a stable, comfortable final restoration.",
+      ar: "استشارية جراحة الفم وزراعة الأسنان بخبرة 10 سنوات، خريجة جامعة الجزائر وحاصلة على درجة الدكتوراه في طب الأسنان ودبلوم زراعة الأسنان. تقيّم الحالات الجراحية وزراعة الأسنان بدقة وتضع خطة علاجية متكاملة ومريحة.",
+      en: "A consultant in oral surgery and dental implants with 10 years of experience, holding a Doctorate in Dentistry and a Diploma in Dental Implantology from the University of Algiers. She carefully evaluates surgical and implant cases to build clear, comfortable treatment plans.",
     },
     education: {
-      ar: "بكالوريوس طب وجراحة الفم والأسنان – جامعة الجزائر",
-      en: "DDS – University of Algiers",
+      ar: "دكتوراه في طب الأسنان، ودبلوم في زراعة الأسنان – جامعة الجزائر",
+      en: "Doctorate in Dentistry & Diploma in Dental Implantology – University of Algiers",
+    },
+    cases: {
+      ar: [
+        "كافة جراحات الفم الصغرى وزراعة الأسنان",
+        "الخلع العادي وخلع أضراس العقل المطمورة",
+        "قص اللثة وتصحيح الابتسامة اللثوية وإزالة الزوائد العظمية",
+        "علاج مفصل الفك الصدغي",
+      ],
+      en: [
+        "All minor oral surgeries and dental implants",
+        "Simple extractions and impacted wisdom tooth extractions",
+        "Gum contouring, gummy smile correction, and bone spur removal",
+        "Temporomandibular joint (TMJ) treatment",
+      ],
     },
     photoUrl: "/images/doctors/dr-rahma.webp",
     yearsExperience: 10,
@@ -32,16 +44,28 @@ export const seedDoctors: Doctor[] = [
     slug: "dr-elham-abdelaziz",
     name: { ar: "د. إلهام عبدالعزيز", en: "Dr. Elham Abdelaziz" },
     specialty: {
-      ar: "أخصائية تقويم الأسنان وتقويم الفكين",
+      ar: "نائب تقويم الأسنان والوجه والفكين",
       en: "Orthodontics & Dentofacial Orthopedics Specialist",
     },
     bio: {
-      ar: "أخصائية تقويم أسنان بخبرة 18 عاماً، تجمع بين التقويم التقليدي والتقويم الشفاف. تدرس حالة الإطباق وملامح الوجه بعناية لتضع خطة تقويم تحقق ابتسامة متناسقة ووظيفة مضغ صحية.",
-      en: "An orthodontist with 18 years of experience across traditional braces and clear aligners. She studies your bite and facial balance carefully to plan treatment that delivers a harmonious smile and healthy function.",
+      ar: "نائب تقويم الأسنان والوجه والفكين بخبرة 18 سنة، حاصلة على درجة الماجستير في تقويم الأسنان والوجه والفكين من جامعة العلوم والتكنولوجيا الأردنية. تدرس الإطباق وتناسق الفكين بعناية لاختيار التقويم الأنسب لكل حالة.",
+      en: "An orthodontics and dentofacial orthopedics specialist with 18 years of experience, holding an MSc from Jordan University of Science and Technology. She carefully evaluates bite and jaw harmony to select the most suitable orthodontic approach for each patient.",
     },
     education: {
-      ar: "ماجستير تقويم الأسنان – جامعة العلوم والتكنولوجيا الأردنية",
-      en: "MSc in Orthodontics – Jordan University of Science and Technology",
+      ar: "ماجستير في تقويم الأسنان والوجه والفكين – جامعة العلوم والتكنولوجيا الأردنية",
+      en: "MSc in Orthodontics & Dentofacial Orthopedics – Jordan University of Science and Technology",
+    },
+    cases: {
+      ar: [
+        "جميع حالات التقويم العلاجي والتداخلي والوقائي",
+        "التقويم باستخدام الأجهزة الحديثة باختلاف أنواعها",
+        "التقويم بتقنية القوالب الشفافة",
+      ],
+      en: [
+        "All corrective, interceptive, and preventive orthodontic cases",
+        "Orthodontic treatment using various modern appliance systems",
+        "Clear aligner orthodontics",
+      ],
     },
     photoUrl: "/images/doctors/dr-elham.webp",
     yearsExperience: 18,
@@ -54,12 +78,30 @@ export const seedDoctors: Doctor[] = [
     name: { ar: "د. علي العماد", en: "Dr. Ali Al-Emad" },
     specialty: { ar: "طبيب أسنان عام", en: "General Dentist" },
     bio: {
-      ar: "طبيب أسنان عام بخبرة عشرين عاماً في علاج الأسنان الترميمي والحالات اليومية. معروف بدقته في التشخيص وشرح الخطة العلاجية خطوة بخطوة بأسلوب واضح ومطمئن.",
-      en: "A general dentist with twenty years of experience in restorative and everyday dental care, known for thorough diagnosis and explaining each step of the treatment plan clearly.",
+      ar: "طبيب أسنان عام بخبرة 20 سنة، خريج جامعة العلوم والتكنولوجيا وحاصل على بكالوريوس طب وجراحة الفم والأسنان. يحرص على وضع خطة علاجية كاملة لكل حالة وتقديم الرعاية اليومية بأسلوب واضح ومطمئن.",
+      en: "A general dentist with 20 years of experience and a Bachelor of Dental Surgery from the University of Science and Technology. He focuses on building a complete treatment plan for every case and delivering clear, reassuring care.",
     },
     education: {
-      ar: "بكالوريوس طب وجراحة الفم والأسنان",
-      en: "Bachelor of Dental Surgery (BDS)",
+      ar: "بكالوريوس طب وجراحة الفم والأسنان – جامعة العلوم والتكنولوجيا",
+      en: "Bachelor of Dental Surgery (BDS) – University of Science and Technology",
+    },
+    cases: {
+      ar: [
+        "وضع خطة علاجية كاملة لكل حالة",
+        "علاج التهابات اللثة وإزالة ترسبات الجير",
+        "علاج تسوس الأسنان والحشوات التجميلية",
+        "التركيبات الثابتة",
+        "علاج أسنان الأطفال",
+        "تبييض الأسنان",
+      ],
+      en: [
+        "Comprehensive treatment planning for every case",
+        "Gum inflammation treatment and tartar scaling",
+        "Dental decay treatment and cosmetic fillings",
+        "Fixed prosthetics (crowns & bridges)",
+        "Pediatric dental care",
+        "Teeth whitening",
+      ],
     },
     photoUrl: "/images/doctors/dr-ali.webp",
     yearsExperience: 20,
@@ -69,16 +111,33 @@ export const seedDoctors: Doctor[] = [
   {
     id: "dr-saber-ankid",
     slug: "dr-saber-ankid",
-    // TODO: replace content — verify the official English spelling of the name.
     name: { ar: "د. صابر عنقيد", en: "Dr. Saber Anqid" },
     specialty: { ar: "طبيب أسنان عام", en: "General Dentist" },
     bio: {
-      ar: "طبيب أسنان عام بخبرة 17 عاماً في الحشوات وعلاج العصب وخلع الأسنان، يهتم بتقديم علاج مريح وخالٍ من الألم بأسلوب يبعث الطمأنينة لدى المريض.",
-      en: "A general dentist with 17 years of experience in fillings, root canal treatment and extractions, focused on calm, comfortable and pain-conscious care.",
+      ar: "طبيب أسنان عام بخبرة 17 سنة، خريج جامعة العلوم والتكنولوجيا وحاصل على بكالوريوس طب الأسنان العام. يهتم بالتشخيص الشامل ووضع خطة علاجية متكاملة تجمع بين الراحة والدقة في مختلف العلاجات اليومية.",
+      en: "A general dentist with 17 years of experience and a Bachelor's in General Dentistry from the University of Science and Technology. He focuses on comprehensive diagnosis and tailored treatment plans that combine comfort and precision.",
     },
     education: {
-      ar: "بكالوريوس طب وجراحة الفم والأسنان",
-      en: "Bachelor of Dental Surgery (BDS)",
+      ar: "بكالوريوس طب الأسنان العام – جامعة العلوم والتكنولوجيا",
+      en: "Bachelor of General Dentistry – University of Science and Technology",
+    },
+    cases: {
+      ar: [
+        "وضع خطة علاجية كاملة لكل حالة",
+        "علاج التهابات اللثة وإزالة ترسبات الجير",
+        "علاج تسوس الأسنان والحشوات التجميلية",
+        "التركيبات الثابتة",
+        "علاج أسنان الأطفال",
+        "تبييض الأسنان",
+      ],
+      en: [
+        "Comprehensive treatment planning for every case",
+        "Gum inflammation treatment and tartar scaling",
+        "Dental decay treatment and cosmetic fillings",
+        "Fixed prosthetics (crowns & bridges)",
+        "Pediatric dental care",
+        "Teeth whitening",
+      ],
     },
     photoUrl: "/images/doctors/dr-saber.webp",
     yearsExperience: 17,
@@ -91,12 +150,30 @@ export const seedDoctors: Doctor[] = [
     name: { ar: "د. أماني العمري", en: "Dr. Amani Al-Omari" },
     specialty: { ar: "طبيبة أسنان عام", en: "General Dentist" },
     bio: {
-      ar: "طبيبة أسنان عامة تجمع بين المهارة الدقيقة والتعامل اللطيف مع المرضى، وتهتم بعلاج التسوس والحالات الوقائية وتعليم العناية اليومية بالفم.",
-      en: "A general dentist who combines precise technique with a gentle chairside manner, focusing on decay treatment, preventive care and everyday oral-health education.",
+      ar: "طبيبة أسنان عامة بخبرة 4 سنوات، خريجة كلية الرؤية وحاصلة على بكالوريوس طب وجراحة الفم والأسنان. تجمع بين الدقة السريرية والتعامل اللطيف مع المرضى في وضع الخطط العلاجية وعلاجات الأسنان اليومية.",
+      en: "A general dentist with 4 years of experience, holding a Bachelor of Dental Surgery from Al-Riyadah / Vision College (Al-Roaya). She combines clinical precision with a gentle chairside manner across comprehensive treatment planning and everyday dental care.",
     },
     education: {
-      ar: "بكالوريوس طب وجراحة الفم والأسنان – كلية الرواد",
-      en: "BDS – Al-Rowad College",
+      ar: "بكالوريوس طب وجراحة الفم والأسنان – كلية الرؤية",
+      en: "Bachelor of Dental Surgery (BDS) – Al-Roaya (Vision) College",
+    },
+    cases: {
+      ar: [
+        "وضع خطة علاجية كاملة لكل حالة",
+        "علاج التهابات اللثة وإزالة ترسبات الجير",
+        "علاج تسوس الأسنان والحشوات التجميلية",
+        "التركيبات الثابتة",
+        "علاج أسنان الأطفال",
+        "تبييض الأسنان",
+      ],
+      en: [
+        "Comprehensive treatment planning for every case",
+        "Gum inflammation treatment and tartar scaling",
+        "Dental decay treatment and cosmetic fillings",
+        "Fixed prosthetics (crowns & bridges)",
+        "Pediatric dental care",
+        "Teeth whitening",
+      ],
     },
     photoUrl: "/images/doctors/dr-amani.webp",
     yearsExperience: 4,
@@ -107,20 +184,32 @@ export const seedDoctors: Doctor[] = [
     id: "dr-raneem-alsulaiman",
     slug: "dr-raneem-alsulaiman",
     name: { ar: "د. رنيم السليمان", en: "Dr. Raneem Al-Sulaiman" },
-    specialty: {
-      ar: "طبيبة أسنان عام – تصميم الابتسامة والحشوات التجميلية",
-      en: "General Dentist – Smile Design & Composite Veneers",
-    },
+    specialty: { ar: "طبيبة أسنان عام", en: "General Dentist" },
     bio: {
-      ar: "طبيبة أسنان عامة تهتم بتصميم الابتسامة والحشوات التجميلية المباشرة (الكومبوزيت) وتجميل الأسنان بالليزر. تركز على التفاصيل الدقيقة التي تُبقي الابتسامة طبيعية ومتناسقة.",
-      en: "A general dentist focused on smile design, direct composite veneers and laser dental aesthetics. She pays close attention to the fine details that keep a smile natural and balanced.",
+      ar: "تحرص على تقديم علاجات متكاملة تجمع بين الدقة الطبية والنتائج الجمالية الطبيعية، مع الاهتمام براحة المريض واحتياجاته وتقديم خطط علاجية تناسب كل حالة.",
+      en: "Committed to providing comprehensive care that combines clinical precision with natural aesthetic results, prioritizing patient comfort and individualized treatment plans for every case.",
     },
     education: {
-      ar: "بكالوريوس طب وجراحة الفم والأسنان",
+      ar: "درجة البكالوريوس في طب وجراحة الفم والأسنان",
       en: "Bachelor of Dental Surgery (BDS)",
     },
+    cases: {
+      ar: [
+        "علاج وتجميل الأسنان بالليزر",
+        "علاج العصب بتقنيات حديثة",
+        "تجميل وترميم الأسنان",
+        "تصميم الابتسامة (Smile Design)",
+        "الحشوات التجميلية المباشرة (Direct Composite Veneers) والتركيبات السنية التجميلية",
+      ],
+      en: [
+        "Laser dental treatment and aesthetics",
+        "Modern root canal treatment techniques",
+        "Cosmetic and restorative dentistry",
+        "Smile Design",
+        "Direct composite veneers and cosmetic dental prosthetics",
+      ],
+    },
     photoUrl: "/images/doctors/dr-raneem.webp",
-    // TODO: replace content — years of experience were not provided; placeholder value.
     yearsExperience: 3,
     active: true,
     order: 6,

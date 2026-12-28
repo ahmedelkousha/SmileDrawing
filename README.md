@@ -249,10 +249,10 @@ public/images/              brand logos, doctor posters (.png), services, galler
 - [x] Bilingual `/ar` (RTL) + `/en` (LTR) routes, language switcher on the same path, localized metadata + `hreflang`.
 - [x] Fixed header (transparent white logo over dark heroes with hours + socials top strip from `md` up → solid white with color logo and collapsed strip on scroll/open), desktop nav from `xl`, full-screen mobile menu, Book Now.
 - [x] Footer (teal gradient, large white logo, nav, top services, contact + hours, socials), floating WhatsApp button, scroll-to-top.
-- [x] Home: full-bleed image hero (Firestore-driven headline/subtitle), animated stats, services carousel (same 01–07 numbered category cards + dark WhatsApp tile, equal-height slides), why-us (five cards: listen first, treatment plan, specialties in one place, doctors, follow-up), journey steps, featured before/after results, doctors center-stage showcase (looping autoplay carousel + "meet our doctors" block and link), testimonials carousel, FAQ preview (intro + top 5 accordion), latest posts carousel, CTA.
+- [x] Home: full-bleed image hero (Firestore-driven headline/subtitle), animated stats, services carousel (same 01–07 numbered category cards + dark WhatsApp tile, equal-height slides), why-us (five cards: listen first, treatment plan, specialties in one place, doctors, follow-up), journey steps, featured before/after results, doctors carousel, testimonials carousel, FAQ preview (intro + top 5 accordion), latest posts carousel, CTA.
 - [x] About (story, vision/mission, values, facilities, technology, certifications, CTA).
 - [x] Services: dark split hero (large display title with the supporting paragraph beside it) + 4×2 card grid (RTL-mirrored, 2-up on tablet, stacked on phones): seven numbered category cards (01–07) with service tag links and a prefilled WhatsApp "book consultation" CTA, plus a dark teal WhatsApp CTA tile as the eighth card (the same cards power the home services carousel); service detail pages (overview, benefits, steps, FAQs, related cases, sticky booking card, related services, CTA).
-- [x] Doctors listing (portrait with years pill, specialty, serif name, education block, profile link; whole card links to the profile) + profile (bio, education, specialty, years, booking card, more doctors).
+- [x] Doctors listing + profile (bio, education, specialty, years, booking card, more doctors).
 - [x] Gallery (category filter, draggable before/after sliders, lightbox, placeholder note).
 - [x] Booking page (how booking works, Zod-validated form, preselection via query params, "redirecting to WhatsApp" overlay with manual link + back, info sidebar).
 - [x] Blog listing (search + pagination) and post page (light-markdown body, share buttons + copy link, related posts, CTA).
@@ -265,7 +265,7 @@ public/images/              brand logos, doctor posters (.png), services, galler
 
 - [ ] **Gallery before/after images** are illustrative samples (`placeholder: true`) — the "before" images are neon-green tinted versions so they are obviously not real clinical photos. Replace with consented real cases and set `placeholder: false`.
 - [ ] **Testimonials** (`t-1…t-8`) are sample reviews written to demonstrate the layout. Replace with real approved reviews.
-- [ ] **Doctor photos** are the clinic's brand-framed cut-out portraits (gold/teal ribbon) placed on a pale-teal `9:10` panel (`scale-90 object-top`) in the showcase and cards. Replace with clean high-resolution portraits if the clinic has them (or remove the scale/frame offset if using full-bleed photos).
+- [ ] **Doctor photos** are the clinic's official posters with the logo and an Arabic name plate baked in; they are shown uncropped (`object-top`) in a 4:5 frame. Replace with clean portraits when available.
 - [ ] **Social links** (`settings.socials`) point to platform home pages (`instagram.com`, `snapchat.com`, `tiktok.com`, `x.com`) until the official accounts are supplied.
 - [ ] **Map embed** uses a generic Google Maps query for Palestine Street, Jeddah; replace `mapEmbedUrl` with the clinic's exact embed.
 - [ ] **Blog articles** are educational drafts — have the medical team review before publishing updates.

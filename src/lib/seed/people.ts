@@ -114,7 +114,7 @@ export const seedGallery: GalleryItem[] = [
     id: "case-1",
     beforeImageUrl: "/images/gallery/case-1-before.webp",
     afterImageUrl: "/images/gallery/case-1-after.webp",
-    serviceSlug: "smile-design",
+    serviceSlug: "implant-restorations",
     caption: {
       ar: "تصميم ابتسامة متناسق مع ملامح الوجه",
       en: "Smile design balanced with facial features",
@@ -140,7 +140,7 @@ export const seedGallery: GalleryItem[] = [
     id: "case-3",
     beforeImageUrl: "/images/gallery/case-3-before.webp",
     afterImageUrl: "/images/gallery/case-3-after.webp",
-    serviceSlug: "teeth-whitening",
+    serviceSlug: "orthodontics",
     caption: {
       ar: "تبييض احترافي لدرجات أفتح",
       en: "Professional whitening for a brighter shade",
@@ -153,7 +153,7 @@ export const seedGallery: GalleryItem[] = [
     id: "case-4",
     beforeImageUrl: "/images/gallery/case-4-before.webp",
     afterImageUrl: "/images/gallery/case-4-after.webp",
-    serviceSlug: "clear-aligners",
+    serviceSlug: "cosmetic-fillings",
     caption: {
       ar: "تقويم شفاف لتصحيح اصطفاف الأسنان",
       en: "Clear aligner treatment for straighter teeth",
@@ -166,7 +166,7 @@ export const seedGallery: GalleryItem[] = [
     id: "case-5",
     beforeImageUrl: "/images/gallery/case-5-before.webp",
     afterImageUrl: "/images/gallery/case-5-after.webp",
-    serviceSlug: "veneers",
+    serviceSlug: "broken-tooth-repair",
     caption: {
       ar: "قشور تجميلية متناسقة مع لون الأسنان الطبيعي",
       en: "Veneers matched to your natural tooth shade",
@@ -179,7 +179,7 @@ export const seedGallery: GalleryItem[] = [
     id: "case-6",
     beforeImageUrl: "/images/gallery/case-6-before.webp",
     afterImageUrl: "/images/gallery/case-6-after.webp",
-    serviceSlug: "dental-implants",
+    serviceSlug: "dental-fillings",
     caption: {
       ar: "تعويض سن مفقود بزرعة وتاج ثابت",
       en: "Replacing a missing tooth with an implant and fixed crown",
@@ -192,7 +192,7 @@ export const seedGallery: GalleryItem[] = [
     id: "case-7",
     beforeImageUrl: "/images/gallery/case-7-before.webp",
     afterImageUrl: "/images/gallery/case-7-after.webp",
-    serviceSlug: "dental-implants",
+    serviceSlug: "smile-design",
     caption: {
       ar: "تعويض سن مفقود بزرعة وتاج ثابت",
       en: "Replacing a missing tooth with an implant and fixed crown",
@@ -205,7 +205,7 @@ export const seedGallery: GalleryItem[] = [
     id: "case-8",
     beforeImageUrl: "/images/gallery/case-8-before.webp",
     afterImageUrl: "/images/gallery/case-8-after.webp",
-    serviceSlug: "dental-implants",
+    serviceSlug: "gum-treatment",
     caption: {
       ar: "تعويض سن مفقود بزرعة وتاج ثابت",
       en: "Replacing a missing tooth with an implant and fixed crown",
@@ -218,7 +218,7 @@ export const seedGallery: GalleryItem[] = [
     id: "case-9",
     beforeImageUrl: "/images/gallery/case-9-before.webp",
     afterImageUrl: "/images/gallery/case-9-after.webp",
-    serviceSlug: "dental-implants",
+    serviceSlug: "pediatric-decay-treatment",
     caption: {
       ar: "تعويض سن مفقود بزرعة وتاج ثابت",
       en: "Replacing a missing tooth with an implant and fixed crown",

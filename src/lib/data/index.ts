@@ -116,7 +116,7 @@ function normalizeService(raw: Raw): Service | null {
     fullDescription,
     benefits: localizedList(raw.benefits) ?? { ar: [], en: [] },
     processSteps: localizedSteps(raw.processSteps),
-    imageUrl: text(raw.imageUrl, "/images/services/clinic-interior.jpg"),
+    imageUrl: text(raw.imageUrl, "/images/services/clinic-interior.jpeg"),
     featured: raw.featured === true,
     active: raw.active !== false,
     order: num(raw.order),
@@ -129,6 +129,7 @@ function normalizeDoctor(raw: Raw): Doctor | null {
   const bio = localized(raw.bio);
   const education = localized(raw.education);
   if (!cleanText(raw.slug) || !name || !specialty || !bio || !education) return null;
+  const cases = localizedList(raw.cases);
   return {
     id: text(raw.id, raw.slug),
     slug: raw.slug,
@@ -136,6 +137,7 @@ function normalizeDoctor(raw: Raw): Doctor | null {
     specialty,
     bio,
     education,
+    ...(cases ? { cases } : {}),
     photoUrl: text(raw.photoUrl, "/images/brand/logo-transparent.png"),
     yearsExperience: num(raw.yearsExperience),
     active: raw.active !== false,
@@ -195,7 +197,7 @@ function normalizePost(raw: Raw): Post | null {
     title,
     excerpt,
     content,
-    coverImageUrl: text(raw.coverImageUrl, "/images/services/clinic-interior.jpg"),
+    coverImageUrl: text(raw.coverImageUrl, "/images/services/clinic-interior.jepg"),
     category,
     published: raw.published !== false,
     publishedAt,

@@ -14,7 +14,7 @@ export async function ServicesGrid() {
   const whatsappUrl = generalWhatsAppUrl(settings, locale);
 
   return (
-    <ul className="grid gap-1.5 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:gap-2">
+    <ul className="grid items-start sm:items-stretch gap-1.5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 lg:gap-2">
       {cards.map((card) => (
         <li key={card.key} className="flex">
           <CategoryCard card={card} locale={locale} />

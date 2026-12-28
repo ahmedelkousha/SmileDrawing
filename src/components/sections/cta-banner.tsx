@@ -47,11 +47,11 @@ export function CtaBanner({ eyebrow, title, text, primary, secondary, artwork = 
             />
           ) : null} */}
 
-          <div className="relative z-10 max-w-2xl text-center sm:text-start">
+          <div className="relative z-10 mx-auto max-w-2xl text-center">
             {eyebrow ? <Eyebrow tone="dark">{eyebrow}</Eyebrow> : null}
             <h2 className="font-heading mt-5 text-3xl text-white sm:text-4xl md:text-[2.75rem]">{title}</h2>
             <p className="mt-4 text-sm sm:text-base leading-8 text-white/75 md:text-lg">{text}</p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row justify-center sm:flex-wrap">
               {primary.external ? (
                 <a href={primary.href} target="_blank" rel="noopener noreferrer" className={primaryClass}>
                   {primary.label}

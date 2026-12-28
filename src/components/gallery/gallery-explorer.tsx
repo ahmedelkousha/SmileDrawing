@@ -14,7 +14,7 @@ import type { GalleryItem, Locale, Service, ServiceCategory } from "@/types";
 type Filter = "all" | ServiceCategory;
 
 const pillBase =
-  "inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-semibold transition-all duration-300 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
+  "inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-2.5 text-xs sm:text-sm font-semibold transition-all duration-300 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
 const pillActive = "border-navy bg-navy text-white shadow-soft";
 const pillIdle = "border-border bg-card text-foreground hover:border-sky hover:text-sky-strong";
 
@@ -64,12 +64,12 @@ export function GalleryExplorer({ gallery, services }: { gallery: GalleryItem[];
 
   return (
     <div>
-      {hasPlaceholders ? (
+      {/* {hasPlaceholders ? (
         <p className="mb-8 flex items-start gap-3 rounded-2xl border border-sky/25 bg-sky-pale px-5 py-4 text-sm leading-7 text-navy">
           <RiInformationLine className="mt-1 size-5 shrink-0 text-sky-strong" aria-hidden />
           <span>{t("placeholderNote")}</span>
         </p>
-      ) : null}
+      ) : null} */}
 
       <div role="group" aria-label={t("filterLabel")} className="no-scrollbar -mx-1 flex gap-2.5 overflow-x-auto px-1 pb-2">
         {filters.map((item) => (
@@ -111,7 +111,7 @@ export function GalleryExplorer({ gallery, services }: { gallery: GalleryItem[];
                 </div>
                 <div className="flex flex-1 flex-col px-3 pt-4 pb-2">
                   <Chip className="self-start">{serviceTitle(item.serviceSlug)}</Chip>
-                  <p className="font-heading mt-3 text-lg leading-snug text-foreground">{item.caption[locale]}</p>
+                  {/* <p className="font-heading mt-3 text-lg leading-snug text-foreground">{item.caption[locale]}</p> */}
                   <div className="mt-4 flex flex-1 items-end justify-between gap-3 border-t border-border/70 pt-3">
                     <span className="text-xs text-muted-foreground">{t("hint")}</span>
                     <button

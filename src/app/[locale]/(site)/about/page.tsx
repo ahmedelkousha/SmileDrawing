@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     path: "/about",
     title: t("title"),
     description: t("subtitle"),
-    image: "/images/services/clinic-interior.jpg",
+    image: "/images/services/clinic-interior.jpeg",
   });
 }
 
@@ -69,7 +69,7 @@ export default async function AboutPage() {
             <div className="relative">
               <div className="relative aspect-[4/5] overflow-hidden rounded-[2.5rem] bg-surface shadow-float">
                 <SmartImage
-                  src="/images/services/clinic-interior.jpg"
+                  src="/images/services/clinic-interior.jpeg"
                   alt={settings.clinicName[locale]}
                   fill
                   sizes="(min-width: 1024px) 460px, 92vw"
@@ -77,10 +77,10 @@ export default async function AboutPage() {
                 />
                 <div aria-hidden className="absolute inset-0 bg-linear-to-t from-navy/60 via-transparent to-transparent" />
               </div>
-              <div className="glass absolute -bottom-6 start-5 rounded-2xl px-5 py-4 shadow-float sm:start-8">
+              {/* <div className="glass absolute -bottom-6 start-5 rounded-2xl px-5 py-4 shadow-float sm:start-8">
                 <p className="font-heading text-3xl leading-none text-white">1447</p>
                 <p className="mt-2 max-w-40 text-xs leading-5 text-white/80">{settings.tagline[locale]}</p>
-              </div>
+              </div> */}
             </div>
           </Reveal>
 

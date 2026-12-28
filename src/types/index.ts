@@ -96,6 +96,7 @@ export type Doctor = {
   specialty: LocalizedString;
   bio: LocalizedString;
   education: LocalizedString;
+  cases?: LocalizedList;
   photoUrl: string;
   yearsExperience: number;
   active: boolean;

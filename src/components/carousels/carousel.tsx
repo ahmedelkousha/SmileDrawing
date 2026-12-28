@@ -119,10 +119,10 @@ export function Carousel({
         a11y={{ containerMessage: ariaLabel, prevSlideMessage: t("prev"), nextSlideMessage: t("next") }}
         autoplay={
           autoplay
-            ? { delay: autoplayDelay, disableOnInteraction: false, pauseOnMouseEnter: true }
+            ? { delay: autoplayDelay, disableOnInteraction: true, pauseOnMouseEnter: true }
             : false
         }
-        rewind={autoplay}
+        rewind={false}
         speed={700}
         slidesPerView={perView.base}
         spaceBetween={spaceBetween}

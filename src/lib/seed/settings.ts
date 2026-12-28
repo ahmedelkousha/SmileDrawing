@@ -31,11 +31,9 @@ export const seedSettings: SiteSettings = {
     ar: "الجمعة إجازة، وتُعلن مواعيد رمضان والأعياد لاحقاً.",
     en: "Closed on Friday. Ramadan and holiday hours will be announced later.",
   },
-  mapLink: "https://maps.app.goo.gl/DW76tj5mxiLuwkut7",
-  // TODO: replace content — use the clinic's exact Google Maps embed URL.
+  mapLink: "https://maps.app.goo.gl/PxSi6cjxTBqDSUft9",
   mapEmbedUrl:
-    "https://www.google.com/maps?q=Palestine+Street,+Jeddah,+Saudi+Arabia&output=embed",
-  // TODO: replace content — placeholder links until official accounts are provided.
+    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3711.502966709497!2d39.173756100000006!3d21.527179999999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x15c3cf9352a46379%3A0xe089b09c72913113!2z2LnZitin2K_YqSDYsdiz2YXYqSDYp9mE2KfYqNiq2LPYp9mF2KkgfCBTbWlsZSBEcmF3aW5n!5e0!3m2!1sen!2seg!4v1798450247003!5m2!1sen!2seg",
   socials: {
     facebook: "https://www.facebook.com/profile.php?id=61593733833031",
     instagram: "https://www.instagram.com/smiledrawing.sa?knvt=cTB6OHhnZjRrZTBj",

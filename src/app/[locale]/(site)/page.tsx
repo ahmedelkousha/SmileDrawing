@@ -42,7 +42,7 @@ export default async function HomePage() {
       <ServicesPreview />
       <DoctorsPreview doctors={data.doctors.slice(0, 6)} />
       <ResultsSection
-        gallery={data.gallery.slice(0, 6)}
+        gallery={data.gallery}
         services={data.services}
       />
       <WhySection />

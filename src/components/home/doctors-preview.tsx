@@ -46,13 +46,26 @@ export async function DoctorsPreview({ doctors }: { doctors: Doctor[] }) {
         className="px-2 block mx-auto drop-shadow-2xl lg:max-w-5xl translate-y-2 sm:translate-y-8"
       />
 
-      <Reveal className="" y={20}>
-        <DoctorsCarousel doctors={doctors} />
-      </Reveal>
+      <DoctorsCarousel doctors={doctors} />
 
-      <div className="container-shell">
+      <div className="relative container-shell">
         <Reveal>
-          <div className="relative isolate overflow-hidden rounded-[2.5rem] bg-cta px-6 py-12 text-center text-white shadow-card md:px-14 md:py-16 mt-18">
+          <div className="relative isolate overflow-hidden rounded-[2.5rem] px-6 h-96 text-center text-white shadow-card md:px-14 py-12 mt-18">
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-0 -z-9 size-full bg-accent-foreground/27 backdrop-blur-[2px]"
+            />
+            <video
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="auto"
+              aria-hidden
+              className="absolute inset-0 -z-10 aspect-video size-full object-cover object-center"
+            >
+              <source src="/vids/dentist-compressed.mp4" type="video/mp4" />
+            </video>
             {/* Inner champagne frame */}
             <div
               aria-hidden
@@ -62,33 +75,34 @@ export async function DoctorsPreview({ doctors }: { doctors: Doctor[] }) {
             {/* <div aria-hidden className="pointer-events-none absolute -top-24 -start-24 -z-10 size-72 rounded-full bg-sky/30 blur-3xl" /> */}
             {/* <div aria-hidden className="pointer-events-none absolute -end-24 -bottom-24 -z-10 size-72 rounded-full bg-accent/30 blur-3xl" /> */}
             {/* Watermark */}
-            <PiToothDuotone
+            {/* <PiToothDuotone
               aria-hidden
               className="pointer-events-none absolute -end-8 -top-8 -z-10 size-56 rotate-12 text-white/5"
-            />
+            /> */}
 
-            <div className="mx-auto flex max-w-2xl flex-col items-center">
-              <span
+            <div className="mx-auto flex max-w-2xl flex-col items-center justify-between h-full">
+              {/* <span
                 aria-hidden
                 className="grid size-14 place-items-center rounded-full border border-accent-strong/40 text-accent-strong"
               >
                 <PiToothDuotone className="size-7" />
-              </span>
+              </span> */}
 
-              <h2 className="font-heading mt-6 text-balance text-3xl text-white sm:text-4xl md:text-[2.8rem]">
-                {t('title')}
-              </h2>
-              <span
+              {/* <span
                 aria-hidden
                 className="mt-5 h-px w-16 bg-accent-strong/60"
-              />
-              <p className="mt-5 max-w-lg text-sm leading-7 text-white/80 md:text-base md:leading-8">
-                {t('subtitle')}
-              </p>
-
+                /> */}
+              <div>
+                <h2 className="font-heading text-balance text-3xl text-white sm:text-4xl md:text-[2.8rem]">
+                  {t('title')}
+                </h2>
+                <p className="mt-5 max-w-lg text-sm leading-7 text-white/80 md:text-base md:leading-8">
+                  {t('subtitle')}
+                </p>
+              </div>
               <Link
                 href="/doctors"
-                className="group mt-8 inline-flex min-h-14 w-full items-center justify-between gap-4 rounded-full bg-accent py-2 ps-7 pe-2 text-base font-bold text-accent-foreground outline-none transition-all duration-300 hover:-translate-y-0.5 hover:bg-hover hover:shadow-float focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-navy active:scale-[0.98] sm:w-auto"
+                className="group inline-flex min-h-14 w-full items-center justify-between gap-4 rounded-full bg-accent py-2 ps-7 pe-2 text-base font-bold text-accent-foreground outline-none transition-all duration-300 hover:-translate-y-0.5 hover:bg-hover hover:shadow-float focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-navy active:scale-[0.98] sm:w-auto"
               >
                 {t('cta')}
                 <span className="grid size-10 shrink-0 place-items-center rounded-full bg-white text-accent">
