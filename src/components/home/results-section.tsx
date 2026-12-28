@@ -43,7 +43,7 @@ export async function ResultsSection({ gallery, services }: { gallery: GalleryIt
 
         <Reveal className="mt-8">
           <Carousel
-            tone="dark"
+            tone="light"
             ariaLabel={tg("hero.title")}
             perView={{ base: 1, sm: 2, lg: 3 }}
             items={gallery.map((item) => (

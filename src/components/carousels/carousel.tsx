@@ -35,7 +35,7 @@ const NAV_BUTTON_BASE =
 
 const NAV_TONES = {
   light:
-    "border-border bg-card text-foreground shadow-soft hover:border-navy hover:bg-navy hover:text-white focus-visible:ring-ring disabled:hover:border-border disabled:hover:bg-card disabled:hover:text-foreground",
+    "border-border bg-card text-foreground shadow-soft hover:border-navy hover:bg-accent-strong focus-visible:ring-ring disabled:hover:border-border disabled:hover:bg-card disabled:hover:text-foreground",
   dark:
     "border-white/20 bg-white/10 text-white backdrop-blur hover:bg-white hover:text-navy focus-visible:ring-white disabled:hover:border-white/20 disabled:hover:bg-white/10 disabled:hover:text-white",
 } as const;
