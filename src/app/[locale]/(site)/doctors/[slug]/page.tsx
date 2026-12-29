@@ -2,13 +2,8 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { FaWhatsapp } from 'react-icons/fa6';
-import {
-  RiArrowRightLine,
-  RiBookOpenLine,
-  RiCheckLine,
-  RiGraduationCapLine,
-  RiStethoscopeLine,
-} from 'react-icons/ri';
+import { RiArrowRightLine, RiGraduationCapLine, RiStethoscopeLine } from 'react-icons/ri';
+import { DoctorAboutCard } from '@/components/doctors/doctor-about-card';
 import { DoctorCard } from '@/components/cards/doctor-card';
 import { Reveal, Stagger } from '@/components/motion/reveal';
 import { CtaBanner } from '@/components/sections/cta-banner';
@@ -114,7 +109,7 @@ export default async function DoctorDetailPage({ params }: PageProps) {
 
             <div className="lg:col-span-7">
               <Reveal direction="end">
-                <Eyebrow tone="dark">{t('hero.eyebrow')}</Eyebrow>
+                {/* <Eyebrow tone="dark">{t('hero.eyebrow')}</Eyebrow> */}
                 <h1 className="font-heading mt-5 text-[2.3rem] text-white sm:text-5xl md:text-[3.4rem]">
                   {name}
                 </h1>
@@ -133,7 +128,7 @@ export default async function DoctorDetailPage({ params }: PageProps) {
                   </div>
                 </div> */}
 
-                <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <div className="mt-8 hidden flex-col gap-3 sm:flex sm:flex-row sm:flex-wrap">
                   <a
                     href={whatsappUrl}
                     target="_blank"
@@ -170,42 +165,13 @@ export default async function DoctorDetailPage({ params }: PageProps) {
         <div className="container-shell grid items-start gap-8 lg:grid-cols-12">
           <div className="space-y-6 lg:col-span-8">
             <Reveal>
-              <article className="card-surface p-7 sm:p-9">
-                <span className="grid size-12 place-items-center rounded-2xl bg-pastel-sky text-navy">
-                  <RiBookOpenLine className="size-6" aria-hidden />
-                </span>
-                <h2 className="font-heading mt-5 text-2xl text-foreground sm:text-[2rem]">
-                  {t('aboutTitle')}
-                </h2>
-                <p className="mt-4 text-base leading-9 text-foreground/80">
-                  {doctor.bio[locale]}
-                </p>
-              </article>
+              <DoctorAboutCard
+                aboutTitle={t('aboutTitle')}
+                bio={doctor.bio[locale]}
+                casesTitle={t('casesTitle')}
+                cases={doctor.cases?.[locale]}
+              />
             </Reveal>
-
-            {doctor.cases?.[locale].length ? (
-              <Reveal delay={0.04}>
-                <article className="card-surface p-7 sm:p-9">
-                  <h2 className="font-heading text-2xl text-foreground sm:text-[1.75rem]">
-                    {t('casesTitle')}
-                  </h2>
-                  <ul className="mt-5 grid gap-3 sm:grid-cols-2">
-                    {doctor.cases[locale].map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-start gap-2.5 text-sm leading-7 text-foreground/85"
-                      >
-                        <RiCheckLine
-                          className="mt-1 size-4 shrink-0 text-accent-strong"
-                          aria-hidden
-                        />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </article>
-              </Reveal>
-            ) : null}
 
             <Reveal delay={0.08}>
               <div className="grid gap-6 sm:grid-cols-2">

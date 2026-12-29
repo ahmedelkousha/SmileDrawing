@@ -41,7 +41,7 @@ export async function WhySection() {
               /> */}
               <span
                 aria-hidden
-                className="grid size-14 place-items-center rounded-full border border-accent-strong/60 text-hover/70"
+                className="grid size-14 place-items-center rounded-full border border-accent-foreground bg-accent-foreground text-white"
               >
                 <Icon className="size-7" />
               </span>

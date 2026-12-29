@@ -205,7 +205,7 @@ export const seedGallery: GalleryItem[] = [
     id: "case-8",
     beforeImageUrl: "/images/gallery/case-8-before.webp",
     afterImageUrl: "/images/gallery/case-8-after.webp",
-    serviceSlug: "gum-treatment",
+    serviceSlug: "broken-tooth-repair",
     caption: {
       ar: "تعويض سن مفقود بزرعة وتاج ثابت",
       en: "Replacing a missing tooth with an implant and fixed crown",

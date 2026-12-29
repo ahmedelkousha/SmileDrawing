@@ -55,7 +55,7 @@ export async function SiteFooter() {
         <div className="grid gap-12 border-b border-white/10 py-16 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
             <Image
-              src={settings.logoUrl}
+              src={settings.logoWhiteUrl}
               alt={t("logoAlt")}
               width={1536}
               height={1024}

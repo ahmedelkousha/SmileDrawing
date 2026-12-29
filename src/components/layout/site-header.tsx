@@ -63,7 +63,7 @@ export function SiteHeader() {
       <header
         className={cn(
           "fixed inset-x-0 top-0 z-50 transition-all duration-300",
-          solid ? "bg-card/95 shadow-soft backdrop-blur-xl" : "bg-transparent",
+          solid ? "bg-card/95 shadow-lg sm:shadow-md backdrop-blur-lg" : "bg-transparent",
         )}
       >
 <HeaderTopBar collapsed={solid} />

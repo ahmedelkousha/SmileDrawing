@@ -15,10 +15,10 @@ import { cn } from "@/lib/utils";
 import type { Locale, SocialLinks } from "@/types";
 
 const ICONS: Record<keyof Omit<SocialLinks, "youtube">, { Icon: typeof RiInstagramLine; label: string }> = {
-  instagram: { Icon: RiInstagramLine, label: "Instagram" },
-  snapchat: { Icon: RiSnapchatLine, label: "Snapchat" },
   tiktok: { Icon: RiTiktokLine, label: "TikTok" },
+  instagram: { Icon: RiInstagramLine, label: "Instagram" },
   facebook: { Icon: RiFacebookCircleLine, label: "Facebook" },
+  snapchat: { Icon: RiSnapchatLine, label: "Snapchat" },
   x: { Icon: RiTwitterXLine, label: "X" },
 };
 
@@ -33,10 +33,10 @@ export function HeaderTopBar({ collapsed }: { collapsed: boolean }) {
     <div
       className={cn(
         "overflow-hidden border-b border-white/15 text-white/85 transition-all duration-300 md:block",
-        collapsed ? "invisible max-h-0 border-b-0" : "visible max-h-10",
+        collapsed ? "border-b-0" : "visible max-h-10",
       )}
     >
-      <div className="container-shell flex h-10 items-center justify-between gap-2 text-[0.6rem] sm:text-xs">
+      <div className={cn("container-shell flex h-10 items-center justify-between gap-2 text-[0.6rem] sm:text-xs", collapsed?'text-accent-foreground':'')}>
         <div className="flex min-w-0 items-center gap-3 sm:gap-5">
           <p className="flex items-center gap-1.5">
             <RiTimeLine className="size-4 shrink-0" aria-hidden />

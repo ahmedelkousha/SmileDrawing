@@ -39,7 +39,7 @@ export const seedSettings: SiteSettings = {
     instagram: "https://www.instagram.com/smiledrawing.sa?knvt=cTB6OHhnZjRrZTBj",
     // snapchat: "https://www.snapchat.com/",
     tiktok: "https://www.tiktok.com/@smiledrawing?_r=1&_t=ZN-9CE3ZHlZ88E",
-    // x: "https://x.com/",
+    x: "https://x.com/SmileDrawipz",
   },
   stats: [
     { value: 6, label: { ar: "عيادات مهيأة لراحتكم", en: "Clinics prepared for your comfort" } },

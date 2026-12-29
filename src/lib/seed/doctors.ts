@@ -13,8 +13,8 @@ export const seedDoctors: Doctor[] = [
       en: "Consultant in Oral Surgery & Dental Implants",
     },
     bio: {
-      ar: "استشارية جراحة الفم وزراعة الأسنان بخبرة 10 سنوات، خريجة جامعة الجزائر وحاصلة على درجة الدكتوراه في طب الأسنان ودبلوم زراعة الأسنان. تقيّم الحالات الجراحية وزراعة الأسنان بدقة وتضع خطة علاجية متكاملة ومريحة.",
-      en: "A consultant in oral surgery and dental implants with 10 years of experience, holding a Doctorate in Dentistry and a Diploma in Dental Implantology from the University of Algiers. She carefully evaluates surgical and implant cases to build clear, comfortable treatment plans.",
+      ar: "استشارية جراحة الفم وزراعة الأسنان بخبرة 10 سنوات، خريجة جامعة الجزائر وحاصلة على درجة الدكتوراه في طب الأسنان ودبلوم زراعة الأسنان.",
+      en: "A consultant in oral surgery and dental implants with 10 years of experience, holding a Doctorate in Dentistry and a Diploma in Dental Implantology from the University of Algiers.",
     },
     education: {
       ar: "دكتوراه في طب الأسنان، ودبلوم في زراعة الأسنان – جامعة الجزائر",
@@ -48,8 +48,8 @@ export const seedDoctors: Doctor[] = [
       en: "Orthodontics & Dentofacial Orthopedics Specialist",
     },
     bio: {
-      ar: "نائب تقويم الأسنان والوجه والفكين بخبرة 18 سنة، حاصلة على درجة الماجستير في تقويم الأسنان والوجه والفكين من جامعة العلوم والتكنولوجيا الأردنية. تدرس الإطباق وتناسق الفكين بعناية لاختيار التقويم الأنسب لكل حالة.",
-      en: "An orthodontics and dentofacial orthopedics specialist with 18 years of experience, holding an MSc from Jordan University of Science and Technology. She carefully evaluates bite and jaw harmony to select the most suitable orthodontic approach for each patient.",
+      ar: "نائب تقويم الأسنان والوجه والفكين بخبرة 18 سنة، حاصلة على درجة الماجستير في تقويم الأسنان والوجه والفكين من جامعة العلوم والتكنولوجيا الأردنية.",
+      en: "An orthodontics and dentofacial orthopedics specialist with 18 years of experience, holding an MSc from Jordan University of Science and Technology.",
     },
     education: {
       ar: "ماجستير في تقويم الأسنان والوجه والفكين – جامعة العلوم والتكنولوجيا الأردنية",
@@ -78,8 +78,8 @@ export const seedDoctors: Doctor[] = [
     name: { ar: "د. علي العماد", en: "Dr. Ali Al-Emad" },
     specialty: { ar: "طبيب أسنان عام", en: "General Dentist" },
     bio: {
-      ar: "طبيب أسنان عام بخبرة 20 سنة، خريج جامعة العلوم والتكنولوجيا وحاصل على بكالوريوس طب وجراحة الفم والأسنان. يحرص على وضع خطة علاجية كاملة لكل حالة وتقديم الرعاية اليومية بأسلوب واضح ومطمئن.",
-      en: "A general dentist with 20 years of experience and a Bachelor of Dental Surgery from the University of Science and Technology. He focuses on building a complete treatment plan for every case and delivering clear, reassuring care.",
+      ar: "طبيب أسنان عام بخبرة 20 سنة، خريج جامعة العلوم والتكنولوجيا وحاصل على بكالوريوس طب وجراحة الفم والأسنان.",
+      en: "A general dentist with 20 years of experience and a Bachelor of Dental Surgery from the University of Science and Technology.",
     },
     education: {
       ar: "بكالوريوس طب وجراحة الفم والأسنان – جامعة العلوم والتكنولوجيا",
@@ -114,8 +114,8 @@ export const seedDoctors: Doctor[] = [
     name: { ar: "د. صابر عنقيد", en: "Dr. Saber Anqid" },
     specialty: { ar: "طبيب أسنان عام", en: "General Dentist" },
     bio: {
-      ar: "طبيب أسنان عام بخبرة 17 سنة، خريج جامعة العلوم والتكنولوجيا وحاصل على بكالوريوس طب الأسنان العام. يهتم بالتشخيص الشامل ووضع خطة علاجية متكاملة تجمع بين الراحة والدقة في مختلف العلاجات اليومية.",
-      en: "A general dentist with 17 years of experience and a Bachelor's in General Dentistry from the University of Science and Technology. He focuses on comprehensive diagnosis and tailored treatment plans that combine comfort and precision.",
+      ar: "طبيب أسنان عام بخبرة 17 سنة، خريج جامعة العلوم والتكنولوجيا وحاصل على بكالوريوس طب الأسنان العام.",
+      en: "A general dentist with 17 years of experience and a Bachelor's in General Dentistry from the University of Science and Technology.",
     },
     education: {
       ar: "بكالوريوس طب الأسنان العام – جامعة العلوم والتكنولوجيا",
@@ -150,8 +150,8 @@ export const seedDoctors: Doctor[] = [
     name: { ar: "د. أماني العمري", en: "Dr. Amani Al-Omari" },
     specialty: { ar: "طبيبة أسنان عام", en: "General Dentist" },
     bio: {
-      ar: "طبيبة أسنان عامة بخبرة 4 سنوات، خريجة كلية الرؤية وحاصلة على بكالوريوس طب وجراحة الفم والأسنان. تجمع بين الدقة السريرية والتعامل اللطيف مع المرضى في وضع الخطط العلاجية وعلاجات الأسنان اليومية.",
-      en: "A general dentist with 4 years of experience, holding a Bachelor of Dental Surgery from Al-Riyadah / Vision College (Al-Roaya). She combines clinical precision with a gentle chairside manner across comprehensive treatment planning and everyday dental care.",
+      ar: "طبيبة أسنان عامة بخبرة 4 سنوات، خريجة كلية الرؤية وحاصلة على بكالوريوس طب وجراحة الفم والأسنان.",
+      en: "A general dentist with 4 years of experience, holding a Bachelor of Dental Surgery from Al-Riyadah / Vision College (Al-Roaya).",
     },
     education: {
       ar: "بكالوريوس طب وجراحة الفم والأسنان – كلية الرؤية",
@@ -186,8 +186,8 @@ export const seedDoctors: Doctor[] = [
     name: { ar: "د. رنيم السليمان", en: "Dr. Raneem Al-Sulaiman" },
     specialty: { ar: "طبيبة أسنان عام", en: "General Dentist" },
     bio: {
-      ar: "تحرص على تقديم علاجات متكاملة تجمع بين الدقة الطبية والنتائج الجمالية الطبيعية، مع الاهتمام براحة المريض واحتياجاته وتقديم خطط علاجية تناسب كل حالة.",
-      en: "Committed to providing comprehensive care that combines clinical precision with natural aesthetic results, prioritizing patient comfort and individualized treatment plans for every case.",
+      ar: "طبيب اسنان عام خبرة 3 سنين حاصلة درجة البكالوريوس في طب وجراحة الفم والأسنان.",
+      en: "General dentist with 3 years of experience, holding a Bachelor’s degree in Dental Medicine and Surgery.",
     },
     education: {
       ar: "درجة البكالوريوس في طب وجراحة الفم والأسنان",

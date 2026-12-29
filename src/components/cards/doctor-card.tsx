@@ -28,7 +28,7 @@ export function DoctorCard({ doctor }: { doctor: Doctor }) {
         />
         <span className="absolute end-2 top-2 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1.5 text-[0.7rem] leading-none font-semibold text-sky-strong shadow-soft backdrop-blur">
           <span className="font-heading text-[0.7rem] sm:text-xs lg:text-sm leading-none text-navy">{doctor.yearsExperience}</span>{" "}
-          {tc("yearsLabel")}
+          {tc("yearsLabel", { count: doctor.yearsExperience })}
         </span>
       </div>
 

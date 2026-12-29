@@ -39,7 +39,7 @@
     "close": "Close",
     "emptyTitle": "Nothing to show right now",
     "emptyText": "We are adding content soon — please check back shortly.",
-    "yearsLabel": "years of experience",
+    "yearsLabel": "{count, plural, one {year} other {years}}",
     "experienceLabel": "Years of experience",
     "ratingAria": "Rated {rating} out of 5",
     "skipToContent": "Skip to content",
@@ -94,7 +94,7 @@
     },
     "why": {
       "eyebrow": "Why Smile Drawing?",
-      "title": "Dentistry that elevates your experience",
+      "title": "We create the drawing… you bring the smile.",
       "subtitle": "Because every visit starts with listening and ends with a confident smile, we've cared for every detail of your journey.",
       "features": {
         "f1": {
@@ -519,7 +519,7 @@
   "testimonials": {
     "hero": {
       "eyebrow": "Patient reviews",
-      "title": "Real experiences, well-earned trust",
+      "title": "Smiles we’re proud to earn the trust of.",
       "subtitle": "What do the people who visited us say? Reviews that reflect the care experience at Smile Drawing."
     },
     "average": "Average rating",

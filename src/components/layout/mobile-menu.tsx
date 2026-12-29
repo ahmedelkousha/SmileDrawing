@@ -32,7 +32,7 @@ export function MobileMenu({ open, pathname, bookHref, onNavigate }: MobileMenuP
       role="dialog"
       aria-modal="true"
       aria-label={t("menu")}
-      className="fixed inset-0 z-40 overflow-y-auto bg-hero pt-24 pb-10 text-white xl:hidden"
+      className="fixed inset-0 z-40 overflow-y-auto bg-hero pt-32 pb-10 text-white xl:hidden"
     >
       <nav aria-label={t("menu")} className="container-shell">
         <ul className="flex flex-col gap-1">
