@@ -2,7 +2,7 @@ import type { Locale } from "@/types";
 
 /** Public site URL (no trailing slash). */
 export function getSiteUrl() {
-  return (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
+  return (process.env.NEXT_PUBLIC_SITE_URL || "https://smile-drawing.vercel.app").replace(/\/$/, "");
 }
 
 /** Fallback WhatsApp number when settings are unavailable (international format, digits only). */
