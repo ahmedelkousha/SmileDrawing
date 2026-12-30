@@ -7,7 +7,7 @@ import { PageHero } from "@/components/ui/hero-backdrop";
 import { EmptyState } from "@/components/ui/states";
 import { getSiteData } from "@/lib/data";
 import { generalWhatsAppUrl } from "@/lib/links";
-import { buildPageMetadata } from "@/lib/seo";
+import { buildPageMetadata, getFaqPageJsonLd, serializeJsonLd } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 import type { FaqCategory, Locale } from "@/types";
 
@@ -112,6 +112,14 @@ export default async function FaqPage() {
         primary={{ label: t("ctaButton"), href: generalWhatsAppUrl(data.settings, locale), external: true }}
         secondary={{ label: tn("contact"), href: "/contact" }}
       />
+      {data.faqs.length > 0 ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: serializeJsonLd(getFaqPageJsonLd(locale, data.faqs)),
+          }}
+        />
+      ) : null}
     </>
   );
 }

@@ -14,7 +14,14 @@ import { Link } from "@/i18n/navigation";
 import { getPostBySlug, getSiteData } from "@/lib/data";
 import { formatDate } from "@/lib/format";
 import { generalWhatsAppUrl } from "@/lib/links";
-import { absoluteUrl, buildPageMetadata, localePath } from "@/lib/seo";
+import {
+  absoluteUrl,
+  buildPageMetadata,
+  getBlogPostingJsonLd,
+  getBreadcrumbJsonLd,
+  localePath,
+  serializeJsonLd,
+} from "@/lib/seo";
 import type { Locale } from "@/types";
 
 type PageProps = { params: Promise<{ locale: string; slug: string }> };
@@ -158,6 +165,19 @@ export default async function BlogPostPage({ params }: PageProps) {
         }}
         secondary={{ label: tc("bookNow"), href: "/book" }}
         artwork={false}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd([
+            getBlogPostingJsonLd(locale, post, data.settings),
+            getBreadcrumbJsonLd(locale, [
+              { name: tc("home"), path: "" },
+              { name: tn("blog"), path: "/blog" },
+              { name: title, path: `/blog/${post.slug}` },
+            ]),
+          ]),
+        }}
       />
     </>
   );

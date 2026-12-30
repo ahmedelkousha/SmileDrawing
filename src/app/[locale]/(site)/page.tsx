@@ -28,7 +28,7 @@ export async function generateMetadata({
     path: '/',
     title: settings.seoDefaults.title[l],
     description: settings.seoDefaults.description[l],
-    image: '/images/family.webp',
+    image: '/images/hero-desktop.webp',
   });
 }
 

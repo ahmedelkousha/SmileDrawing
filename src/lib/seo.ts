@@ -1,6 +1,6 @@
 ﻿import type { Metadata } from "next";
 import { getSiteUrl, internationalPhone } from "./constants";
-import type { Locale, SiteSettings } from "@/types";
+import type { Doctor, Faq, Locale, Post, Service, SiteSettings } from "@/types";
 
 /** Turn a site-relative path into an absolute URL using the configured public site URL. */
 export function absoluteUrl(path = "/") {
@@ -33,7 +33,7 @@ export function buildPageMetadata({
   path = "",
   title,
   description,
-  image = "/images/family.webp",
+  image = "/images/hero-desktop.webp",
   type = "website",
 }: {
   locale: Locale;
@@ -55,6 +55,7 @@ export function buildPageMetadata({
       url,
       siteName: locale === "ar" ? "مركز رسمة الابتسامة" : "Smile Drawing",
       locale: locale === "ar" ? "ar_SA" : "en_US",
+      alternateLocale: locale === "ar" ? "en_US" : "ar_SA",
       type,
       images: [{ url: imageUrl, width: 1200, height: 630, alt: title }],
     },
@@ -65,6 +66,11 @@ export function buildPageMetadata({
       images: [imageUrl],
     },
   };
+}
+
+/** Safely serialize JSON-LD for inline script injection. */
+export function serializeJsonLd(data: unknown) {
+  return JSON.stringify(data).replace(/</g, "\\u003c");
 }
 
 /** schema.org Dentist / LocalBusiness structured data for the clinic. */
@@ -80,13 +86,14 @@ export function getDentistJsonLd(locale: Locale, settings: SiteSettings) {
     description: settings.seoDefaults.description[locale],
     url: absoluteUrl(localePath(locale)),
     logo: absoluteUrl(settings.logoUrl),
-    image: absoluteUrl("/images/family.webp"),
+    image: absoluteUrl("/images/hero-desktop.webp"),
     telephone: internationalPhone(settings.phones[0]),
     email: settings.email,
     address: {
       "@type": "PostalAddress",
       streetAddress: settings.address[locale],
       addressLocality: locale === "ar" ? "جدة" : "Jeddah",
+      addressRegion: locale === "ar" ? "مكة المكرمة" : "Makkah",
       addressCountry: "SA",
     },
     areaServed: locale === "ar" ? "جدة" : "Jeddah",
@@ -101,5 +108,85 @@ export function getDentistJsonLd(locale: Locale, settings: SiteSettings) {
     ],
     sameAs: sameAs.length ? sameAs : undefined,
     priceRange: "$$",
+  };
+}
+
+/** schema.org BreadcrumbList structured data. */
+export function getBreadcrumbJsonLd(locale: Locale, items: { name: string; path: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: absoluteUrl(localePath(locale, item.path)),
+    })),
+  };
+}
+
+/** schema.org Service structured data for a dental service detail page. */
+export function getServiceJsonLd(locale: Locale, service: Service) {
+  const site = getSiteUrl();
+  return {
+    "@context": "https://schema.org",
+    "@type": "MedicalProcedure",
+    name: service.title[locale],
+    description: service.shortDescription[locale],
+    url: absoluteUrl(localePath(locale, `/services/${service.slug}`)),
+    image: absoluteUrl(service.imageUrl),
+    provider: { "@id": `${site}/#dentist` },
+  };
+}
+
+/** schema.org Physician structured data for a doctor profile page. */
+export function getPhysicianJsonLd(locale: Locale, doctor: Doctor) {
+  const site = getSiteUrl();
+  return {
+    "@context": "https://schema.org",
+    "@type": "Physician",
+    name: doctor.name[locale],
+    description: doctor.bio[locale],
+    medicalSpecialty: doctor.specialty[locale],
+    url: absoluteUrl(localePath(locale, `/doctors/${doctor.slug}`)),
+    image: absoluteUrl(doctor.photoUrl),
+    worksFor: { "@id": `${site}/#dentist` },
+  };
+}
+
+/** schema.org BlogPosting structured data for a blog article page. */
+export function getBlogPostingJsonLd(locale: Locale, post: Post, settings: SiteSettings) {
+  const site = getSiteUrl();
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title[locale],
+    description: post.excerpt[locale],
+    datePublished: post.publishedAt,
+    inLanguage: locale,
+    url: absoluteUrl(localePath(locale, `/blog/${post.slug}`)),
+    image: absoluteUrl(post.coverImageUrl),
+    author: {
+      "@type": "Organization",
+      name: settings.clinicName[locale],
+      url: site,
+    },
+    publisher: { "@id": `${site}/#dentist` },
+  };
+}
+
+/** schema.org FAQPage structured data. */
+export function getFaqPageJsonLd(locale: Locale, faqs: Faq[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question[locale],
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer[locale],
+      },
+    })),
   };
 }

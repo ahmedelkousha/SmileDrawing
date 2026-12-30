@@ -63,7 +63,7 @@ export function SiteHeader() {
       <header
         className={cn(
           "fixed inset-x-0 top-0 z-50 transition-all duration-300",
-          solid ? "bg-card/95 shadow-lg sm:shadow-md backdrop-blur-lg" : "bg-transparent",
+          solid ? "bg-accent-foreground shadow-lg sm:shadow-md backdrop-blur-lg" : "bg-transparent",
         )}
       >
 <HeaderTopBar collapsed={solid} />
@@ -75,14 +75,14 @@ export function SiteHeader() {
             aria-label={t("home")}
           >
             <Image
-              src={settings.logoUrl}
+              src={settings.logoWhiteUrl}
               alt={settings.clinicName[locale]}
               fill
               sizes={logoSizes}
               priority
               className={cn(
                 "object-contain object-left transition-opacity duration-300 rtl:object-right",
-                solid ? "opacity-100" : "opacity-0",
+                solid ? "opacity-100" : "opacity-100",
               )}
             />
             <Image
@@ -106,11 +106,11 @@ export function SiteHeader() {
                 href={item.href}
                 aria-current={isActive(item.href) ? "page" : undefined}
                 className={cn(
-                  "rounded-md px-3 py-2 text-sm font-semibold whitespace-nowrap transition-colors",
+                  "rounded-md px-3 text-white/85 py-2 text-sm font-semibold whitespace-nowrap transition-colors",
                   solid
-                    ? "text-navy/75 hover:text-navy"
-                    : "text-white/85 hover:text-white",
-                  isActive(item.href) && (solid ? "bg-black/6 text-navy/90" : "bg-white/15 text-white"),
+                    ? " hover:bg-white/5"
+                    : " hover:text-white hover:bg-white/5",
+                  isActive(item.href) && (solid ? "bg-white/15" : "bg-white/15 text-white"),
                 )}
               >
                 {t(item.key)}
@@ -136,7 +136,7 @@ export function SiteHeader() {
                 CONTROL_BASE,
                 "xl:hidden",
                 solid
-                  ? "text-navy"
+                  ? "text-white"
                   : "text-white",
               )}
             >

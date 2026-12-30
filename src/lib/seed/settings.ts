@@ -28,8 +28,8 @@ export const seedSettings: SiteSettings = {
     en: "Saturday – Thursday: 1:00 PM – 10:00 PM",
   },
   workingHoursNote: {
-    ar: "الجمعة إجازة، وتُعلن مواعيد رمضان والأعياد لاحقاً.",
-    en: "Closed on Friday. Ramadan and holiday hours will be announced later.",
+    ar: "نعمل جميع الأيام ماعاد الجمعة إجازة.",
+    en: "We are open every day, except for Fridays.",
   },
   mapLink: "https://maps.app.goo.gl/PxSi6cjxTBqDSUft9",
   mapEmbedUrl:

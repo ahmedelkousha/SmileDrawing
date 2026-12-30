@@ -32,11 +32,11 @@ export function HeaderTopBar({ collapsed }: { collapsed: boolean }) {
   return (
     <div
       className={cn(
-        "overflow-hidden border-b border-white/15 text-white/85 transition-all duration-300 md:block",
-        collapsed ? "border-b-0" : "visible max-h-10",
+        "overflow-hidden border-b border-white/15 text-white/85 transition-all duration-100 md:block",
+        collapsed ? "" : "",
       )}
     >
-      <div className={cn("container-shell flex h-10 items-center justify-between gap-2 text-[0.6rem] sm:text-xs", collapsed?'text-accent-foreground':'')}>
+      <div className={cn("container-shell flex h-10 items-center justify-between gap-2 text-[0.6rem] sm:text-xs", collapsed?'':'')}>
         <div className="flex min-w-0 items-center gap-3 sm:gap-5">
           <p className="flex items-center gap-1.5">
             <RiTimeLine className="size-4 shrink-0" aria-hidden />

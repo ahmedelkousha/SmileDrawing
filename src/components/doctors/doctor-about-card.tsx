@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { RiBookOpenLine, RiCheckLine } from "react-icons/ri";
 import { Typewriter } from "@/components/motion/typewriter";
+import { useInView } from "@/hooks/use-in-view";
 
-/** Doctor bio and cases cards with sequenced Typewriter animation. */
+/** Doctor bio and cases cards with independent scroll-triggered Typewriter animations. */
 export function DoctorAboutCard({
   aboutTitle,
   bio,
@@ -16,61 +17,38 @@ export function DoctorAboutCard({
   casesTitle?: string;
   cases?: string[];
 }) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [inView, setInView] = useState(false);
+  const [aboutRef, aboutInView] = useInView<HTMLElement>();
+  const [casesRef, casesInView] = useInView<HTMLElement>();
+
   const [aboutTitleDone, setAboutTitleDone] = useState(false);
-  const [bioDone, setBioDone] = useState(false);
   const [casesTitleDone, setCasesTitleDone] = useState(false);
   const [casesDoneCount, setCasesDoneCount] = useState(0);
 
-  useEffect(() => {
-    const el = containerRef.current;
-    if (!el) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry?.isIntersecting) {
-          setInView(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.15 },
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <div ref={containerRef} className="space-y-6">
-      <article className="card-surface p-7 sm:p-9">
+    <div className="space-y-6">
+      <article ref={aboutRef} className="card-surface p-7 sm:p-9">
         <span className="grid size-12 place-items-center rounded-2xl bg-pastel-sky text-navy">
           <RiBookOpenLine className="size-6" aria-hidden />
         </span>
         <h2 className="font-heading mt-5 text-2xl text-foreground sm:text-[2rem]">
           <Typewriter
             text={aboutTitle}
-            start={inView}
+            start={aboutInView}
             speed={30}
             onDone={() => setAboutTitleDone(true)}
           />
         </h2>
         <p className="mt-4 text-base leading-9 text-foreground/80">
-          <Typewriter
-            text={bio}
-            start={aboutTitleDone}
-            speed={25}
-            onDone={() => setBioDone(true)}
-          />
+          <Typewriter text={bio} start={aboutTitleDone} speed={25} />
         </p>
       </article>
 
       {cases?.length && casesTitle ? (
-        <article className="card-surface p-7 sm:p-9">
+        <article ref={casesRef} className="card-surface p-7 sm:p-9">
           <h2 className="font-heading text-2xl text-foreground sm:text-[1.75rem]">
             <Typewriter
               text={casesTitle}
-              start={bioDone}
+              start={casesInView}
               speed={30}
               onDone={() => setCasesTitleDone(true)}
             />

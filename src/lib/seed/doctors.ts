@@ -186,8 +186,8 @@ export const seedDoctors: Doctor[] = [
     name: { ar: "د. رنيم السليمان", en: "Dr. Raneem Al-Sulaiman" },
     specialty: { ar: "طبيبة أسنان عام", en: "General Dentist" },
     bio: {
-      ar: "طبيب اسنان عام خبرة 3 سنين حاصلة درجة البكالوريوس في طب وجراحة الفم والأسنان.",
-      en: "General dentist with 3 years of experience, holding a Bachelor’s degree in Dental Medicine and Surgery.",
+      ar: "طبيب اسنان عام خبرة 5 سنين حاصلة درجة البكالوريوس في طب وجراحة الفم والأسنان.",
+      en: "General dentist with 5 years of experience, holding a Bachelor’s degree in Dental Medicine and Surgery.",
     },
     education: {
       ar: "درجة البكالوريوس في طب وجراحة الفم والأسنان",
@@ -210,7 +210,7 @@ export const seedDoctors: Doctor[] = [
       ],
     },
     photoUrl: "/images/doctors/dr-raneem.webp",
-    yearsExperience: 3,
+    yearsExperience: 5,
     active: true,
     order: 6,
   },

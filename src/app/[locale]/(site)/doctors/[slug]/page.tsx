@@ -15,7 +15,12 @@ import { SmartImage } from '@/components/ui/smart-image';
 import { Link } from '@/i18n/navigation';
 import { getDoctorBySlug, getSiteData } from '@/lib/data';
 import { doctorWhatsAppUrl, generalWhatsAppUrl } from '@/lib/links';
-import { buildPageMetadata } from '@/lib/seo';
+import {
+  buildPageMetadata,
+  getBreadcrumbJsonLd,
+  getPhysicianJsonLd,
+  serializeJsonLd,
+} from '@/lib/seo';
 import { cn } from '@/lib/utils';
 import type { Locale } from '@/types';
 
@@ -291,6 +296,19 @@ export default async function DoctorDetailPage({ params }: PageProps) {
           external: true,
         }}
         secondary={{ label: th('secondary'), href: '/services' }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd([
+            getPhysicianJsonLd(locale, doctor),
+            getBreadcrumbJsonLd(locale, [
+              { name: tc('home'), path: '' },
+              { name: tn('doctors'), path: '/doctors' },
+              { name: name, path: `/doctors/${doctor.slug}` },
+            ]),
+          ]),
+        }}
       />
     </>
   );
