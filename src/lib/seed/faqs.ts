@@ -113,7 +113,7 @@ export const seedFaqs: Faq[] = [
       en: "Veneers are thin shells bonded to the front surface of a tooth, mainly for cosmetic refinement, while crowns cover the entire tooth and are used when a tooth is significantly damaged. Your dentist will recommend the right option after examining your teeth.",
     },
     category: "treatments",
-    serviceSlugs: ["veneers", "crowns-and-bridges"],
+    serviceSlugs: ["veneers", "crowns", "bridges", "cosmetic-crowns"],
     active: true,
     order: 9,
   },

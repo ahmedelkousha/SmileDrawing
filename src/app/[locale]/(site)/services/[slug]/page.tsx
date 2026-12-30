@@ -24,7 +24,13 @@ import { getCategoryTitle } from "@/lib/categories";
 import { telHref } from "@/lib/constants";
 import { getServiceBySlug, getSiteData } from "@/lib/data";
 import { serviceWhatsAppUrl } from "@/lib/links";
-import { buildPageMetadata } from "@/lib/seo";
+import {
+  buildPageMetadata,
+  getBreadcrumbJsonLd,
+  getFaqPageJsonLd,
+  getServiceJsonLd,
+  serializeJsonLd,
+} from "@/lib/seo";
 import { cn } from "@/lib/utils";
 import type { Locale } from "@/types";
 
@@ -333,6 +339,20 @@ export default async function ServiceDetailPage({ params }: PageProps) {
         text={t("ctaText")}
         primary={{ label: t("ctaButton"), href: whatsappUrl, external: true }}
         secondary={{ label: tc("bookNow"), href: `/book?service=${service.slug}` }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd([
+            getServiceJsonLd(locale, service),
+            getBreadcrumbJsonLd(locale, [
+              { name: tc("home"), path: "" },
+              { name: t("breadcrumb"), path: "/services" },
+              { name: title, path: `/services/${service.slug}` },
+            ]),
+            ...(faqs.length > 0 ? [getFaqPageJsonLd(locale, faqs)] : []),
+          ]),
+        }}
       />
     </>
   );

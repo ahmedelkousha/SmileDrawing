@@ -40,7 +40,7 @@ export default async function DoctorsPage() {
       <section className="section-pad">
         <div className="container-shell">
           {data.doctors.length > 0 ? (
-            <Stagger className="grid gap-3 grid-cols-2 md:grid-cols-3 lg:grid-cols-4 lg:gap-8">
+            <Stagger className="grid gap-1.5 grid-cols-2 md:grid-cols-3 lg:grid-cols-4 lg:gap-3">
               {data.doctors.map((doctor) => (
                 <DoctorCard key={doctor.slug} doctor={doctor} />
               ))}

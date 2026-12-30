@@ -31,6 +31,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ) => {
     const languages: Record<string, string> = {};
     for (const locale of locales) languages[locale] = `${base}/${locale}${path}`;
+    languages["x-default"] = `${base}/ar${path}`;
     for (const locale of locales) {
       entries.push({
         url: `${base}/${locale}${path}`,

@@ -20,7 +20,7 @@ export function LocaleSwitcher({ solid }: { solid: boolean }) {
       className={cn(
         "inline-flex h-10 items-center gap-1.5 rounded-md border px-3.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
         solid
-          ? "border-border bg-card text-navy hover:border-sky hover:text-sky-strong focus-visible:ring-ring"
+          ? "bg-white/10 text-white border-white/25 hover:bg-white/30"
           : "border-white/25 bg-white/10 text-white hover:bg-white/20 focus-visible:ring-white",
       )}
     >

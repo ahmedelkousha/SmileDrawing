@@ -32,11 +32,11 @@ export function Reveal({
   children,
   className,
   style,
-  y = 28,
+  y = 0,
   direction,
   distance = 36,
   delay = 0,
-  duration = 0.8,
+  duration = 1,
 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   const rtl = useLocale() === "ar";

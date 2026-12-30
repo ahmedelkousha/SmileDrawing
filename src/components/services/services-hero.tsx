@@ -23,9 +23,9 @@ export function ServicesHero({
   const isArabic = locale === 'ar';
 
   return (
-    <section className="relative overflow-hidden bg-hero pt-36 pb-16 text-white md:pt-44 md:pb-24">
+    <section className="relative overflow-hidden bg-hero pt-36 sm:pb-16 text-white md:pt-44 md:pb-24">
       <HeroBackdrop />
-      <div className="container-shell relative z-10">
+      <div className="container-shell text-center sm:text-start relative z-10">
         {eyebrow && <Eyebrow tone="dark">{eyebrow}</Eyebrow>}
 
         <div className="mt-7 grid gap-7 lg:grid-cols-12 lg:items-end lg:gap-12">
@@ -41,7 +41,7 @@ export function ServicesHero({
           </h1>
 
           <div className="lg:col-span-4 lg:pb-2">
-            <p className="max-w-lg border-t border-white/20 pt-5 text-sm leading-8 text-white/85 md:text-sm md:leading-9 lg:max-w-none lg:border-s lg:border-t-0 lg:ps-6 lg:pt-0">
+            <p className="max-w-lg hidden sm:block sm:border-t border-white/20 pt-5 text-sm leading-8 text-white/85 md:text-sm md:leading-9 lg:max-w-none lg:border-s lg:border-t-0 lg:ps-6 lg:pt-0">
               {description}
             </p>
           </div>

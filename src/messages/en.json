@@ -39,7 +39,7 @@
     "close": "Close",
     "emptyTitle": "Nothing to show right now",
     "emptyText": "We are adding content soon — please check back shortly.",
-    "yearsLabel": "years of experience",
+    "yearsLabel": "{count, plural, one {year} other {years}}",
     "experienceLabel": "Years of experience",
     "ratingAria": "Rated {rating} out of 5",
     "skipToContent": "Skip to content",
@@ -94,7 +94,7 @@
     },
     "why": {
       "eyebrow": "Why Smile Drawing?",
-      "title": "Dentistry that elevates your experience",
+      "title": "We create the drawing… you bring the smile.",
       "subtitle": "Because every visit starts with listening and ends with a confident smile, we've cared for every detail of your journey.",
       "features": {
         "f1": {
@@ -181,9 +181,17 @@
     "cta": {
       "eyebrow": "Start today",
       "title": "Your smile deserves the best of care",
-      "text": "Our team is ready to answer your questions and book the appointment that suits you. Message us now and we'll take care of the rest.",
+      "text": "Our team is ready to answer your questions and book the appointment that suits you.",
       "primary": "Book via WhatsApp",
       "secondary": "Explore services"
+    },
+    "location": {
+      "title": "Find us on the map",
+      "location": "Our location",
+      "hours": "Working hours",
+      "book": "Book on WhatsApp",
+      "call": "Call to book",
+      "directions": "Get directions"
     }
   },
   "about": {
@@ -260,7 +268,7 @@
   "services": {
     "hero": {
       "eyebrow": "Our services",
-      "titleLine1": "Everything you need...",
+      "titleLine1": "Everything you need for your teeth",
       "titleLine2": "in one place",
       "subtitle": "From your first check-up to the final cosmetic touch, we're with you every step of the way."
     },
@@ -268,37 +276,79 @@
       "implants": {
         "title": "Dental Implants",
         "description": "Replace missing teeth with a plan that suits you",
-        "tags": ["Dental implants", "Implant-supported restorations", "Case assessment"]
+        "tags": [
+          "Dental implants",
+          "Implant-supported restorations",
+          "Implant case evaluation"
+        ]
       },
       "prosthetics": {
-        "title": "Prosthetics",
+        "title": "Prosthetics & Tooth Replacement",
         "description": "Restore the shape and function of your teeth",
-        "tags": ["Crowns", "Bridges", "Removable dentures"]
+        "tags": [
+          "Crowns",
+          "Bridges",
+          "Removable dentures",
+          "Implant-supported prosthetics"
+        ]
       },
       "orthodontics": {
         "title": "Orthodontics",
         "description": "Better alignment and a comfortable bite",
-        "tags": ["Clear", "Traditional", "Follow-up"]
+        "tags": [
+          "Orthodontics",
+          "Clear aligners",
+          "Traditional braces",
+          "Post-orthodontic follow-up"
+        ]
       },
       "cosmetic": {
-        "title": "Cosmetic Dentistry",
+        "title": "Cosmetic & Smile Dentistry",
         "description": "Finishing touches that bring out your smile",
-        "tags": ["Whitening", "Veneers", "Hollywood smile"]
+        "tags": [
+          "Teeth whitening",
+          "Veneers & cosmetic shells",
+          "Hollywood smile",
+          "Cosmetic fillings",
+          "Tooth reshaping",
+          "Gap closure",
+          "Smile design",
+          "Cosmetic crowns"
+        ]
       },
       "restorative": {
         "title": "Dental & Gum Treatment",
         "description": "Treating and preserving your natural teeth",
-        "tags": ["Fillings", "Root canal", "Gum treatment", "Extraction"]
+        "tags": [
+          "Dental fillings",
+          "Root canal treatment",
+          "Gum treatment",
+          "Tooth extraction",
+          "Wisdom tooth extraction",
+          "Broken & damaged tooth repair"
+        ]
       },
       "pediatric": {
         "title": "Pediatric Dentistry",
         "description": "Gentle care for your little ones' smiles",
-        "tags": ["Check-up", "Decay treatment", "Prevention"]
+        "tags": [
+          "Pediatric dental exam",
+          "Primary & permanent decay treatment",
+          "Pediatric preventive care",
+          "Dental growth monitoring"
+        ]
       },
       "prevention": {
-        "title": "Examination & Diagnosis",
+        "title": "Examination, Diagnosis & Prevention",
         "description": "Peace of mind starts with your first visit",
-        "tags": ["Consultation", "X-rays", "Cleaning", "Fluoride"]
+        "tags": [
+          "Dental exam & consultation",
+          "X-rays & diagnostic imaging",
+          "Teeth cleaning & scaling",
+          "Teeth polishing",
+          "Fluoride & dental sealants",
+          "Oral hygiene education"
+        ]
       }
     },
     "ctaCard": {
@@ -340,6 +390,7 @@
     "bookCta": "Book an appointment",
     "specialtyLabel": "Specialty",
     "aboutTitle": "About the doctor",
+    "casesTitle": "Cases & procedures",
     "educationTitle": "Education",
     "experienceLabel": "Years of experience",
     "bookTitle": "Book your appointment with {name}",
@@ -468,7 +519,7 @@
   "testimonials": {
     "hero": {
       "eyebrow": "Patient reviews",
-      "title": "Real experiences, well-earned trust",
+      "title": "Smiles we’re proud to earn the trust of.",
       "subtitle": "What do the people who visited us say? Reviews that reflect the care experience at Smile Drawing."
     },
     "average": "Average rating",

@@ -4,27 +4,27 @@ import { RiArrowRightLine } from 'react-icons/ri';
 import { Reveal } from '@/components/motion/reveal';
 import { buttonVariants } from '@/components/ui/button';
 import { Link } from '@/i18n/navigation';
+import { getSettings } from '@/lib/data';
+import { generalWhatsAppUrl } from '@/lib/links';
 import { cn } from '@/lib/utils';
-import type { Locale, SiteSettings } from '@/types';
+import type { Locale } from '@/types';
 
 /** Home hero: background image with headline, subtitle and two actions. */
-export async function HeroSection({
-  settings,
-  whatsappUrl,
-}: {
-  settings: SiteSettings;
-  whatsappUrl: string;
-}) {
+export async function HeroSection() {
   const locale = (await getLocale()) as Locale;
-  const t = await getTranslations({ locale, namespace: 'home.hero' });
+  const [settings, t] = await Promise.all([
+    getSettings(),
+    getTranslations({ locale, namespace: 'home.hero' }),
+  ]);
+  const whatsappUrl = generalWhatsAppUrl(settings, locale);
 
   return (
-    <section className="relative flex h-svh items-start sm:items-center overflow-hidden pt-28 pb-16 text-white ">
+    <section className="relative flex h-svh items-start sm:items-center overflow-hidden pt-28 sm:pb-16 pb-10 text-white ">
       {/* Full-bleed photo. Mirrored in English so the family sits on the reading-end side, away from the headline. */}
       <div
         aria-hidden
         className={cn(
-          "absolute inset-0 bg-[url('/images/hero-mobile.png')] bg-cover bg-top sm:bg-bottom sm:bg-[url('/images/hero-desktop2.png')]",
+          "absolute inset-0 bg-[url('/images/hero-mobile.webp')] bg-cover bg-top sm:bg-bottom sm:bg-[url('/images/hero-desktop.webp')]",
           locale === 'en' && '-scale-x-100'
         )}
       />
@@ -49,45 +49,41 @@ export async function HeroSection({
                 {settings.hero.titleLine2[locale]}
               </span>
             </h1>
-            <span className="sm:hidden block font-heading font-bold mt-[1%] sm:mt-0 text-center sm:text-start text-[2.1rem] text-white sm:text-7xl md:text-8xl xl:text-9xl">
+            <span className="sm:hidden block font-heading font-bold mt-[1%] sm:mt-0 text-center sm:text-start text-[2.1rem] text-accent-strong sm:text-7xl md:text-8xl xl:text-9xl">
               {settings.hero.titleLine1[locale]}{' '}
               {settings.hero.titleLine2[locale]}
             </span>
-            <p className="mt-0 sm:mt-6 max-w-xl text-sm sm:text-base leading-4 sm:leading-6 text-white/80 md:text-lg">
+            <p className="mt-0 sm:mt-6 max-w-xl text-center sm:text-start text-sm sm:text-base leading-4 sm:leading-6 text-white/80 md:text-lg">
               {settings.hero.subtitle[locale]}
             </p>
           </Reveal>
 
-            <Reveal delay={0.16} className="mt-8 mb-8 sm:mb-0">
-              <div className="flex flex-row gap-3 sm:flex-row sm:flex-wrap">
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={cn(
-                    buttonVariants({ size: 'lg' }),
-                    'w-fit sm:w-auto'
-                  )}
-                >
-                  <FaWhatsapp className="size-5" aria-hidden />
-                  {t('ctaPrimary')}
-                </a>
-                <Link
-                  href="/services"
-                  className={cn(
-                    buttonVariants({ variant: 'outline-light', size: 'lg' }),
-                    'w-fit sm:w-auto'
-                  )}
-                >
-                  {t('ctaSecondary')}
-                  <RiArrowRightLine
-                    className="size-4 rtl:rotate-180"
-                    aria-hidden
-                  />
-                </Link>
-              </div>
-            </Reveal>
-      
+          <Reveal delay={0.16} className="mt-8 sm:mb-0">
+            <div className="flex flex-row flex-wrap w-full gap-3 sm:flex-row sm:flex-wrap">
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={cn(buttonVariants({ size: 'lg' }), 'grow sm:w-auto')}
+              >
+                <FaWhatsapp className="size-5" aria-hidden />
+                {t('ctaPrimary')}
+              </a>
+              <Link
+                href="/services"
+                className={cn(
+                  buttonVariants({ variant: 'outline-light', size: 'lg' }),
+                  'grow sm:w-auto'
+                )}
+              >
+                {t('ctaSecondary')}
+                <RiArrowRightLine
+                  className="size-4 rtl:rotate-180"
+                  aria-hidden
+                />
+              </Link>
+            </div>
+          </Reveal>
         </div>
       </div>
     </section>

@@ -35,7 +35,7 @@ export function CtaBanner({ eyebrow, title, text, primary, secondary, artwork = 
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,white_1px,transparent_0)] [background-size:34px_34px] opacity-[0.08]" />
           </div>
 
-          {artwork ? (
+          {/* {artwork ? (
             <Image
               src="/images/tooth-crown.png"
               alt=""
@@ -45,13 +45,13 @@ export function CtaBanner({ eyebrow, title, text, primary, secondary, artwork = 
               sizes="(min-width: 1024px) 360px, 360px"
               className="pointer-events-none absolute -end-10 -bottom-24 h-[135%] w-auto object-cover opacity-40 select-none md:block"
             />
-          ) : null}
+          ) : null} */}
 
-          <div className="relative z-10 max-w-2xl">
+          <div className="relative z-10 mx-auto max-w-2xl text-center">
             {eyebrow ? <Eyebrow tone="dark">{eyebrow}</Eyebrow> : null}
             <h2 className="font-heading mt-5 text-3xl text-white sm:text-4xl md:text-[2.75rem]">{title}</h2>
-            <p className="mt-4 text-base leading-8 text-white/75 md:text-lg">{text}</p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <p className="mt-4 text-sm sm:text-base leading-8 text-white/75 md:text-lg">{text}</p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row justify-center sm:flex-wrap">
               {primary.external ? (
                 <a href={primary.href} target="_blank" rel="noopener noreferrer" className={primaryClass}>
                   {primary.label}

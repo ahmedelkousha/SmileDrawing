@@ -2,7 +2,7 @@
 
 import { useId, useState, type ReactNode } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { A11y, Keyboard } from "swiper/modules";
+import { A11y, Autoplay, Keyboard } from "swiper/modules";
 import type { Swiper as SwiperInstance } from "swiper";
 import { useLocale, useTranslations } from "next-intl";
 import { RiArrowLeftSLine, RiArrowRightSLine } from "react-icons/ri";
@@ -24,6 +24,10 @@ type CarouselProps = {
   slideClassName?: string;
   /** Let slides stretch to the tallest slide so mixed-height cards line up. */
   equalHeight?: boolean;
+  /** Advance slides automatically. */
+  autoplay?: boolean;
+  /** Time each slide stays, in ms. */
+  autoplayDelay?: number;
 };
 
 const NAV_BUTTON_BASE =
@@ -31,7 +35,7 @@ const NAV_BUTTON_BASE =
 
 const NAV_TONES = {
   light:
-    "border-border bg-card text-foreground shadow-soft hover:border-navy hover:bg-navy hover:text-white focus-visible:ring-ring disabled:hover:border-border disabled:hover:bg-card disabled:hover:text-foreground",
+    "border-border bg-card text-foreground shadow-soft hover:border-navy hover:bg-accent-strong focus-visible:ring-ring disabled:hover:border-border disabled:hover:bg-card disabled:hover:text-foreground",
   dark:
     "border-white/20 bg-white/10 text-white backdrop-blur hover:bg-white hover:text-navy focus-visible:ring-white disabled:hover:border-white/20 disabled:hover:bg-white/10 disabled:hover:text-white",
 } as const;
@@ -49,6 +53,8 @@ export function Carousel({
   className,
   slideClassName,
   equalHeight = false,
+  autoplay = true,
+  autoplayDelay = 3500,
 }: CarouselProps) {
   const locale = useLocale();
   const t = useTranslations("common");
@@ -73,7 +79,14 @@ export function Carousel({
   const NextIcon = isRtl ? RiArrowLeftSLine : RiArrowRightSLine;
 
   return (
-    <div className={cn("carousel", className)}>
+    <div
+      className={cn("carousel", className)}
+      onFocus={(e) => {
+        // Pause for keyboard users only, not after mouse clicks
+        if (e.target.matches(":focus-visible")) swiper?.autoplay?.pause();
+      }}
+      onBlur={() => swiper?.autoplay?.resume()}
+    >
       <div className="mb-6 flex items-center justify-end gap-2.5">
         <button
           type="button"
@@ -101,15 +114,27 @@ export function Carousel({
         key={locale}
         id={id}
         dir={isRtl ? "rtl" : "ltr"}
-        modules={[A11y, Keyboard]}
+        modules={[A11y, Keyboard, Autoplay]}
         keyboard={{ enabled: true, onlyInViewport: true }}
         a11y={{ containerMessage: ariaLabel, prevSlideMessage: t("prev"), nextSlideMessage: t("next") }}
+        autoplay={
+          autoplay
+            ? { delay: autoplayDelay, disableOnInteraction: true, pauseOnMouseEnter: true }
+            : false
+        }
+        rewind={false}
+        speed={700}
         slidesPerView={perView.base}
         spaceBetween={spaceBetween}
         breakpoints={breakpoints}
         onSwiper={(instance) => {
           setSwiper(instance);
           sync(instance);
+        }}
+        onAfterInit={(instance) => {
+          if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            instance.autoplay?.stop();
+          }
         }}
         onSlideChange={sync}
         onResize={sync}

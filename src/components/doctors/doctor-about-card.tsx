@@ -1,0 +1,83 @@
+"use client";
+
+import { useState } from "react";
+import { RiBookOpenLine, RiCheckLine } from "react-icons/ri";
+import { Typewriter } from "@/components/motion/typewriter";
+import { useInView } from "@/hooks/use-in-view";
+
+/** Doctor bio and cases cards with independent scroll-triggered Typewriter animations. */
+export function DoctorAboutCard({
+  aboutTitle,
+  bio,
+  casesTitle,
+  cases,
+}: {
+  aboutTitle: string;
+  bio: string;
+  casesTitle?: string;
+  cases?: string[];
+}) {
+  const [aboutRef, aboutInView] = useInView<HTMLElement>();
+  const [casesRef, casesInView] = useInView<HTMLElement>();
+
+  const [aboutTitleDone, setAboutTitleDone] = useState(false);
+  const [casesTitleDone, setCasesTitleDone] = useState(false);
+  const [casesDoneCount, setCasesDoneCount] = useState(0);
+
+  return (
+    <div className="space-y-6">
+      <article ref={aboutRef} className="card-surface p-7 sm:p-9">
+        <span className="grid size-12 place-items-center rounded-2xl bg-pastel-sky text-navy">
+          <RiBookOpenLine className="size-6" aria-hidden />
+        </span>
+        <h2 className="font-heading mt-5 text-2xl text-foreground sm:text-[2rem]">
+          <Typewriter
+            text={aboutTitle}
+            start={aboutInView}
+            speed={30}
+            onDone={() => setAboutTitleDone(true)}
+          />
+        </h2>
+        <p className="mt-4 text-base leading-9 text-foreground/80">
+          <Typewriter text={bio} start={aboutTitleDone} speed={25} />
+        </p>
+      </article>
+
+      {cases?.length && casesTitle ? (
+        <article ref={casesRef} className="card-surface p-7 sm:p-9">
+          <h2 className="font-heading text-2xl text-foreground sm:text-[1.75rem]">
+            <Typewriter
+              text={casesTitle}
+              start={casesInView}
+              speed={30}
+              onDone={() => setCasesTitleDone(true)}
+            />
+          </h2>
+          <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+            {cases.map((item, index) => (
+              <li
+                key={item}
+                className="flex items-start gap-2.5 text-sm leading-7 text-foreground/85"
+              >
+                <RiCheckLine
+                  className="mt-1 size-4 shrink-0 text-accent-strong"
+                  aria-hidden
+                />
+                <span className="min-w-0 flex-1">
+                  <Typewriter
+                    text={item}
+                    start={casesTitleDone && casesDoneCount >= index}
+                    speed={25}
+                    onDone={() =>
+                      setCasesDoneCount((prev) => Math.max(prev, index + 1))
+                    }
+                  />
+                </span>
+              </li>
+            ))}
+          </ul>
+        </article>
+      ) : null}
+    </div>
+  );
+}

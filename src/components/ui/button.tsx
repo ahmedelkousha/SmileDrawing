@@ -7,7 +7,7 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        accent: "bg-accent text-accent-foreground shadow-soft hover:-translate-y-0.5 hover:bg-accent-deep",
+        accent: "bg-accent text-accent-foreground shadow-soft hover:-translate-y-0.5 hover:bg-hover hover:text-white",
         navy: "bg-navy text-white hover:-translate-y-0.5 hover:bg-navy-soft",
         whatsapp: "bg-whatsapp text-white shadow-soft hover:-translate-y-0.5 hover:brightness-95",
         outline: "border border-border bg-card text-foreground hover:border-sky hover:text-sky-strong",

@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     path: "/blog",
     title: t("title"),
     description: t("subtitle"),
-    image: "/images/family.webp",
+    image: "/images/hero-desktop.webp",
   });
 }
 

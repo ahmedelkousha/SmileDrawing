@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image, { type ImageProps } from "next/image";
 
-const FALLBACK_SRC = "/images/services/clinic-interior.jpg";
+const FALLBACK_SRC = "/images/services/clinic-interior.jpeg";
 
 type SmartImageProps = Omit<ImageProps, "src" | "alt"> & {
   src: string;

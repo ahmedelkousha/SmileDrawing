@@ -16,13 +16,14 @@ export async function TestimonialsPreview({ testimonials }: { testimonials: Test
   const tt = await getTranslations("testimonials");
 
   return (
-    <section className="section-pad border-y border-border/60 bg-sky-pale">
+    <section className="section-pad border-y border-border/60 bg-cta">
       <div className="container-shell">
         <Reveal>
           <SectionHeading
             eyebrow={t("eyebrow")}
             title={t("title")}
             description={t("subtitle")}
+            tone="dark"
             action={
               <Link href="/testimonials" className={cn(buttonVariants({ variant: "outline", size: "md" }))}>
                 {t("cta")}

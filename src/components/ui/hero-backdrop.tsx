@@ -28,14 +28,14 @@ export function PageHero({
   align?: "start" | "center";
 }) {
   return (
-    <section className="relative overflow-hidden bg-hero pt-36 pb-16 text-white md:pt-44 md:pb-24">
+    <section className="relative overflow-hidden bg-hero pb-7 pt-36 sm:pb-16 text-white md:pt-44 md:pb-24">
       <HeroBackdrop />
-      <div className="container-shell relative z-10">
+      <div className="container-shell text-center sm:text-start relative z-10">
         <div className={cn("max-w-3xl", align === "center" && "mx-auto text-center")}>
           <Eyebrow tone="dark">{eyebrow}</Eyebrow>
           <h1 className="font-heading mt-5 text-[2.1rem] text-white sm:text-5xl md:text-[3.5rem]">{title}</h1>
           {description ? (
-            <p className="mt-5 max-w-2xl text-base leading-8 text-white/80 md:text-lg">{description}</p>
+            <p className="mt-5 max-w-2xl hidden sm:block text-base leading-8 text-white/80 md:text-lg">{description}</p>
           ) : null}
           {children ? <div className="mt-8">{children}</div> : null}
         </div>

@@ -96,19 +96,18 @@ export default async function BookPage({ searchParams }: PageProps) {
       <section className="pb-16 md:pb-24">
         <div className="container-shell grid items-start gap-8 lg:grid-cols-12">
           <div className="card-surface relative overflow-hidden p-6 sm:p-8 md:p-10 lg:col-span-8">
-            <div aria-hidden className="pointer-events-none absolute -top-20 -end-20 size-56 rounded-full bg-sky-pale blur-2xl" />
+            {/* <div aria-hidden className="pointer-events-none absolute -top-20 -end-20 size-56 rounded-full bg-sky-pale blur-2xl" /> */}
             <div className="relative">
-              <span className="inline-flex items-center gap-2 rounded-full bg-sky-pale px-3.5 py-1.5 text-xs font-semibold text-sky-strong">
+              {/* <span className="inline-flex items-center gap-2 rounded-full bg-sky-pale px-3.5 py-1.5 text-xs font-semibold text-sky-strong">
                 <span aria-hidden className="size-1.5 rounded-full bg-sky" />
                 {t("form.eyebrow")}
-              </span>
+              </span> */}
               <h2 className="font-heading mt-4 text-2xl text-foreground sm:text-[2rem]">{t("form.title")}</h2>
 
               <div className="mt-8">
                 <BookingForm
                   services={data.services.map((service) => ({ slug: service.slug, title: service.title[locale] }))}
                   doctors={data.doctors.map((doctor) => ({ slug: doctor.slug, name: doctor.name[locale] }))}
-                  whatsappNumber={settings.whatsappNumber}
                   defaultService={firstParam(query.service)}
                   defaultDoctor={firstParam(query.doctor)}
                 />
@@ -118,7 +117,7 @@ export default async function BookPage({ searchParams }: PageProps) {
 
           <aside className="space-y-5 lg:col-span-4">
             <article className="card-surface relative overflow-hidden p-6 sm:p-7">
-              <Image
+              {/* <Image
                 src="/images/tooth-crown.png"
                 alt=""
                 aria-hidden
@@ -126,7 +125,7 @@ export default async function BookPage({ searchParams }: PageProps) {
                 height={1536}
                 sizes="160px"
                 className="pointer-events-none absolute -end-6 -bottom-8 h-44 w-auto object-contain opacity-90 mix-blend-multiply select-none"
-              />
+              /> */}
               <div className="relative z-10 max-w-[75%]">
                 <span className="grid size-11 place-items-center rounded-2xl bg-pastel-sky text-navy">
                   <RiTimeLine className="size-5" aria-hidden />

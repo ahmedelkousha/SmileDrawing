@@ -4,6 +4,7 @@ import { useCallback, useRef, useState, type FormEvent } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { FaWhatsapp } from "react-icons/fa6";
 import { RiLockLine, RiTimeLine } from "react-icons/ri";
+import { useSiteSettings } from "@/components/providers/site-settings-provider";
 import { buttonVariants } from "@/components/ui/button";
 import { buildBookingMessage, buildWhatsAppLink, type BookingTime } from "@/lib/whatsapp";
 import { bookingSchema, collectFieldErrors, type FormErrorCode } from "@/schemas/forms";
@@ -17,7 +18,6 @@ type DoctorOption = { slug: string; name: string };
 type BookingFormProps = {
   services: ServiceOption[];
   doctors: DoctorOption[];
-  whatsappNumber: string;
   defaultService?: string;
   defaultDoctor?: string;
 };
@@ -38,7 +38,8 @@ const TIME_OPTIONS: BookingTime[] = ["afternoon", "evening", "flexible"];
  * Appointment request form. Validation happens with Zod on the client; valid input
  * is turned into a prefilled WhatsApp message (no data is stored on the site).
  */
-export function BookingForm({ services, doctors, whatsappNumber, defaultService, defaultDoctor }: BookingFormProps) {
+export function BookingForm({ services, doctors, defaultService, defaultDoctor }: BookingFormProps) {
+  const { settings } = useSiteSettings();
   const locale = useLocale() as Locale;
   const t = useTranslations("book");
   const tf = useTranslations("forms");
@@ -88,7 +89,7 @@ export function BookingForm({ services, doctors, whatsappNumber, defaultService,
     const doctorName = data.doctor ? (doctors.find((doctor) => doctor.slug === data.doctor)?.name ?? "") : "";
     setWhatsappUrl(
       buildWhatsAppLink({
-        phone: whatsappNumber,
+        phone: settings.whatsappNumber,
         message: buildBookingMessage(locale, {
           name: data.name,
           phone: data.phone,

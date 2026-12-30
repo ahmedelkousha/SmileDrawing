@@ -1,45 +1,61 @@
+"use client";
+
+import { useLocale } from "next-intl";
 import {
   RiFacebookCircleLine,
   RiInstagramLine,
+  RiMapPinLine,
   RiSnapchatLine,
   RiTiktokLine,
   RiTimeLine,
   RiTwitterXLine,
 } from "react-icons/ri";
+import { useSiteSettings } from "@/components/providers/site-settings-provider";
 import { cn } from "@/lib/utils";
+import type { Locale, SocialLinks } from "@/types";
 
-const ICONS = {
-  instagram: { Icon: RiInstagramLine, label: "Instagram" },
-  snapchat: { Icon: RiSnapchatLine, label: "Snapchat" },
+const ICONS: Record<keyof Omit<SocialLinks, "youtube">, { Icon: typeof RiInstagramLine; label: string }> = {
   tiktok: { Icon: RiTiktokLine, label: "TikTok" },
+  instagram: { Icon: RiInstagramLine, label: "Instagram" },
   facebook: { Icon: RiFacebookCircleLine, label: "Facebook" },
+  snapchat: { Icon: RiSnapchatLine, label: "Snapchat" },
   x: { Icon: RiTwitterXLine, label: "X" },
 };
 
-export type SocialLinks = Partial<Record<keyof typeof ICONS, string>>;
-
-type HeaderTopBarProps = {
-  hours: string;
-  socials: SocialLinks;
-  collapsed: boolean;
-};
-
-/** Opening hours and social links; shown from md up and tucked away once the header turns solid. */
-export function HeaderTopBar({ hours, socials, collapsed }: HeaderTopBarProps) {
+/** Opening hours, location and social links; tucked away once the header turns solid. */
+export function HeaderTopBar({ collapsed }: { collapsed: boolean }) {
+  const locale = useLocale() as Locale;
+  const { settings } = useSiteSettings();
+  const hours = settings.workingHours[locale];
+  const address = settings.address[locale];
+  const { mapLink, socials } = settings;
   return (
     <div
       className={cn(
-        "overflow-hidden border-b border-white/15 text-white/85 transition-all duration-300 md:block",
-        collapsed ? "invisible max-h-0 border-b-0" : "visible max-h-10",
+        "overflow-hidden border-b border-white/15 text-white/85 transition-all duration-100 md:block",
+        collapsed ? "" : "",
       )}
     >
-      <div className="container-shell flex h-10 items-center justify-between gap-2 sm:text-xs text-[0.6rem]">
-        <p className="flex items-center gap-2">
-          <RiTimeLine className="size-4" aria-hidden />
-          {hours}
-        </p>
+      <div className={cn("container-shell flex h-10 items-center justify-between gap-2 text-[0.6rem] sm:text-xs", collapsed?'':'')}>
+        <div className="flex min-w-0 items-center gap-3 sm:gap-5">
+          <p className="flex items-center gap-1.5">
+            <RiTimeLine className="size-4 shrink-0" aria-hidden />
+            {hours}
+          </p>
 
-        <ul className="flex items-center gap-3.5">
+          <a
+            href={mapLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={address}
+            className="flex min-w-0 items-center gap-1.5 rounded-sm transition-colors hover:text-accent-strong focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
+          >
+            <RiMapPinLine className="size-4 shrink-0" aria-hidden />
+            <span className="hidden truncate md:inline">{address}</span>
+          </a>
+        </div>
+
+        <ul className="flex shrink-0 items-center gap-3.5">
           {(Object.keys(ICONS) as (keyof typeof ICONS)[]).map((key) => {
             const href = socials[key];
             if (!href) return null;

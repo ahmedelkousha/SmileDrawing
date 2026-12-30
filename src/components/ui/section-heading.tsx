@@ -17,7 +17,7 @@ export function SectionHeading({
   eyebrow,
   title,
   description,
-  align = "start",
+  align = "center",
   tone = "light",
   action,
   className,
