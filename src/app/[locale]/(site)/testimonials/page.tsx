@@ -24,7 +24,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     path: "/testimonials",
     title: t("title"),
     description: t("subtitle"),
-    image: "/images/hero-desktop.webp",
   });
 }
 
