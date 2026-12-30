@@ -19,7 +19,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     path: "/gallery",
     title: t("title"),
     description: t("subtitle"),
-    image: "/images/gallery/case-1-after.webp",
   });
 }
 

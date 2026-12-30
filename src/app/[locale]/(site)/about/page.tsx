@@ -37,7 +37,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     path: "/about",
     title: t("title"),
     description: t("subtitle"),
-    image: "/images/services/clinic-interior.jpg",
   });
 }
 

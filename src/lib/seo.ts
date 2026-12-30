@@ -33,7 +33,7 @@ export function buildPageMetadata({
   path = "",
   title,
   description,
-  image = "/images/hero-desktop.webp",
+  image,
   type = "website",
 }: {
   locale: Locale;
@@ -44,7 +44,7 @@ export function buildPageMetadata({
   type?: "website" | "article";
 }): Metadata {
   const url = absoluteUrl(localePath(locale, path === "/" ? "" : path));
-  const imageUrl = /^https?:\/\//.test(image) ? image : absoluteUrl(image);
+  const imageUrl = image ? (/^https?:\/\//.test(image) ? image : absoluteUrl(image)) : undefined;
   return {
     title: { absolute: title },
     description,
@@ -57,13 +57,13 @@ export function buildPageMetadata({
       locale: locale === "ar" ? "ar_SA" : "en_US",
       alternateLocale: locale === "ar" ? "en_US" : "ar_SA",
       type,
-      images: [{ url: imageUrl, width: 1200, height: 630, alt: title }],
+      ...(imageUrl ? { images: [{ url: imageUrl, width: 1200, height: 630, alt: title }] } : {}),
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [imageUrl],
+      ...(imageUrl ? { images: [imageUrl] } : {}),
     },
   };
 }

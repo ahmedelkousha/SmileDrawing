@@ -26,7 +26,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     path: "/faq",
     title: t("title"),
     description: t("subtitle"),
-    image: "/images/services/exam-and-diagnosis.jpg",
   });
 }
 
