@@ -20,8 +20,8 @@ export const seedSettings: SiteSettings = {
   whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "966568032681",
   email: "smiledrawing9@gmail.com",
   address: {
-    ar: "شارع فلسطين، مقابل الراية الحمراء، جدة، المملكة العربية السعودية",
-    en: "Palestine Street, opposite Al Raya Al Hamra, Jeddah, Saudi Arabia",
+    ar: "شارع فلسطين، حي الحمراء، مقابل الرايه، جدة المملكة العربية السعودية",
+    en: "Palestine Street, Al-Hamra District, opposite Al-Rayah, Jeddah, Saudi Arabia",
   },
   workingHours: {
     ar: "السبت – الخميس: 1:00 ظهراً – 10:00 مساءً",

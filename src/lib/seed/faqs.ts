@@ -189,4 +189,58 @@ export const seedFaqs: Faq[] = [
     active: true,
     order: 15,
   },
+  {
+    id: "faq-16",
+    question: { ar: "هل علاج العصب مؤلم؟", en: "Is root canal treatment painful?" },
+    answer: {
+      ar: "يتم عادةً تحت التخدير الموضعي، وهدفه تخفيف الألم والحفاظ على السن. وقد تشعر بانزعاج بسيط بعد الجلسة يزول غالباً خلال أيام.",
+      en: "It is usually performed under local anesthesia, with the goal of relieving pain and preserving the tooth. You may feel mild discomfort after the session, which typically subsides within a few days.",
+    },
+    category: "treatments",
+    serviceSlugs: ["root-canal"],
+    active: true,
+    order: 16,
+  },
+  {
+    id: "faq-17",
+    question: {
+      ar: "كل كم أحتاج تنظيف الأسنان وإزالة الجير؟",
+      en: "How often do I need teeth cleaning and tartar removal?",
+    },
+    answer: {
+      ar: "غالباً كل 6 أشهر، وقد يحدد لك الطبيب مدة أقصر أو أطول حسب حالة أسنانك ولثتك.",
+      en: "Usually every 6 months, though your dentist may recommend a shorter or longer interval depending on the condition of your teeth and gums.",
+    },
+    category: "treatments",
+    serviceSlugs: ["teeth-cleaning", "teeth-polishing"],
+    active: true,
+    order: 17,
+  },
+  {
+    id: "faq-18",
+    question: {
+      ar: "متى يزور طفلي طبيب الأسنان أول مرة؟",
+      en: "When should my child visit the dentist for the first time?",
+    },
+    answer: {
+      ar: "يُنصح بالزيارة الأولى عند ظهور أول سن، أو قبل أن يكمل عامه الأول.",
+      en: "The first visit is recommended when the first tooth appears, or before your child turns one year old.",
+    },
+    category: "treatments",
+    serviceSlugs: ["pediatric-dentistry", "dental-growth-monitoring"],
+    active: true,
+    order: 18,
+  },
+  {
+    id: "faq-19",
+    question: { ar: "ليش تنزف اللثة عند التفريش؟", en: "Why do my gums bleed when brushing?" },
+    answer: {
+      ar: "من أشهر الأسباب التهاب اللثة نتيجة تراكم الجير. إذا استمر النزيف راجع الطبيب لتقييم الحالة.",
+      en: "One of the most common causes is gum inflammation due to tartar buildup. If bleeding persists, visit the dentist for an evaluation.",
+    },
+    category: "treatments",
+    serviceSlugs: ["gum-treatment", "teeth-cleaning"],
+    active: true,
+    order: 19,
+  },
 ];

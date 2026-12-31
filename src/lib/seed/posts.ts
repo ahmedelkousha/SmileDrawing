@@ -55,7 +55,7 @@ Once the bone has healed, the final crown is crafted to match the color and shap
 ## A final tip
 Don't rush the decision. Ask your dentist about the full treatment plan, the expected timeline and how to care for the implant afterwards — and remember that regular check-ups and professional cleaning are what keep your result healthy for years.`,
     },
-    coverImageUrl: "/images/services/dental-implants.jpg",
+    coverImageUrl: "/images/services/dental-implants.jpeg",
     category: { ar: "زراعة الأسنان", en: "Dental Implants" },
     published: true,
     publishedAt: "2026-11-18",
@@ -224,7 +224,7 @@ At our center, we provide routine check-ups, treatment of decay in baby teeth, f
 ## A gentle reminder
 Don't wait until your child is in pain to see a dentist. Early check-ups and prevention make treatment simpler, shorter and far more comfortable.`,
     },
-    coverImageUrl: "/images/family.webp",
+    coverImageUrl: "/images/hero-desktop.webp",
     category: { ar: "طب أسنان الأطفال", en: "Pediatric Dentistry" },
     published: true,
     publishedAt: "2026-09-14",
@@ -285,7 +285,7 @@ Even with the best home routine, a visit every six months is essential to catch 
 ## The takeaway
 Consistency beats perfection. Start with simple habits, stick to them, and you'll notice the difference in how clean your mouth feels, how fresh your breath is and how your smile looks.`,
     },
-    coverImageUrl: "/images/services/teeth-cleaning.jpg",
+    coverImageUrl: "/images/services/teeth-cleaning.jpeg",
     category: { ar: "العناية بالأسنان", en: "Oral Care" },
     published: true,
     publishedAt: "2026-08-22",
@@ -407,7 +407,7 @@ Your dentist starts with a clinical exam, then takes a panoramic or CBCT scan to
 ## The takeaway
 Regular check-ups are the best way to know how your wisdom teeth are doing — before they cause problems that affect the rest of your smile.`,
     },
-    coverImageUrl: "/images/services/tooth-extraction.jpg",
+    coverImageUrl: "/images/services/tooth-extraction.jpeg",
     category: { ar: "العلاجات الترميمية", en: "Restorative Care" },
     published: true,
     publishedAt: "2026-06-12",

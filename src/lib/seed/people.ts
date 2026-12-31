@@ -114,7 +114,7 @@ export const seedGallery: GalleryItem[] = [
     id: "case-1",
     beforeImageUrl: "/images/gallery/case-1-before.webp",
     afterImageUrl: "/images/gallery/case-1-after.webp",
-    serviceSlug: "implant-restorations",
+    serviceSlug: "veneers",
     caption: {
       ar: "تصميم ابتسامة متناسق مع ملامح الوجه",
       en: "Smile design balanced with facial features",

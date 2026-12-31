@@ -2,7 +2,6 @@ import { useLocale, useTranslations } from "next-intl";
 import { FaWhatsapp } from "react-icons/fa6";
 import { RiArrowRightLine } from "react-icons/ri";
 import { Link } from "@/i18n/navigation";
-import { SmartImage } from "@/components/ui/smart-image";
 import { getCategoryTitle } from "@/lib/categories";
 import { buildServiceInquiryMessage, buildWhatsAppLink } from "@/lib/whatsapp";
 import type { Locale, Service } from "@/types";
@@ -16,7 +15,7 @@ export function ServiceCard({ service, whatsappNumber }: { service: Service; wha
   const t = useTranslations("services");
   const tc = useTranslations("common");
   const title = service.title[locale];
-  const category = getCategoryTitle(service.category, locale);
+  // const category = getCategoryTitle(service.category, locale);
   const whatsappUrl = buildWhatsAppLink({
     phone: whatsappNumber,
     message: buildServiceInquiryMessage(locale, title),
@@ -24,7 +23,7 @@ export function ServiceCard({ service, whatsappNumber }: { service: Service; wha
 
   return (
     <article className="group relative flex h-full w-full flex-col overflow-hidden rounded-3xl border border-border/70 bg-card shadow-card transition-all duration-300 hover:-translate-y-1.5 hover:shadow-float">
-      <div className="relative aspect-[4/3] overflow-hidden bg-surface">
+      {/* <div className="relative aspect-[4/3] overflow-hidden bg-surface">
         <SmartImage
           src={service.imageUrl}
           alt={title}
@@ -36,7 +35,7 @@ export function ServiceCard({ service, whatsappNumber }: { service: Service; wha
         <span className="absolute start-4 top-4 rounded-full bg-card/95 px-3 py-1 text-[0.7rem] font-semibold text-navy shadow-soft backdrop-blur">
           {category}
         </span>
-      </div>
+      </div> */}
 
       <div className="flex flex-1 flex-col p-6">
         <h3 className="font-heading text-xl text-foreground md:text-[1.4rem]">

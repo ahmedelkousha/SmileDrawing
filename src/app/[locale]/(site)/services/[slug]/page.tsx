@@ -142,9 +142,9 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                     className="object-cover"
                   />
                 </div>
-                <span className="glass absolute -bottom-4 start-6 rounded-2xl px-4 py-2.5 text-xs font-semibold text-white shadow-float">
+                {/* <span className="glass absolute -bottom-4 start-6 rounded-2xl px-4 py-2.5 text-xs font-semibold text-white shadow-float">
                   <span className="text-accent-strong">{t("categoryLabel")}:</span> {category}
-                </span>
+                </span> */}
               </div>
             </Reveal>
           </div>

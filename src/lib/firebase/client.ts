@@ -17,13 +17,26 @@ export function isFirebaseConfigured() {
   );
 }
 
-/** Lazily creates (or reuses) the Firebase app and Firestore client. */
-export async function getFirebaseDb() {
+async function getFirebaseApp() {
   if (!isFirebaseConfigured()) return null;
   const { getApps, initializeApp } = await import("firebase/app");
+  return getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+}
+
+/** Lazily creates (or reuses) the Firebase app and Firestore client. */
+export async function getFirebaseDb() {
+  const app = await getFirebaseApp();
+  if (!app) return null;
   const { getFirestore } = await import("firebase/firestore");
-  const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
   return getFirestore(app);
+}
+
+/** Lazily creates (or reuses) the Firebase Auth client for the admin dashboard. */
+export async function getFirebaseAuth() {
+  const app = await getFirebaseApp();
+  if (!app) return null;
+  const { getAuth } = await import("firebase/auth");
+  return getAuth(app);
 }
 
 export { firebaseConfig };
